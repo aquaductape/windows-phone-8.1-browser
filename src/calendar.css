@@ -1,0 +1,180 @@
+.page-calendar{position:absolute;inset:0;padding:0!important;overflow:hidden;animation:none!important;transform:none!important}
+.native-calendar{position:absolute;inset:0;background:#000;overflow:hidden;touch-action:pan-y;color:#fff}
+.calendar-projection{position:absolute;inset:0 0 15cqw;transform-origin:0 0;backface-visibility:hidden}
+.calendar-header{position:absolute;left:0;right:0;top:0;height:34.583333cqw;overflow:hidden}
+.calendar-header>p{position:absolute;left:4.375cqw;top:3.125cqw;font-size:4.53cqw;font-weight:600;line-height:5.833333cqw;white-space:nowrap}
+.calendar-heading-window{position:absolute;left:0;right:0;top:8.333333cqw;height:16.666667cqw;overflow:hidden}
+.calendar-heading-track{display:flex;align-items:baseline;width:max-content;position:absolute;left:0;top:0;will-change:transform;white-space:nowrap}
+.calendar-heading-item{display:block;flex:none;font-size:12.5cqw;font-weight:300;letter-spacing:-.145833cqw;line-height:15cqw;white-space:nowrap;text-align:left;color:#666;margin-right:4.166667cqw}
+.calendar-heading-item.selected{color:#fff}
+.native-calendar:has(.calendar-body-year) .calendar-heading-item{margin-right:3.75cqw}/* native Year pivot: 2026 2027 2028 at x20 159 297 */
+.calendar-body{position:absolute;left:0;right:0;top:34.583333cqw;bottom:0;overflow:hidden;will-change:transform}
+.calendar-week-grid{position:absolute;inset:0}
+.calendar-week-day{position:absolute;width:50%;height:25%;border-block:1px solid #fff;text-align:left;overflow:hidden;vertical-align:top;background:#000;z-index:1}
+.calendar-week-day:nth-child(odd){border-right:1px solid #fff}
+.calendar-week-selected{border-bottom:0}
+.calendar-week-day>span{position:absolute;top:1.666667cqw;left:1.875cqw;font-size:3.888889cqw;font-weight:600;line-height:5.416667cqw;white-space:nowrap}
+.calendar-today:before{content:'';position:absolute;top:0;left:0;border-top:3.333333cqw solid var(--accent);border-right:3.333333cqw solid transparent}
+.calendar-week-day>small{position:absolute;left:1.875cqw;top:7.625cqw;font-size:3.333333cqw;line-height:4.166667cqw;font-weight:400;white-space:nowrap}
+/* Collapsed cell (native calendar-launch frame 223): "Cg hermit" in the accent colour, glyph top 51 px under the row's line, x9..76. */
+.calendar-week-day>.calendar-week-subjects{top:9.083333cqw;right:1.875cqw;overflow:hidden;text-overflow:ellipsis;color:var(--accent);font-size:3.229167cqw;font-weight:400;line-height:5cqw}
+.calendar-week-subjects>span{display:block;overflow:hidden;text-overflow:ellipsis}
+/* Timed events lead with their time on the same line, subject at x90 (native week-events.png: "3:00 AM    cat" in SAT, "12:00 PM    dog" in SUN). */
+.calendar-week-subjects time{display:inline-block;width:16.666667cqw;margin-left:.208333cqw;color:#fff;font-size:3.333333cqw;font-weight:300}
+.calendar-week-mini{position:absolute;left:50%;top:75%;width:50%;height:25%;border-block:1px solid #fff;overflow:hidden}
+.calendar-mini-month{position:relative;overflow:hidden;text-align:left}
+.calendar-mini-caption{display:block;text-align:left;font-size:3.333333cqw;line-height:4.583333cqw;font-weight:300;white-space:nowrap}
+.calendar-mini-days{display:grid;grid-template-columns:repeat(7,1fr)}
+.calendar-mini-days>button{font-variant-numeric:tabular-nums;font-size:2.916667cqw;font-weight:400;line-height:4.0625cqw;height:4.0625cqw;text-align:center;white-space:nowrap;border:1px solid transparent}
+.calendar-mini-days>.current{position:relative;border-color:transparent}
+.calendar-mini-days>.current:after{content:'';position:absolute;border:1px solid var(--accent);pointer-events:none}
+.calendar-year-grid .current:after{inset:1px -1px -1px 1px}
+.calendar-mini-week .current:after{box-sizing:border-box;width:5cqw;height:3.541667cqw;left:50%;top:-.208333cqw;transform:translateX(-50%)}
+.calendar-mini-days>.highlighted{color:var(--accent)}
+/* Week view's mini month, native week-dec21.png: caption and digits are Segoe WP Light 14 px (in-page ink mass within 5%; the caption is tracked +0.5 px to the native 64 px 'December') on a 33.33 x 16.8 px grid starting 1.8 px right of the cell line. */
+.calendar-mini-week{padding:1.25cqw 1cqw 0 .375cqw}
+.calendar-mini-week .calendar-mini-days{margin-top:.15cqw}
+.calendar-mini-week>.calendar-mini-caption{font-size:2.916667cqw;line-height:4.166667cqw;padding-left:1.8cqw;letter-spacing:.104167cqw}
+.calendar-mini-week .calendar-mini-days>button{height:3.5cqw;line-height:3.5cqw;font-size:2.916667cqw;font-weight:300}
+/* Skia draws blue-on-black Light stems at ~60% of the native ink (peak 50,81,206 vs 62,101,255); Regular for the accent digits restores the native mass (139 vs 143) and full-intensity stems. White Light digits already match the native mass (193/265/295 vs 197/257/298). */
+.calendar-mini-week .calendar-mini-days>.highlighted{font-weight:400}
+.calendar-expanded-events{position:absolute;left:5.208333cqw;right:5cqw;top:33.333333cqw;color:#999;font-size:4.62963cqw;font-weight:300;line-height:5.416667cqw}
+.calendar-body-day{top:34.791667cqw;border-top:2px solid #777}
+.calendar-day-scroll{position:absolute;inset:0;overflow:auto;scrollbar-width:none;touch-action:pan-y}
+.calendar-day-scroll::-webkit-scrollbar{display:none}
+.calendar-day-hours{display:block;min-height:100%;margin-top:-2px}/* the first hour's own top border is the body's fixed border: native 12 AM's line is y199-200 and the list scrolls beneath it */
+.calendar-hour{display:block;position:relative;width:100%;height:14cqw;border-top:2px solid #777;text-align:left}
+.calendar-hour>span{position:absolute;left:1.666667cqw;top:1.875cqw;font-size:4.1cqw;line-height:5cqw;font-weight:300}
+.calendar-hour>i{position:absolute;left:14.791667cqw;top:-2px;bottom:0;width:2px;background:#777}
+.calendar-body-year{top:25.625cqw}
+.calendar-year-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:29.791667cqw;padding:0 2.083333cqw;column-gap:4.166667cqw}
+.calendar-year-grid .calendar-mini-caption{font-size:3.703704cqw;line-height:5cqw}
+/* Native Year (native/year.png): Segoe WP Light 14 px tabular digits, 20.5 px columns (mean glyph-edge error 0.28 px over rows of all twelve blocks), digits tracked +0.5 px, 19 px rows. */
+.calendar-year-grid .calendar-mini-days{grid-template-columns:repeat(7,4.270833cqw);margin-left:-.3cqw}
+.calendar-year-grid .calendar-mini-days>button{font-size:2.916667cqw;font-weight:300;letter-spacing:.104167cqw;height:3.958333cqw;line-height:3.958333cqw;transform:translateY(.208333cqw)}
+.calendar-year-grid .calendar-mini-days>.outside{visibility:hidden}
+.calendar-footer.app-bar{position:absolute;bottom:0;left:0;right:0;height:15cqw;min-height:15cqw;padding:2.708333cqw 0 0;background:#1f1f1f;z-index:5;overflow:hidden;touch-action:none;transition:height 160ms ease-out}
+.calendar-footer[data-expanded=true]{height:68.125cqw}
+.calendar-footer[data-dragging=true]{transition:none}
+.calendar-bar-dismiss{position:absolute;inset:0;z-index:4}
+.calendar-footer .calendar-commands{will-change:transform;gap:0}
+.calendar-footer .calendar-command{width:17.5cqw}
+.calendar-command>span{position:relative;width:10cqw;height:10cqw;border:0!important}
+.calendar-command>span:before{content:'';position:absolute;inset:0;mask:url('/native/icons/circle.svg') center/contain no-repeat;background:currentColor}
+.calendar-command-bitmap{position:absolute;inset:0;background:currentColor;mask:var(--calendar-icon) center/contain no-repeat}
+.calendar-command .native-icon{position:absolute!important;inset:0!important;width:10cqw!important;height:10cqw!important}
+.calendar-today-command b{position:absolute;top:1.041667cqw;left:0;right:0;font-size:4.166667cqw;font-weight:400;line-height:5cqw;text-align:center}
+.calendar-footer .calendar-today-command>span small{display:block;position:absolute;left:0;right:0;top:5.208333cqw;font-size:2.5cqw;line-height:3.333333cqw;text-align:center}
+.calendar-command[data-contact=true]>span{background:radial-gradient(circle,var(--accent) 60%,transparent 63%);color:#000}
+.calendar-command[data-contact=true]>span:before{background:white}
+.calendar-command:active,.calendar-more-menu>button:active,.calendar-view-menu>button:active{opacity:1}
+.calendar-command[data-contact=true],.calendar-view-menu>button[data-contact=true],.calendar-more-menu>button[data-contact=true]{transform:var(--calendar-contact)}
+.calendar-footer[data-expanded=true] .calendar-command-caption,.calendar-footer[data-dragging=true] .calendar-command-caption{display:block}
+.calendar-footer>.ellipsis{position:absolute;right:4.375cqw;top:1.041667cqw}
+.calendar-menu-scrim{position:absolute;inset:-6.666667cqw 0 0;background:#000000a3;z-index:9}
+.calendar-view-menu{position:absolute;bottom:0;left:0;right:0;background:#1f1f1f;z-index:10;padding:4.166667cqw 5cqw 2.916667cqw}
+.calendar-view-menu>button{display:block;width:100%;text-align:left;font-size:6.666667cqw;font-weight:300;line-height:15cqw;height:15cqw}
+.calendar-view-menu>button:disabled{color:#777}
+.calendar-view-menu,.calendar-more-menu{touch-action:none}
+.calendar-view-menu>button[data-contact=true]{color:var(--accent)}
+.calendar-more-menu{position:absolute;top:19.895833cqw;left:0;right:0;padding:0 5cqw}
+.calendar-more-menu>button{display:block;width:100%;height:14.375cqw;text-align:left;font-size:6.666667cqw;font-weight:300}
+.calendar-text-input{display:block;width:100%;height:10cqw;margin:0 0 5.833333cqw;border:0;border-radius:0;padding:1.25cqw 2.083333cqw;background:#ccc;color:#000;font-family:inherit;font-size:5cqw;line-height:7.5cqw}
+.calendar-text-input::placeholder{color:#999;opacity:1}
+.calendar-text-input:focus{background:#fff;outline:3px solid var(--accent);outline-offset:-3px}
+.calendar-event-label{display:block;font-size:3.75cqw;font-weight:400;line-height:5cqw;color:#999;margin-top:6.875cqw;margin-bottom:1.041667cqw}
+.calendar-field-selector{display:block;width:100%;height:9.583333cqw;border:3px solid #fff;text-align:left;padding:0 2.4cqw;font-size:5cqw;font-weight:400;line-height:6.8cqw;white-space:nowrap}
+.calendar-time-label{margin-top:7.5cqw}
+.calendar-keyboard{position:absolute;left:0;right:0;bottom:15cqw;z-index:8}
+.calendar-body-month{top:27.5cqw}
+.calendar-month-grid{position:absolute;inset:0}
+.calendar-month-weekdays{display:grid;grid-template-columns:repeat(7,14.375cqw);font-size:4.166667cqw;font-weight:300;line-height:7.083333cqw;height:7.083333cqw;color:#999}
+.calendar-month-weekdays>span{padding-left:.833333cqw;transform:translateY(-.416667cqw)}
+.calendar-month-days{position:absolute;inset:7.083333cqw 0 0;overflow:hidden}
+.calendar-month-row{position:absolute;left:0;right:0;height:14.375cqw;display:grid;grid-template-columns:repeat(7,14.375cqw)}
+.calendar-month-row>button{position:relative;border-top:1px solid #fff;border-right:1px solid #fff;text-align:left;overflow:hidden;font-size:4.166667cqw;font-weight:300;line-height:5.416667cqw}
+/* The open day's event list follows the rows in the DOM, so pick the last row by class, not :last-child.
+   :where keeps this at the old :last-child weight, so the selected day below still opens its bottom edge. */
+.calendar-month-row:where(:nth-last-child(1 of .calendar-month-row))>button,.calendar-month-expanded-row>button{border-bottom:1px solid #fff}
+.calendar-month-row:where(:nth-last-child(1 of .calendar-month-row)),.calendar-month-expanded-row{height:14.583333cqw}
+.calendar-month-expanded-row>button.selected{border-bottom:0}
+.calendar-month-row>button>span{position:absolute;left:.833333cqw;top:6.875cqw}
+/* Native Month shows its first month's leading/trailing days in the normal colour; after any move to another month (and in later Month sessions) they are white at 45% (#737373 on black, peak 115). Alpha white rather than opaque #737373: Chromium's text contrast darkens opaque mid-grey glyphs to 69% of the native ink, white at 45% alpha matches it (ratio 1.00). */
+.calendar-month-dim .calendar-month-row>button.outside{color:#ffffff73}
+/* Native marks a day with events by a 15x1 px accent dash 10 px below the cell's top line, 9 px from its right line (Fri Dec 11, recording 697237a2). Further events stack 3 px lower (not recorded). The subject stays in the accessible name. */
+.calendar-month-row>button>small{display:block;position:absolute;top:1.875cqw;right:1.666667cqw;width:3.125cqw;height:1px;overflow:hidden;background:var(--accent);font-size:0}
+.calendar-month-row>button>small:nth-of-type(2){top:calc(1.875cqw + 3px)}.calendar-month-row>button>small:nth-of-type(3){top:calc(1.875cqw + 6px)}
+.calendar-month-events:not(:has(button)){pointer-events:none}
+/* The panel is clipped at its own bottom edge, which is the next row's top, while rows move (native: text stays fully opaque and is cut by the rows). */
+.calendar-month-events{clip-path:inset(-3cqw -10cqw calc(100% - var(--visible,1000px)) -10cqw)}
+@media(prefers-reduced-motion:reduce){.calendar-heading-track,.calendar-body,.calendar-commands{will-change:auto}.calendar-footer.app-bar{transition:none}}
+
+
+.calendar-retiring{position:absolute;inset:0;background:#000;pointer-events:none;transform-origin:0 0;z-index:4}
+
+.calendar-form-page{position:absolute;inset:0 0 15cqw;background:#000;z-index:3;transform-origin:0 0;transition:translate 200ms ease-out}
+.calendar-form-page>header{position:absolute;left:0;right:0;top:0;height:21.875cqw;padding:3.125cqw 4.791667cqw 0 4.583333cqw;background:#000;z-index:1}
+.calendar-form-page h1,.calendar-details h1,.calendar-attendees-page h1{font-size:4.5cqw;font-weight:600;line-height:6.25cqw}
+.calendar-form-page>header p{font-size:3.75cqw;line-height:5cqw;color:#999;margin-top:.416667cqw}
+.calendar-form-scroller{position:absolute;left:0;right:0;top:21.875cqw;bottom:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.calendar-form-scroller::-webkit-scrollbar{display:none}
+.calendar-event-form{padding:2.291667cqw 4.791667cqw 15.2cqw}
+.calendar-more-details{display:block;height:9.583333cqw;border:3px solid #fff;margin-top:8.75cqw;padding:0 2.5cqw;font-size:4.583333cqw;font-weight:600;line-height:8.333333cqw}
+.calendar-extra-details .calendar-event-label{margin-top:6.666667cqw}
+.calendar-extra-details .calendar-calendar-label{margin-top:7.5cqw}
+.calendar-extra-details .calendar-status-label{margin-top:8.958333cqw}
+.calendar-extra-details .calendar-attendees-label{margin-top:9.166667cqw}
+.calendar-field-selector[data-contact-inside],.calendar-more-details[data-contact-inside]{background:var(--accent)}
+.calendar-calendar-select{display:flex;align-items:center;gap:1.666667cqw;padding-left:1.458333cqw;font-size:4.583333cqw;font-weight:600}
+.calendar-calendar-select>i{flex:none;width:5.208333cqw;height:5.208333cqw;background:var(--accent)}
+.calendar-attendees{text-align:center;padding:0;font-size:4.583333cqw;font-weight:600}
+.calendar-status-list{background:#fff;border:3px solid var(--accent);color:#000;font-size:5cqw}
+.calendar-status-list>button{display:block;width:100%;height:12.916667cqw;padding:0 1.666667cqw;text-align:left}
+.calendar-status-list>button[aria-selected=true]{color:var(--accent)}
+.calendar-private{display:flex;align-items:center;gap:2.291667cqw;margin-top:10.416667cqw;font-size:4.583333cqw}
+.calendar-private>i{display:grid;place-items:center;width:6.458333cqw;height:6.458333cqw;border:3px solid #fff;font:600 5cqw/1 'Segoe WP',sans-serif;font-style:normal}
+.calendar-extra-details .calendar-description-label{margin-top:5.208333cqw}
+.calendar-description{display:block;height:9.583333cqw;margin:0;resize:none;overflow:hidden}
+.calendar-choose{position:absolute;inset:0;background:#1f1f1f;z-index:11}
+.calendar-choose>h2{position:absolute;left:4.791667cqw;top:2.708333cqw;font-size:4.625cqw;font-weight:600;line-height:6.666667cqw;translate:0 -.208333cqw}
+.calendar-choose-list{position:absolute;left:0;right:0;top:13.75cqw;bottom:0;overflow:auto;scrollbar-width:none}
+.calendar-choose-list::-webkit-scrollbar{display:none}
+.calendar-choose-list>div{padding-bottom:23.333333cqw}
+.calendar-choose-list button{display:block;width:100%;height:14.583333cqw;padding:0 4.791667cqw;text-align:left;font-size:6.55cqw;font-weight:300;line-height:14.583333cqw;white-space:nowrap}
+.calendar-choose-list button.chosen{color:var(--accent)}
+.calendar-attendees-page,.calendar-details{position:absolute;inset:0 0 15cqw;background:#000;z-index:4;padding:3.125cqw 4.791667cqw 0 4.583333cqw}
+.calendar-details{z-index:2}
+.calendar-attendees-page>h2{margin-top:10.625cqw;font-size:6cqw;font-weight:300;line-height:7.5cqw;color:#999}
+.calendar-attendees-page>h2+button{margin-top:7.7cqw}
+.calendar-attendees-page>h2~h2{margin-top:11.04cqw}
+.calendar-add-someone{display:flex;align-items:center;gap:3.541667cqw;padding-left:2.3cqw;font-size:8cqw;font-weight:300;line-height:10cqw}
+.calendar-add-someone>i{position:relative;width:8.75cqw;height:8.75cqw;border:.625cqw solid #fff;border-radius:50%}
+.calendar-add-someone>i:before,.calendar-add-someone>i:after{content:'';position:absolute;background:#fff;left:50%;top:50%;translate:-50% -50%}
+.calendar-add-someone>i:before{width:4.2cqw;height:.625cqw}
+.calendar-add-someone>i:after{width:.625cqw;height:4.2cqw}
+.calendar-details>h2{margin-top:8.75cqw;font-size:8.333333cqw;font-weight:300;line-height:10cqw;word-break:break-word}
+.calendar-details-when{font-size:4.722222cqw;font-weight:600;line-height:6cqw;color:var(--accent)}
+.calendar-details-row{margin-top:0;font-size:4.583333cqw;line-height:6cqw}
+.calendar-details-when+.calendar-details-row,.calendar-details-when~.calendar-details-row:first-of-type{margin-top:8.583333cqw}
+.calendar-details-row>span{color:#999}
+.calendar-details-note{margin-top:6cqw;color:#999;font-size:4.583333cqw}
+.calendar-event-row{display:flex;align-items:flex-start;width:100%;margin:-1.666667cqw 0 0 -.416667cqw;text-align:left;color:#fff}
+.calendar-event-row>time{flex:none;width:22.5cqw;font-size:4.583333cqw;font-weight:300;line-height:5.416667cqw}
+.calendar-event-row b{display:block;font-size:4.583333cqw;font-weight:600;line-height:5.416667cqw;color:var(--accent)}
+.calendar-event-row small{display:block;font-size:4.375cqw;line-height:5.416667cqw;color:#999}
+.calendar-day-hours{position:relative}
+.calendar-day-event{position:absolute;left:15cqw;right:0;padding:1.5cqw 0 0 4.375cqw;text-align:left;overflow:hidden;z-index:1}
+.calendar-day-event:before{content:'';position:absolute;left:0;top:2px;bottom:0;width:2.5cqw;background:var(--accent)}
+.calendar-day-event>b{display:block;font-size:4.375cqw;font-weight:600;line-height:5.416667cqw;color:var(--accent)}
+.display:has(.route-session[data-active=true] .calendar-choose)>.status-bar{background:#1f1f1f}
+.calendar-quick-slot{position:absolute;left:15.416667cqw;right:0;height:13.541667cqw;z-index:2}
+.calendar-quick{display:block;width:100%;height:100%;margin:0;padding:0 2.083333cqw;border:.416667cqw solid var(--accent);border-left-width:2.083333cqw;border-right-width:.208333cqw;background:#fff;color:#000;font:inherit;font-size:5cqw;outline:0}
+.native-calendar[data-quick] .calendar-heading-item:not(.selected){visibility:hidden}
+.calendar-event-label.calendar-time-details{margin-top:9.583333cqw}
+.calendar-command:disabled{opacity:.45}
+.calendar-event-row[data-control-contact]{transition:none}
+.calendar-event-row:not([data-control-contact]){transition:transform 50ms ease-out}
+/* A tapped row stays pressed while the app bar swaps (native 13 frames), then springs back in 4 as the details page starts. */
+.calendar-event-row[data-opening]:not([data-control-contact]){transition:transform 66.667ms ease-out 216.667ms}
+.native-calendar.calendar-editor-closing .calendar-form-page{pointer-events:none}
+.calendar-event-row[data-opening=month]:not([data-control-contact]){transition-delay:181ms}/* Month: the tilt is released over the 67 ms before the page arrives (native ev-dir2 8174-8237 ms) */

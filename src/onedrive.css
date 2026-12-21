@@ -1,0 +1,20 @@
+.page.page-onedrive{position:absolute;inset:0;padding:0}
+.drive-files{height:100%;position:relative;overflow:hidden;background:#fff;color:#222;touch-action:none;user-select:none}
+.drive-files header{position:absolute;top:3.125cqw;left:4.375cqw;display:flex;gap:5cqw;white-space:nowrap;z-index:1}
+.drive-files header button{font:350 15cqw/18cqw 'Segoe WP Semilight',sans-serif;color:#a7a7a7}
+.drive-files header button[aria-current]{color:#222}
+.drive-retry{position:absolute;inset:23cqw 0 0;width:100%;text-align:start;cursor:pointer}
+.drive-retry:active,.drive-files header button:active{opacity:1}
+.drive-error{position:absolute;top:5cqw;left:7.5cqw;right:4cqw;font:400 5.833333cqw/7.8125cqw 'Segoe WP',sans-serif}
+.drive-error>span{display:block;font:350 5.833333cqw/7.8125cqw 'Segoe WP Semilight',sans-serif}
+.drive-files[data-loading=true] .drive-error{opacity:0}
+.drive-loading{position:absolute;inset:54% 0 auto;text-align:center;font-size:5cqw;pointer-events:none}
+.drive-files[data-returning=true]::after{position:absolute;inset:0;content:'';background:#000;pointer-events:none;animation:drive-return .8s both}
+@keyframes drive-return{0%,58%{opacity:1}100%{opacity:0}}
+.display:has(.route-session[data-active=true] .drive-files)>.status-bar{background:var(--room-tray-background,#094ab1);color:white}
+.display:has(.route-session[data-active=true] .drive-files)>.status-bar .native-raster,.display:has(.drive-splash)>.status-bar .native-raster{filter:none}
+.splash.drive-splash{background:#094ab2;gap:1.875cqw;color:#fff;font:400 12.5cqw/1 'Segoe WP',sans-serif;letter-spacing:-.55cqw;animation:drive-launch .82s linear both}
+@keyframes drive-launch{0%,15%{opacity:0;transform:perspective(800px) rotateY(-83deg)}20%{opacity:1}50%,54%{opacity:1;transform:none}56%,100%{opacity:0;transform:none}}
+.drive-splash::before{content:'';width:20cqw;height:12.5cqw;background:url('/native/onedrive-cloud.svg') center/contain no-repeat}
+.display:has(.drive-splash)>.status-bar{z-index:7;background:transparent;color:white}
+@media(prefers-reduced-motion:reduce){.drive-files[data-returning=true]::after{display:none}}

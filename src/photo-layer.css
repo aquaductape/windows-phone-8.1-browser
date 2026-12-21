@@ -1,0 +1,12 @@
+/* Page shell shared by the camera, crop and picture chooser (480x800 coordinates are cqw = px / 4.8). */
+.pf{position:absolute;inset:0;background:#000;color:#fff;overflow:hidden}
+.page:has(>.pf){position:absolute;inset:0;padding:0;overflow:hidden}
+.pf[data-overlay]{z-index:5;inset:6.666667cqw 0 0}
+.pf[data-overlay][data-full]{inset:0}
+.pf[data-nested]{z-index:auto;inset:0}
+/* Bottom app bar: #1f1f1f, 72 px, one centred round command and the overflow dots at the right. */
+.pf-bar{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:#1f1f1f;display:grid;place-items:center}
+.pf-bar>.picture-camera{margin-top:-.416667cqw}
+.pf-bar>.picture-camera:disabled{opacity:.45}
+.pf-more{position:absolute;right:0;top:0;width:15cqw;height:10cqw;color:#fff}
+.pf-more::before{content:'';position:absolute;inset:0 0 auto;height:15cqw;background:currentColor;mask:url('/native/icons/overflow-dots.svg') center top/100% auto no-repeat}

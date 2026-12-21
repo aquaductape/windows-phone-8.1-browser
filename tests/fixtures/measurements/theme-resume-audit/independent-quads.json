@@ -1,0 +1,252 @@
+{
+  "method": "Original exact-color connected components -> convex hull ->1.5px polygon approximation; separate from text-feature fit. Source half-open boundary compared to native opaque pixel centers.",
+  "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+  "samples": [
+    {
+      "phase": "exit",
+      "frame": 2380,
+      "elapsedAfterReleaseMs": 131.0603,
+      "pixelSha256": "38846fbf2b2cd76f34cfd516b16c551304b758bfe1f8ac14ffe2696d7ee9c0d9",
+      "sourceRect": [
+        24,
+        56,
+        210,
+        210
+      ],
+      "colorRGB": [
+        162,
+        0,
+        37
+      ],
+      "measuredPixelCenterQuad": [
+        [
+          36.5,
+          58.5
+        ],
+        [
+          241.5,
+          63.5
+        ],
+        [
+          241.5,
+          267.5
+        ],
+        [
+          36.5,
+          265.5
+        ]
+      ],
+      "opaquePixelBounds": [
+        36,
+        58,
+        206,
+        210
+      ]
+    },
+    {
+      "phase": "exit",
+      "frame": 2384,
+      "elapsedAfterReleaseMs": 158.8503,
+      "pixelSha256": "93aa13316b11acd09e59504b1dd3e9b2759985e71cb52e60068f07f911a62231",
+      "sourceRect": [
+        24,
+        56,
+        210,
+        210
+      ],
+      "colorRGB": [
+        162,
+        0,
+        37
+      ],
+      "measuredPixelCenterQuad": [
+        [
+          61.5,
+          64.5
+        ],
+        [
+          249.5,
+          80.5
+        ],
+        [
+          249.5,
+          274.5
+        ],
+        [
+          61.5,
+          267.5
+        ]
+      ],
+      "opaquePixelBounds": [
+        61,
+        64,
+        189,
+        211
+      ]
+    },
+    {
+      "phase": "exit",
+      "frame": 2386,
+      "elapsedAfterReleaseMs": 172.7396,
+      "pixelSha256": "240e679095a4d29ff663529ff287bdc63e67f3f34d67a5efebbd8b501bcbdb2f",
+      "sourceRect": [
+        24,
+        56,
+        210,
+        210
+      ],
+      "colorRGB": [
+        162,
+        0,
+        37
+      ],
+      "measuredPixelCenterQuad": [
+        [
+          81.5,
+          72.5
+        ],
+        [
+          228.5,
+          97.5
+        ],
+        [
+          228.5,
+          281.5
+        ],
+        [
+          81.5,
+          271.5
+        ]
+      ],
+      "opaquePixelBounds": [
+        81,
+        72,
+        148,
+        210
+      ]
+    },
+    {
+      "phase": "entry",
+      "frame": 2442,
+      "elapsedAfterReleaseMs": 561.6697,
+      "pixelSha256": "87ac9c05cf8c51ed7289b18b9323aea7a98ffe5e0ab41dcaaed942541a488841",
+      "sourceRect": [
+        24,
+        570,
+        160,
+        160
+      ],
+      "colorRGB": [
+        61,
+        61,
+        61
+      ],
+      "measuredPixelCenterQuad": [
+        [
+          8.5,
+          569.5
+        ],
+        [
+          163.5,
+          572.5
+        ],
+        [
+          163.5,
+          734.5
+        ],
+        [
+          8.5,
+          728.5
+        ]
+      ],
+      "opaquePixelBounds": [
+        8,
+        569,
+        156,
+        166
+      ]
+    },
+    {
+      "phase": "entry",
+      "frame": 2450,
+      "elapsedAfterReleaseMs": 617.2452,
+      "pixelSha256": "74ff260468bad866f87d411f6bd70b309f8b98b44562813186c3e678e8ed1099",
+      "sourceRect": [
+        24,
+        570,
+        160,
+        160
+      ],
+      "colorRGB": [
+        61,
+        61,
+        61
+      ],
+      "measuredPixelCenterQuad": [
+        [
+          19.5,
+          570.5
+        ],
+        [
+          177.5,
+          571.5
+        ],
+        [
+          177.5,
+          731.5
+        ],
+        [
+          19.5,
+          729.5
+        ]
+      ],
+      "opaquePixelBounds": [
+        19,
+        570,
+        159,
+        162
+      ]
+    },
+    {
+      "phase": "entry",
+      "frame": 2464,
+      "elapsedAfterReleaseMs": 714.5008,
+      "pixelSha256": "e381dca96121b3377955fcaf175316b0f874a6487466fed5c8c836753ec6b82e",
+      "sourceRect": [
+        24,
+        570,
+        160,
+        160
+      ],
+      "colorRGB": [
+        61,
+        61,
+        61
+      ],
+      "measuredPixelCenterQuad": [
+        [
+          23.5,
+          570.5
+        ],
+        [
+          182.5,
+          570.5
+        ],
+        [
+          182.5,
+          729.5
+        ],
+        [
+          23.5,
+          729.5
+        ]
+      ],
+      "opaquePixelBounds": [
+        23,
+        570,
+        160,
+        160
+      ]
+    }
+  ]
+}

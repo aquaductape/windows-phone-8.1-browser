@@ -1,0 +1,65 @@
+.page-messages .app-header>p,.message-caption,.message-attach>header,.message-picture>header{font-size:4.722222cqw;font-weight:600;line-height:6.041667cqw;position:relative;top:.208333cqw}
+.page-messages .app-header>p{translate:-.416667cqw 0}
+.page-messages .app-header h1,.message-picture nav{font:350 15cqw/18cqw 'Segoe WP Semilight',sans-serif;translate:-.416667cqw -.833333cqw}
+.page-messages .no-messages,.message-no-contacts,.message-picture>p{color:#999;font:350 7.777778cqw/8.333333cqw 'Segoe WP Semilight',sans-serif}
+.page-messages .no-messages{margin:6.875cqw 0 0 -.416667cqw}
+.message-caption,.message-attach>header,.message-picture>header{padding-top:3.333333cqw}
+.message-bar.app-bar{padding:2.5cqw 0 0;height:15cqw;min-height:15cqw;transition:height 300ms cubic-bezier(.19,.8,.35,1);overflow:hidden;z-index:2}
+.message-bar.app-bar[data-expanded]{height:min(68.125cqw,100%)}
+.message-bar.app-bar .app-command{width:10cqw}
+.message-bar.app-bar .app-command:disabled{opacity:1;color:#848484}
+.message-bar.app-bar .app-command[data-control-contact]{transform:translateY(-1.041667cqw)}
+.message-bar .app-command[data-contact-return]{transition:transform 100ms ease-out}
+.message-bar.app-bar[data-expanded] .app-command small{display:block;margin-top:1.041667cqw;font:400 2.777778cqw/3.333333cqw 'Segoe WP',sans-serif}
+.message-more,.message-picture footer>span{position:absolute;right:0;top:0;width:15cqw;height:10cqw}
+.message-more:active{opacity:1}
+.message-menu{position:absolute;top:20.416667cqw;left:0;width:100%}
+.message-menu-row{display:block;width:100%;height:13.75cqw;padding-inline:5cqw;text-align:left;font:350 6.666667cqw/1 'Segoe WP Semilight',sans-serif}
+.page-message-search>.text-input{width:100%;height:10cqw;margin-top:1.458333cqw;padding:0 1.25cqw;background:#ccc;border:.625cqw solid transparent;color:#000}
+.page-message-search>.text-input:focus{background:#fff;border-color:var(--accent);outline:0}
+.page-message-search>.text-input:focus::placeholder{color:transparent}
+.soft-keyboard:is([data-mode=recipient],[data-mode=message-search]){padding-top:1.25cqw}
+.soft-keyboard:is([data-mode=recipient],[data-mode=message-search]) .soft-keyboard-toolbar,.soft-keyboard[data-mode=message-search] .soft-keyboard-emoji{display:none}
+.soft-keyboard[data-mode=message-search] button.soft-keyboard-space{flex:1}
+.page-compose .native-recipient{position:relative;border-color:transparent}
+.page-compose .native-recipient>span,.page-compose .native-recipient input{translate:0 1.25cqw}
+.page-compose .native-recipient>button{translate:0 2.708333cqw}
+.page-compose .native-recipient>button:active{opacity:1;transform:translate(-.625cqw,1.041667cqw);background:white;color:black}
+/* Native caret gripper (compose.png, WVGA): white 21x20.5 px disc centred on the field underline at (64,96), a 2 px accent ring 2 px inside its edge, no grey halo. The half-pixel shift keeps the edge antialiased as natively rather than snapped to the pixel grid. */
+.page-compose .native-recipient:has(input:focus:placeholder-shown):after{content:'';position:absolute;left:6.25cqw;bottom:-2.34375cqw;width:4.375cqw;height:4.270833cqw;background:#fff;z-index:2;border-radius:50%;box-shadow:inset 0 0 0 .416667cqw #fff,inset 0 0 0 .833333cqw var(--accent);transform:translateX(-.104167cqw);pointer-events:none}
+.message-no-contacts{margin-top:14.166667cqw}
+.message-no-contacts button{display:block;color:white;margin-top:7.5cqw;text-align:left}
+.page-message-attach,.page-message-picture{position:absolute;inset:0;padding:0}
+.display:has(.route-session[data-active=true] .message-attach)>.status-bar,.message-attach{background:#1f1f1f}
+.message-attach,.message-picture{position:absolute;inset:0;padding:0 5cqw}
+.message-attach>div{margin-top:6.666667cqw}
+.message-attach button{display:block;position:relative;left:-.625cqw;top:-.208333cqw;width:100%;height:17.1875cqw;text-align:left;font:350 7.777778cqw/8.333333cqw 'Segoe WP Semilight',sans-serif}
+.message-picture{overflow:hidden}
+.message-picture nav{display:flex;gap:4.583333cqw;white-space:nowrap}
+.message-picture nav button{color:#666}.message-picture nav .selected{color:white}
+.message-picture>p{margin:8.541667cqw 0 0 -.416667cqw}
+.message-picture footer{position:absolute;bottom:0;left:0;right:0;height:15cqw;background:#1f1f1f;display:grid;place-items:center}
+.picture-camera{position:relative;width:10cqw;height:10cqw}.picture-camera::before{content:'';position:absolute;inset:0;background:white;mask:url('/native/icons/circle.svg') center/contain no-repeat}
+.picture-camera .icon{width:10cqw;height:10cqw}
+@media(prefers-reduced-motion:reduce){.message-bar.app-bar{transition:none}.message-bar.app-bar .app-command[data-control-contact]{transform:none}}
+
+.page-message-drafts .no-drafts{margin:9.166667cqw 0 0 -.416667cqw;color:#999;font:350 7.777778cqw/8.333333cqw 'Segoe WP Semilight',sans-serif}
+.message-settings-body{padding-top:.833333cqw}
+.message-settings-body .setting-switch-field{height:19.166667cqw;margin:0}
+.message-settings-body .setting-switch-field>span{position:relative;left:-.416667cqw;top:-1.041667cqw;font-family:'Segoe WP Semilight',sans-serif;font-weight:350}
+.message-settings-body .setting-switch-field:first-child{height:20.833333cqw}
+.message-settings-body .message-download{margin-bottom:10cqw}
+.message-settings-body .setting-choice:disabled{border-color:#666;color:#777}
+.message-settings-body .setting-caption{position:relative;top:.625cqw;margin:-.416667cqw 0 14.166667cqw;line-height:4.583333cqw}
+.message-settings-body .sms-center{margin-bottom:5.625cqw}
+.message-settings-body .sms-center button{min-width:65.75%;height:10cqw}
+
+.message-more::before,.message-picture footer>span::before{content:'';position:absolute;inset:0 0 auto;height:15cqw;background:currentColor;mask:url('/native/icons/overflow-dots.svg') center top/100% auto no-repeat;pointer-events:none}
+.page-compose .native-recipient:before{content:'';position:absolute;bottom:-.416667cqw;left:0;right:0;height:.208333cqw;background:white;z-index:1;pointer-events:none}
+.soft-keyboard:is([data-mode=recipient],[data-mode=message-search]) button:not(:active){background:#474747}
+.soft-keyboard:is([data-mode=recipient],[data-mode=message-search]) .soft-keyboard-rows button{padding-bottom:.833333cqw}
+
+.message-settings-body>.setting-caption:first-of-type{margin-bottom:15.833333cqw}
+.message-settings-body>.setting-caption:nth-of-type(2){margin-bottom:15.416667cqw}
+.native-settings.native-setting-message-settings .native-settings-body{padding-bottom:5.708333cqw}
+.message-attach button[data-control-contact]{translate:.625cqw .833333cqw}

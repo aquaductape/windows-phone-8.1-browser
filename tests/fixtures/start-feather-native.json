@@ -1,0 +1,71 @@
+{
+  "recordingId": "05297612f014423bb653993f356a593e",
+  "sourceQuality": "preciseReferenceChecksPassed=true; all observed compositor samples present; BGRA lossless",
+  "origin": "touch action end681.2151ms; host dispatch observations do not acknowledge guest processing",
+  "samples": [
+    {
+      "sourceFrame": 129,
+      "sourceTimeMs": 895.9621,
+      "runtimeTimeMs": 214.747,
+      "tile": "kidcorner",
+      "bounds": [
+        231.259,
+        503.176,
+        449.601,
+        728.78
+      ],
+      "tolerance": 3,
+      "inliers": 48,
+      "nativeFitMedianError": 0.0753,
+      "measurement": "original glyph SIFT fit constrained to native vertical plane; full native pixels retained"
+    },
+    {
+      "sourceFrame": 136,
+      "sourceTimeMs": 944.5812,
+      "runtimeTimeMs": 263.3661,
+      "tile": "calendar",
+      "bounds": [
+        14.718,
+        500.131,
+        220.962,
+        718.077
+      ],
+      "tolerance": 4,
+      "inliers": 17,
+      "nativeFitMedianError": 0.0926,
+      "measurement": "original glyph SIFT fit constrained to native vertical plane; full native pixels retained"
+    },
+    {
+      "sourceFrame": 146,
+      "sourceTimeMs": 1014.0577,
+      "runtimeTimeMs": 332.8426,
+      "tile": "people",
+      "bounds": [
+        10.626,
+        273.737,
+        214.239,
+        491.075
+      ],
+      "tolerance": 3,
+      "inliers": 21,
+      "nativeFitMedianError": 0.1522,
+      "measurement": "original glyph SIFT fit constrained to native vertical plane; full native pixels retained"
+    },
+    {
+      "sourceFrame": 155,
+      "sourceTimeMs": 1076.5383,
+      "runtimeTimeMs": 395.3232,
+      "tile": "phone",
+      "bounds": [
+        6,
+        40,
+        202,
+        265
+      ],
+      "tolerance": 3,
+      "inliers": 50,
+      "nativeFitMedianError": 0.1111,
+      "measurement": "literal native blue-pixel silhouette, half-open bounds"
+    }
+  ]
+}

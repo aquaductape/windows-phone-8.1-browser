@@ -1,0 +1,119 @@
+{
+  "recordingId": "965606fc73ca4d449df4eac86314efbb",
+  "step": 10,
+  "incomingEpochAfterUpMs": 299.3115,
+  "roi": [
+    458,
+    33,
+    22,
+    147
+  ],
+  "threshold": "neutralRGB max-min<3 and min>8",
+  "samples": [
+    {
+      "frameIndex": 2986,
+      "sourcePts": "207947270",
+      "pixelSha256": "de459c1261469b0663bbf7c74bdb8355ac0025c3bf8dbe386a6f632ed3d9dd33",
+      "afterUpMs": 466.0114,
+      "bounds": null,
+      "count": 0,
+      "maxGray": 0
+    },
+    {
+      "frameIndex": 2987,
+      "sourcePts": "208016455",
+      "pixelSha256": "95b71a6b315f82998e016f646621d33d5dc17872bf7939e7829417e6518054a1",
+      "afterUpMs": 472.9299,
+      "bounds": [
+        463,
+        58,
+        480,
+        99
+      ],
+      "count": 216,
+      "maxGray": 27
+    },
+    {
+      "frameIndex": 2988,
+      "sourcePts": "208085902",
+      "pixelSha256": "95b71a6b315f82998e016f646621d33d5dc17872bf7939e7829417e6518054a1",
+      "afterUpMs": 479.8746,
+      "bounds": [
+        463,
+        58,
+        480,
+        99
+      ],
+      "count": 216,
+      "maxGray": 27
+    },
+    {
+      "frameIndex": 2989,
+      "sourcePts": "208155679",
+      "pixelSha256": "a109417c544a59b1828af346f3b393b077cbeb9c50ce93def2dc82b20788d9db",
+      "afterUpMs": 486.8523,
+      "bounds": [
+        472,
+        63,
+        480,
+        94
+      ],
+      "count": 128,
+      "maxGray": 61
+    },
+    {
+      "frameIndex": 2990,
+      "sourcePts": "208225063",
+      "pixelSha256": "a109417c544a59b1828af346f3b393b077cbeb9c50ce93def2dc82b20788d9db",
+      "afterUpMs": 493.7907,
+      "bounds": [
+        472,
+        63,
+        480,
+        94
+      ],
+      "count": 128,
+      "maxGray": 61
+    },
+    {
+      "frameIndex": 2991,
+      "sourcePts": "208294617",
+      "pixelSha256": "948dd9a614602b9d4d53c185fcb845481c864cbb9b9a0074743cbc33635aaeca",
+      "afterUpMs": 500.7461,
+      "bounds": null,
+      "count": 0,
+      "maxGray": 0
+    }
+  ],
+  "independentTemplate": {
+    "recordingId": "8283a130f9c24e7586a80da69c706a0e",
+    "frameIndex": 1953,
+    "roi": [
+      20,
+      50,
+      56,
+      65
+    ]
+  },
+  "maskFits": [
+    {
+      "frameIndex": 2987,
+      "translation": [
+        437.5,
+        1.25
+      ],
+      "alpha": 0.10614413,
+      "cosineSimilarity": 0.9799483
+    },
+    {
+      "frameIndex": 2989,
+      "translation": [
+        447.5,
+        1
+      ],
+      "alpha": 0.24366988,
+      "cosineSimilarity": 0.99804248
+    }
+  ],
+  "caveat": "Two independent visible decoded poses;2988 repeats2987 and2990 repeats2989. Adjacent absent samples constrain onset/end. No hidden full-page geometry or universalBack behavior inferred."
+}

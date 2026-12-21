@@ -1,0 +1,879 @@
+{
+  "recordingId": "6cbe8e249c894c7894bcd6ea7e19f350",
+  "source": "step10 original compositor PNGs; pixel metadata from frame-index.jsonl",
+  "sourceScenarioSha256": "a62df2516ee249665b9f04f62487c2192d9876abb7de4a4f3e19749303b2cb6d",
+  "upMs": 21578.8972,
+  "oldControlsCutBoundsMs": [
+    7.5326,
+    21.4565
+  ],
+  "newControlsCutBoundsMs": [
+    42.2567,
+    56.1815
+  ],
+  "oldControlsCutMs": 14.5,
+  "newControlsCutMs": 49.22,
+  "newCenter": [
+    240,
+    436
+  ],
+  "newSelectedSize": 144,
+  "oldCenter": [
+    345.3,
+    119.7
+  ],
+  "oldSelectedSize": 66,
+  "limitations": [
+    "Source precision is false: one unencoded compositor sample, four cadence gaps and high host load; no guest processing or frame generation acknowledgement.",
+    "Observed cuts bisect literal presented brackets; not universal OS constants.",
+    "Dominant flat-color component bounds exclude antialiasing edges and can differ by one pixel from geometric face bounds.",
+    "Compact control resting anchors have a separately measured static offset, not absorbed into face tolerance."
+  ],
+  "samples": [
+    {
+      "frame": 3104,
+      "afterUp": 7.5326,
+      "kid": [
+        180,
+        376,
+        120,
+        120,
+        37,
+        61,
+        153
+      ],
+      "mail": [
+        313,
+        88,
+        65,
+        65,
+        62,
+        101,
+        255
+      ],
+      "sourcePts": "215864298",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "6e7a574b2562e56ec01b61ee80fae3f98907f458975cb93d7f27e45f8185af61"
+    },
+    {
+      "frame": 3106,
+      "afterUp": 21.4565,
+      "kid": [
+        181,
+        377,
+        118,
+        118,
+        37,
+        61,
+        153
+      ],
+      "mail": [
+        313,
+        88,
+        65,
+        65,
+        62,
+        101,
+        255
+      ],
+      "sourcePts": "216003537",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "a722647738d9ce5fa9c2314b66de570612203c9616c858916009a1d9e553f102"
+    },
+    {
+      "frame": 3109,
+      "afterUp": 42.2567,
+      "kid": [
+        180,
+        376,
+        119,
+        120,
+        37,
+        61,
+        153
+      ],
+      "mail": [
+        313,
+        88,
+        65,
+        65,
+        62,
+        101,
+        255
+      ],
+      "sourcePts": "216211539",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "31cd35d3acb04251e71f7cdf827927ae58aa8cc15c571933eef80c4d0ae9407c"
+    },
+    {
+      "frame": 3111,
+      "afterUp": 56.1815,
+      "kid": [
+        180,
+        376,
+        119,
+        120,
+        37,
+        61,
+        153
+      ],
+      "mail": [
+        313,
+        88,
+        65,
+        65,
+        62,
+        101,
+        255
+      ],
+      "sourcePts": "216350787",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "b61e7a1d22ae753be5422b795e2588bc660f8e30164bc7c256af6c36afe5dc07",
+      "controlMaxGray": 168,
+      "unpinBounds": [
+        282,
+        366,
+        311,
+        395
+      ]
+    },
+    {
+      "frame": 3113,
+      "afterUp": 70.0576,
+      "kid": [
+        174,
+        370,
+        131,
+        132,
+        51,
+        82,
+        208
+      ],
+      "mail": [
+        316,
+        91,
+        59,
+        59,
+        48,
+        79,
+        199
+      ],
+      "sourcePts": "216489548",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "0eecdbc34b8844fb2a2d3e5f365a4e8b8a5ae33e4f9f1fab45828f8deb0412d7",
+      "controlMaxGray": 217,
+      "unpinBounds": [
+        286,
+        358,
+        319,
+        391
+      ]
+    },
+    {
+      "frame": 3115,
+      "afterUp": 83.9383,
+      "kid": [
+        171,
+        367,
+        138,
+        139,
+        54,
+        89,
+        224
+      ],
+      "mail": [
+        317,
+        91,
+        57,
+        58,
+        44,
+        72,
+        183
+      ],
+      "sourcePts": "216628355",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "6793c5b1ef525286223d9bfad02eb2fdf86c3107b4529b6a4247ab23aef82d1e",
+      "controlMaxGray": 231,
+      "unpinBounds": [
+        288,
+        354,
+        323,
+        389
+      ]
+    },
+    {
+      "frame": 3117,
+      "afterUp": 97.8483,
+      "kid": [
+        167,
+        363,
+        145,
+        146,
+        57,
+        93,
+        234
+      ],
+      "mail": [
+        317,
+        92,
+        56,
+        56,
+        42,
+        69,
+        173
+      ],
+      "sourcePts": "216767455",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "9365e40a29aea183324a91dc441fad85257497e326bf3f443624f99f486cdc36",
+      "controlMaxGray": 239,
+      "unpinBounds": [
+        291,
+        350,
+        327,
+        386
+      ]
+    },
+    {
+      "frame": 3122,
+      "afterUp": 132.5863,
+      "kid": [
+        165,
+        361,
+        149,
+        150,
+        59,
+        95,
+        241
+      ],
+      "mail": [
+        317,
+        92,
+        56,
+        56,
+        40,
+        66,
+        166
+      ],
+      "sourcePts": "217114835",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "13fbb6ae467b53781e364a4d6549f316fc9f33644a527b2a6db8bf7f14ea5ca0",
+      "controlMaxGray": 244,
+      "unpinBounds": [
+        292,
+        347,
+        330,
+        385
+      ]
+    },
+    {
+      "frame": 3124,
+      "afterUp": 146.4644,
+      "kid": [
+        166,
+        361,
+        148,
+        150,
+        60,
+        97,
+        246
+      ],
+      "mail": [
+        318,
+        93,
+        55,
+        55,
+        39,
+        64,
+        161
+      ],
+      "sourcePts": "217253616",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "073359866d3b877c7f96a698a09522b82d335b9d93467390002a52c774e3dffe",
+      "unpinBounds": [
+        292,
+        348,
+        330,
+        385
+      ]
+    },
+    {
+      "frame": 3126,
+      "afterUp": 160.3458,
+      "kid": [
+        166,
+        362,
+        148,
+        149,
+        61,
+        99,
+        249
+      ],
+      "mail": [
+        318,
+        93,
+        55,
+        55,
+        38,
+        63,
+        158
+      ],
+      "sourcePts": "217392430",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "f8de18a43195acf390a95586377b4b80efd5950ac1271ae27cbcc90fd8c24ea3",
+      "controlMaxGray": 250,
+      "unpinBounds": [
+        292,
+        348,
+        329,
+        385
+      ]
+    },
+    {
+      "frame": 3128,
+      "afterUp": 174.2295,
+      "kid": [
+        166,
+        362,
+        147,
+        148,
+        61,
+        99,
+        251
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        38,
+        62,
+        156
+      ],
+      "sourcePts": "217531267",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "8f9a5d285992850d67eede6d9bacd54038281c07a31ef9f2256d7915d76cb2f5",
+      "unpinBounds": [
+        291,
+        349,
+        329,
+        386
+      ]
+    },
+    {
+      "frame": 3130,
+      "afterUp": 188.124,
+      "kid": [
+        167,
+        363,
+        146,
+        147,
+        61,
+        100,
+        252
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        38,
+        61,
+        155
+      ],
+      "sourcePts": "217670212",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "cbce745123c4eb772668d945910905a5fbea1a7025cf4c03954127750dbf58e3",
+      "unpinBounds": [
+        291,
+        349,
+        328,
+        386
+      ]
+    },
+    {
+      "frame": 3133,
+      "afterUp": 208.9765,
+      "kid": [
+        167,
+        363,
+        145,
+        146,
+        62,
+        100,
+        253
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        154
+      ],
+      "sourcePts": "217878737",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "633e4aafaa4fd93291e431f1ea68658c8779285e59edd8ac648406b63be3e0bf",
+      "unpinBounds": [
+        291,
+        350,
+        327,
+        386
+      ]
+    },
+    {
+      "frame": 3135,
+      "afterUp": 222.8916,
+      "kid": [
+        168,
+        364,
+        144,
+        145,
+        62,
+        101,
+        254
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218017888",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "93e8d6ed4ff991aef0007597370df20111fbaccff8518805e6ad20b1ca24fdb8",
+      "controlMaxGray": 254,
+      "unpinBounds": [
+        290,
+        350,
+        327,
+        387
+      ]
+    },
+    {
+      "frame": 3137,
+      "afterUp": 236.7538,
+      "kid": [
+        168,
+        364,
+        143,
+        144,
+        62,
+        101,
+        254
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218156510",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "923a8af07630f25af6dbdf0b34121713441e1e10adefaedbbb8075a0f2fa6833",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3139,
+      "afterUp": 250.6344,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218295316",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "994fc963f97c7e19c9cb56164035d6c242b5e1b5ac21fa95b698f0a579029ee8",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3141,
+      "afterUp": 264.5354,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218434326",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "c4b219b9e1f01c9c93604f53542c50f5672b9627a6c05ac68c60f3177bf7119b",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3143,
+      "afterUp": 278.4194,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218573166",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "5defbf6fce6a5dc49846fd6266dd25febfe9ad9438b57e4c217f26d8e5c1916b",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3146,
+      "afterUp": 299.2692,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218781664",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "2f5c48e0e1307f7c951cda8ca38597bcc6c7f9fded30cd435f9262df37737097",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3148,
+      "afterUp": 313.1774,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "218920746",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "60b8e64766585e5fa8dd9b518f2337645169a962a0176aa20496ea3ed618d76a",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3150,
+      "afterUp": 327.0355,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219059327",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "d4e3d9c188e06d3713f76c8eef3c0b6e2440b391db5dcc7d9fff36a042350ae2",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3152,
+      "afterUp": 340.9445,
+      "kid": [
+        169,
+        364,
+        142,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219198417",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "011283edb76a194fc6c40cdf2745108bb853eb1983dea30c3f5105fbfc2416af",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3154,
+      "afterUp": 354.8432,
+      "kid": [
+        168,
+        364,
+        143,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219337404",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "5409d6848952216df8b55cbaa6c2068b41c8b81a7fc97ac2d7e7da6abfc7b6d7",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3156,
+      "afterUp": 368.7153,
+      "kid": [
+        168,
+        364,
+        143,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219476125",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "6df0d87a95cc987261ac5488fccbe409a765e0c500b4501d8beba46c3bfe8f9e",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3158,
+      "afterUp": 382.6378,
+      "kid": [
+        168,
+        364,
+        143,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219615350",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "c4ecd018944da60175a4f4d9eb2eb4b98ce415e332795d28c6c7c385f951395e",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3161,
+      "afterUp": 403.4602,
+      "kid": [
+        168,
+        364,
+        143,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219823574",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "e1040163d2c1695193288a273e610e46b9a88f02a63d53de6169eb7260912cd8",
+      "controlMaxGray": 255,
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    },
+    {
+      "frame": 3163,
+      "afterUp": 417.3348,
+      "kid": [
+        168,
+        364,
+        143,
+        144,
+        62,
+        101,
+        255
+      ],
+      "mail": [
+        318,
+        93,
+        54,
+        54,
+        37,
+        61,
+        153
+      ],
+      "sourcePts": "219962320",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "a5c8fd4041b19bae53aed919040fda2624366ec20ef4cc77fe60098901ee2e46",
+      "unpinBounds": [
+        290,
+        351,
+        326,
+        387
+      ]
+    }
+  ],
+  "compactMediumControlCorroboration": {
+    "frame": 4247,
+    "face": [
+      28,
+      364,
+      144,
+      144
+    ],
+    "unpinWhiteBounds": [
+      150,
+      352,
+      185,
+      386
+    ],
+    "threshold": 180,
+    "sourcePts": "295250774",
+    "pixelSha256": "9ebaeb145a7cf4795cb63663f59ef19905bafeed950c4b5d95f4b67e42f19136"
+  }
+}

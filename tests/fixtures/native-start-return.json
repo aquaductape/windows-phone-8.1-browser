@@ -1,0 +1,723 @@
+{
+  "camera": [
+    240,
+    400,
+    1600
+  ],
+  "homeEpochAfterReleaseMs": 328,
+  "calibrationEpochs": [
+    327.3749,
+    328.3295
+  ],
+  "samples": [
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2126,
+      "timeMs": 27.759,
+      "tile": "onenote",
+      "quad": [
+        [
+          201,
+          391
+        ],
+        [
+          224,
+          391
+        ],
+        [
+          224,
+          466
+        ],
+        [
+          201,
+          469
+        ]
+      ],
+      "tolerance": 3,
+      "pixelSha256": "a736f54eb780f7096e581fe81bb4dfdaa3864230232aedb69801f32868811fbc",
+      "sourcePts": "148007609",
+      "measurement": "Four solid-color face corners, with~1px antialiasing uncertainty; no glyph SIFT."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2131,
+      "timeMs": 62.4682,
+      "tile": "office",
+      "quad": [
+        [
+          199,
+          390
+        ],
+        [
+          235,
+          391
+        ],
+        [
+          235,
+          470
+        ],
+        [
+          199,
+          474
+        ]
+      ],
+      "tolerance": 3,
+      "pixelSha256": "ba0451c297ecee7cf95b37f309d77e1ef6d5de71977f1d64a393172ba8ca588a",
+      "sourcePts": "148354701",
+      "measurement": "Four solid-color face corners, with~1px antialiasing uncertainty; no glyph SIFT."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2131,
+      "timeMs": 62.4682,
+      "tile": "games",
+      "quad": [
+        [
+          221,
+          303
+        ],
+        [
+          250,
+          307
+        ],
+        [
+          250,
+          382
+        ],
+        [
+          221,
+          381
+        ]
+      ],
+      "tolerance": 3,
+      "pixelSha256": "ba0451c297ecee7cf95b37f309d77e1ef6d5de71977f1d64a393172ba8ca588a",
+      "sourcePts": "148354701",
+      "measurement": "Four solid-color face corners, with~1px antialiasing uncertainty; no glyph SIFT."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2133,
+      "timeMs": 76.35,
+      "tile": "onenote",
+      "quad": [
+        [
+          339,
+          390
+        ],
+        [
+          407,
+          390
+        ],
+        [
+          407,
+          475
+        ],
+        [
+          339,
+          477
+        ]
+      ],
+      "tolerance": 3,
+      "pixelSha256": "e4dd46db48b310c81fd0177975ba81603d1c5ede12c5175ede2f6e139eae9266",
+      "sourcePts": "148493519",
+      "measurement": "Four solid-color face corners, with~1px antialiasing uncertainty; no glyph SIFT."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2148,
+      "timeMs": 180.5533,
+      "tile": "onenote",
+      "quad": [
+        [
+          361,
+          389
+        ],
+        [
+          457,
+          389
+        ],
+        [
+          457,
+          485
+        ],
+        [
+          361,
+          486
+        ]
+      ],
+      "tolerance": 3,
+      "pixelSha256": "038b5115b923e73ad0418a4daa2e00a29baa2c904fdd9beaa38a65c273232404",
+      "sourcePts": "149535552",
+      "measurement": "Four solid-color face corners, with~1px antialiasing uncertainty; no glyph SIFT."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2154,
+      "timeMs": 222.214,
+      "tile": "browser",
+      "quad": [
+        [
+          363,
+          68
+        ],
+        [
+          455,
+          71
+        ],
+        [
+          455,
+          165
+        ],
+        [
+          363,
+          163
+        ]
+      ],
+      "bounds": [
+        363,
+        68,
+        93,
+        98
+      ],
+      "tolerance": 3,
+      "pixelSha256": "5ef47f37d65435a6d3584bce26b171714659dbc9a08ac85f6741f7575f3db854",
+      "sourcePts": "149952159",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2167,
+      "timeMs": 312.5085,
+      "tile": "browser",
+      "quad": [
+        [
+          359,
+          57
+        ],
+        [
+          456,
+          58
+        ],
+        [
+          456,
+          156
+        ],
+        [
+          358,
+          156
+        ]
+      ],
+      "bounds": [
+        358,
+        57,
+        99,
+        100
+      ],
+      "tolerance": 2,
+      "pixelSha256": "c3176f44e6f694612fa4cabbe74448eb25a8c70421ec6418c07c7350dc050c07",
+      "sourcePts": "150855104",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2178,
+      "timeMs": 388.9154,
+      "tile": "phone",
+      "quad": [
+        [
+          26,
+          56
+        ],
+        [
+          235,
+          57
+        ],
+        [
+          235,
+          266
+        ],
+        [
+          26,
+          265
+        ]
+      ],
+      "bounds": [
+        26,
+        56,
+        210,
+        211
+      ],
+      "tolerance": 2,
+      "pixelSha256": "583ac81f17720e8a2bf39581475c86d2eedf3fbe57ef0b210ee41dbebeb32e84",
+      "sourcePts": "151619173",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2178,
+      "timeMs": 388.9154,
+      "tile": "browser",
+      "quad": [
+        [
+          357,
+          56
+        ],
+        [
+          455,
+          56
+        ],
+        [
+          455,
+          154
+        ],
+        [
+          357,
+          154
+        ]
+      ],
+      "bounds": [
+        357,
+        56,
+        99,
+        99
+      ],
+      "tolerance": 2,
+      "pixelSha256": "583ac81f17720e8a2bf39581475c86d2eedf3fbe57ef0b210ee41dbebeb32e84",
+      "sourcePts": "151619173",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2178,
+      "timeMs": 388.9154,
+      "tile": "calendar",
+      "quad": [
+        [
+          24,
+          500
+        ],
+        [
+          233,
+          500
+        ],
+        [
+          233,
+          709
+        ],
+        [
+          24,
+          709
+        ]
+      ],
+      "bounds": [
+        24,
+        500,
+        210,
+        210
+      ],
+      "tolerance": 2,
+      "pixelSha256": "583ac81f17720e8a2bf39581475c86d2eedf3fbe57ef0b210ee41dbebeb32e84",
+      "sourcePts": "151619173",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2180,
+      "timeMs": 409.7321,
+      "tile": "phone",
+      "quad": [
+        [
+          25,
+          56
+        ],
+        [
+          235,
+          56
+        ],
+        [
+          235,
+          265
+        ],
+        [
+          25,
+          265
+        ]
+      ],
+      "bounds": [
+        25,
+        56,
+        211,
+        211
+      ],
+      "tolerance": 2,
+      "pixelSha256": "14bbae8360fba5dab61b8c4c06710a766710bef34b8682d5e71399c7af54f635",
+      "sourcePts": "151827340",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2180,
+      "timeMs": 409.7321,
+      "tile": "browser",
+      "quad": [
+        [
+          357,
+          56
+        ],
+        [
+          455,
+          56
+        ],
+        [
+          455,
+          154
+        ],
+        [
+          357,
+          154
+        ]
+      ],
+      "bounds": [
+        357,
+        56,
+        99,
+        99
+      ],
+      "tolerance": 2,
+      "pixelSha256": "14bbae8360fba5dab61b8c4c06710a766710bef34b8682d5e71399c7af54f635",
+      "sourcePts": "151827340",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 2180,
+      "timeMs": 409.7321,
+      "tile": "calendar",
+      "quad": [
+        [
+          24,
+          500
+        ],
+        [
+          233,
+          500
+        ],
+        [
+          233,
+          709
+        ],
+        [
+          24,
+          709
+        ]
+      ],
+      "bounds": [
+        24,
+        500,
+        210,
+        210
+      ],
+      "tolerance": 2,
+      "pixelSha256": "14bbae8360fba5dab61b8c4c06710a766710bef34b8682d5e71399c7af54f635",
+      "sourcePts": "151827340",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 3373,
+      "timeMs": 402.8089,
+      "tile": "phone",
+      "quad": [
+        [
+          26,
+          56
+        ],
+        [
+          235,
+          57
+        ],
+        [
+          235,
+          266
+        ],
+        [
+          26,
+          265
+        ]
+      ],
+      "bounds": [
+        26,
+        56,
+        210,
+        211
+      ],
+      "tolerance": 2,
+      "pixelSha256": "7cb85646c6c61eb4603c0c3cd8238e90b9a8f4fc5e1ecd990adec6d198de160d",
+      "sourcePts": "234825662",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 3373,
+      "timeMs": 402.8089,
+      "tile": "browser",
+      "quad": [
+        [
+          357,
+          56
+        ],
+        [
+          455,
+          56
+        ],
+        [
+          455,
+          154
+        ],
+        [
+          357,
+          154
+        ]
+      ],
+      "bounds": [
+        357,
+        56,
+        99,
+        99
+      ],
+      "tolerance": 2,
+      "pixelSha256": "7cb85646c6c61eb4603c0c3cd8238e90b9a8f4fc5e1ecd990adec6d198de160d",
+      "sourcePts": "234825662",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "home",
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "frame": 3373,
+      "timeMs": 402.8089,
+      "tile": "calendar",
+      "quad": [
+        [
+          24,
+          500
+        ],
+        [
+          233,
+          500
+        ],
+        [
+          233,
+          709
+        ],
+        [
+          24,
+          709
+        ]
+      ],
+      "bounds": [
+        24,
+        500,
+        210,
+        210
+      ],
+      "tolerance": 2,
+      "pixelSha256": "7cb85646c6c61eb4603c0c3cd8238e90b9a8f4fc5e1ecd990adec6d198de160d",
+      "sourcePts": "234825662",
+      "measurement": "Independent hue-mask convex corners; IE was withheld from camera fitting."
+    },
+    {
+      "kind": "back",
+      "recordingId": "05297612f014423bb653993f356a593e",
+      "frame": 729,
+      "timeMs": 27.7594,
+      "tile": "onenote",
+      "quad": [
+        [
+          195,
+          387
+        ],
+        [
+          275,
+          387
+        ],
+        [
+          275,
+          503
+        ],
+        [
+          195,
+          498
+        ]
+      ],
+      "tolerance": 2,
+      "pixelSha256": "2f7cf3182901cb71f818b0d95592f706b91e5864228f39f4872df4d07bba8bbb",
+      "sourcePts": "50632294",
+      "measurement": "Literal purple face corners, independent of glyph features."
+    },
+    {
+      "kind": "back",
+      "recordingId": "05297612f014423bb653993f356a593e",
+      "frame": 737,
+      "timeMs": 83.3703,
+      "tile": "onenote",
+      "quad": [
+        [
+          324,
+          388
+        ],
+        [
+          427,
+          388
+        ],
+        [
+          427,
+          493
+        ],
+        [
+          324,
+          492
+        ]
+      ],
+      "tolerance": 2,
+      "pixelSha256": "7c2a3d96b293e717fd2dc4dcd43e8bee652be2975bf2100e55f5af0d027a7ac4",
+      "sourcePts": "51188403",
+      "measurement": "Literal purple face corners, independent of glyph features."
+    },
+    {
+      "kind": "back",
+      "recordingId": "05297612f014423bb653993f356a593e",
+      "frame": 755,
+      "timeMs": 208.3565,
+      "tile": "onenote",
+      "quad": [
+        [
+          354,
+          388
+        ],
+        [
+          454,
+          388
+        ],
+        [
+          454,
+          488
+        ],
+        [
+          354,
+          488
+        ]
+      ],
+      "tolerance": 2,
+      "pixelSha256": "575fb784d83460373dfb36ce698d8f617002112cfba5a8be2d5d2b536131d955",
+      "sourcePts": "52438265",
+      "measurement": "Literal purple face corners, independent of glyph features."
+    },
+    {
+      "kind": "back",
+      "recordingId": "05297612f014423bb653993f356a593e",
+      "frame": 757,
+      "timeMs": 222.2432,
+      "tile": "onenote",
+      "quad": [
+        [
+          355,
+          389
+        ],
+        [
+          454,
+          388
+        ],
+        [
+          454,
+          488
+        ],
+        [
+          355,
+          488
+        ]
+      ],
+      "tolerance": 2,
+      "pixelSha256": "382279e7890da61782cf0267f4bb96293561a515ba1a003be5b960f2981636bd",
+      "sourcePts": "52577132",
+      "measurement": "Literal purple face corners, independent of glyph features."
+    },
+    {
+      "kind": "back",
+      "recordingId": "05297612f014423bb653993f356a593e",
+      "frame": 759,
+      "timeMs": 236.1257,
+      "tile": "onenote",
+      "quad": [
+        [
+          355,
+          389
+        ],
+        [
+          455,
+          389
+        ],
+        [
+          455,
+          488
+        ],
+        [
+          355,
+          488
+        ]
+      ],
+      "tolerance": 2,
+      "pixelSha256": "13c24fed65cca9602fc1997d529555e5224e642b1bb881b92ea6603eeabb8552",
+      "sourcePts": "52715957",
+      "measurement": "Literal purple face corners, independent of glyph features."
+    },
+    {
+      "kind": "back",
+      "recordingId": "05297612f014423bb653993f356a593e",
+      "frame": 768,
+      "timeMs": 298.6496,
+      "tile": "onenote",
+      "quad": [
+        [
+          356,
+          389
+        ],
+        [
+          455,
+          389
+        ],
+        [
+          455,
+          488
+        ],
+        [
+          356,
+          487
+        ]
+      ],
+      "tolerance": 2,
+      "pixelSha256": "557e0111d9c55c3420a70ff33c27b6c08caaafab791fb8c0ed22620091e777d6",
+      "sourcePts": "53341196",
+      "measurement": "Literal purple face corners, independent of glyph features."
+    }
+  ],
+  "limits": [
+    "Native host times do not acknowledge guest input/animation clock; independently repeated same poses differ by a compositor sampling interval.",
+    "The source-constrained camera is reconstructed from colored faces. Early Phone poses retain up to~10px instantaneous residual at the steep onset; this fixture does not assert all-frame parity.",
+    "Default-density geometry is measured directly; changed layout uses current DOM positions and the measured incoming row/column clocks."
+  ]
+}

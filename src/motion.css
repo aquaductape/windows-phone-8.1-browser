@@ -1,0 +1,11 @@
+/* Recorded shell transitions are sampled native homographies in native-motion.js. */
+.page-start,.page-people,.page.captured{animation:none;transform:none;opacity:1}
+.page.calculator-entry{animation:none;transform:none;opacity:0}
+.page-start .native-start-grid{perspective:none}
+.page-start .native-start-tile{animation:none;transition:none;transform-origin:0 0}
+.page-people{position:absolute;inset:0;padding:0;overflow:hidden}
+.page-calendar,.page-office{position:absolute;inset:0;padding:0;overflow:hidden;animation:none;transform:none}
+.native-music-splash{position:absolute;inset:0;background:#107c10;transform-origin:0 0;overflow:hidden;z-index:5}
+.native-music-splash>img{position:absolute;left:50%;top:50%;width:100%;height:166.666667cqw;max-width:none;transform:translate(-50%,-50%)}
+.display:has(.native-music-splash)>.status-bar{z-index:6;background:transparent}
+@media(prefers-reduced-motion:reduce){.page,.native-start-tile{animation:none!important;transition:none!important}}

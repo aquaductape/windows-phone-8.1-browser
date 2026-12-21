@@ -1,0 +1,24 @@
+.page-person{position:absolute;inset:0;padding:0;overflow:hidden}
+.contact-profile{position:absolute;inset:0;display:flex;flex-direction:column;background:#000;color:#fff}
+.contact-profile>header{flex:none;padding:3.75cqw 4.8cqw 6.583333cqw;overflow:hidden}
+.contact-profile>header>p{margin:0;font-size:4.722222cqw;line-height:5.416667cqw;font-weight:600;white-space:nowrap}
+.contact-profile>header>small{display:block;color:#999;font-size:4.166667cqw;line-height:4.791667cqw;white-space:nowrap}
+.cp-pivot{display:flex;gap:4.083333cqw;white-space:nowrap;font:300 15.625cqw/18cqw 'Segoe WP',sans-serif;letter-spacing:.104167cqw;margin:0 0 0 -.833333cqw}
+.cp-pivot button{color:#666}
+.cp-pivot button[aria-pressed=true]{color:#fff}
+.cp-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:none;touch-action:pan-y}
+.cp-scroll::-webkit-scrollbar{display:none}
+.cp-scroll>div{margin-top:-.208333cqw;padding:0 4.8cqw 4cqw}
+.cp-photo{display:block;width:36.041667cqw;height:36.041667cqw;margin:2.708333cqw 0 7.083333cqw .208333cqw;object-fit:cover}
+.cp-action,.cp-info{display:block;width:100%;text-align:left;margin:0 0 4.166667cqw}
+.cp-action>b,.cp-info>b{display:block;font-size:7.958333cqw;line-height:9.375cqw;font-weight:300;white-space:nowrap}
+.cp-action>small,.cp-info>small{display:block;font-size:4.166667cqw;line-height:4.583333cqw;font-weight:400;white-space:pre-wrap}
+.cp-action>small{color:var(--accent)}
+.cp-info{color:#999}
+.cp-scrollbar{position:absolute;right:.625cqw;top:45.208333cqw;width:.625cqw;background:#666;opacity:0;pointer-events:none}
+.cp-scrollbar[data-on]{opacity:1}
+.contact-profile>.app-bar{position:relative;flex:none;height:15cqw;padding:2.5cqw 0 0;z-index:1}
+.contact-profile>.app-bar.expanded{height:20.625cqw}
+.contact-profile .app-command:active>span,.contact-profile .app-command[data-contact-inside]>span{background:var(--accent)}
+.contact-profile .app-command{min-width:10cqw}
+@media(prefers-reduced-motion:reduce){.cp-scrollbar{transition:none}}

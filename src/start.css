@@ -1,0 +1,77 @@
+.native-start{padding:5cqw var(--start-padding,5cqw) 5.625cqw;color:var(--shell-fg,#fff);background:var(--shell-bg,#000)}
+.native-start-grid{position:relative;isolation:isolate}
+.native-start-slot{position:absolute;transform-origin:center}
+.native-start-tile{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:100%;min-width:0;overflow:hidden;border:0;background:var(--accent,#3e65ff);color:#fff;transform-origin:center;text-align:left;touch-action:pan-y}
+.native-start-tile:active{opacity:1}
+
+.native-start-asset{display:block;max-width:none;object-fit:contain;pointer-events:none;user-select:none}
+.native-start-label{position:absolute;left:calc(2.083333cqw * var(--start-caption,1));bottom:calc(2.05cqw * var(--start-caption,1));font-size:calc(4.166667cqw * var(--start-caption,1));font-weight:600;line-height:1.2;white-space:nowrap}
+.native-people-mosaic{--p0:var(--accent,#3e65ff);--p1:color-mix(in srgb,var(--p0),white 25%);--p2:color-mix(in srgb,var(--p0),white 50%);position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);background:var(--shell-bg,#000)}
+.native-people-mosaic i{background:var(--p0);animation:p0 38.1s cubic-bezier(.25,.83,.57,.87) infinite}
+@keyframes p0{0%,17.03%{rotate:x 0deg}18.69%,56.06%{rotate:x 180deg}57.72%,74.82%{rotate:x 360deg}76.48%,100%{rotate:x 540deg}0%,75.16%{animation-timing-function:step-end;background:var(--p0)}17.38%{animation-timing-function:step-end;background:var(--p1)}56.4%{animation-timing-function:step-end;background:var(--p2)}}
+.native-people-mosaic i:nth-child(9n+1){animation-name:p0;--live-busy:.1703 .1869 .5606 .5772 .7482 .7648}
+@keyframes p1{0%,20.75%{rotate:x 0deg}22.41%,28.43%{rotate:x 180deg}30.08%,100%{rotate:x 360deg}0%,28.77%{animation-timing-function:step-end;background:var(--p1)}21.09%{animation-timing-function:step-end;background:var(--p2)}}
+.native-people-mosaic i:nth-child(9n+2){animation-name:p1;--live-busy:.2075 .2241 .2843 .3008}
+@keyframes p2{0%,51.12%{rotate:x 0deg}52.78%,70.85%{rotate:x 180deg}72.5%,95.06%{rotate:x 360deg}96.71%,100%{rotate:x 540deg}0%,95.4%{animation-timing-function:step-end;background:var(--p0)}51.46%{animation-timing-function:step-end;background:var(--p2)}71.19%{animation-timing-function:step-end;background:var(--p1)}}
+.native-people-mosaic i:nth-child(9n+3){animation-name:p2;--live-busy:.5112 .5278 .7085 .7250 .9506 .9671}
+@keyframes p3{0%,25.71%{rotate:x 0deg}27.36%,46.16%{rotate:x 180deg}47.82%,83.85%{rotate:x 360deg}85.5%,100%{rotate:x 540deg}0%,84.19%{animation-timing-function:step-end;background:var(--p0)}26.05%{animation-timing-function:step-end;background:var(--p1)}46.5%{animation-timing-function:step-end;background:var(--p2)}}
+.native-people-mosaic i:nth-child(9n+4){animation-name:p3;--live-busy:.2571 .2736 .4616 .4782 .8385 .8550}
+@keyframes p4{0%,14.24%{rotate:x 0deg}15.9%,37.09%{rotate:x 180deg}38.74%,66.84%{rotate:x 360deg}68.49%,88.8%{rotate:x 540deg}90.46%,100%{rotate:x 720deg}0%,37.43%,89.14%{animation-timing-function:step-end;background:var(--p1)}14.59%{animation-timing-function:step-end;background:var(--p0)}67.18%{animation-timing-function:step-end;background:var(--p2)}}
+.native-people-mosaic i:nth-child(9n+5){animation-name:p4;--live-busy:.1424 .1590 .3709 .3874 .6684 .6849 .8880 .9046}
+@keyframes p5{0%,35.57%{rotate:x 0deg}37.23%,61.17%{rotate:x 180deg}62.82%,73.84%{rotate:x 360deg}75.49%,90.94%{rotate:x 540deg}92.59%,100%{rotate:x 720deg}0%,61.51%,91.28%{animation-timing-function:step-end;background:var(--p1)}35.91%{animation-timing-function:step-end;background:var(--p0)}74.18%{animation-timing-function:step-end;background:var(--p2)}}
+.native-people-mosaic i:nth-child(9n+6){animation-name:p5;--live-busy:.3557 .3723 .6117 .6282 .7384 .7549 .9094 .9259}
+@keyframes p6{0%,40.35%{rotate:x 0deg}42%,77.34%{rotate:x 180deg}78.99%,98.32%{rotate:x 360deg}99.97%,100%{rotate:x 540deg}0%,98.66%{animation-timing-function:step-end;background:var(--p1)}40.69%{animation-timing-function:step-end;background:var(--p2)}77.68%{animation-timing-function:step-end;background:var(--p0)}}
+.native-people-mosaic i:nth-child(9n+7){animation-name:p6;--live-busy:.4035 .4200 .7734 .7899 .9832 .9997}
+@keyframes p7{0%,3.54%{rotate:x 0deg}5.2%,32.25%{rotate:x 180deg}33.91%,68.71%{rotate:x 360deg}70.37%,81.06%{rotate:x 540deg}82.71%,100%{rotate:x 720deg}0%,32.6%,81.4%{animation-timing-function:step-end;background:var(--p2)}3.88%,69.06%{animation-timing-function:step-end;background:var(--p1)}}
+.native-people-mosaic i:nth-child(9n+8){animation-name:p7;--live-busy:.0354 .0520 .3225 .3391 .6871 .7037 .8106 .8271}
+@keyframes p8{0%,7.44%{rotate:x 0deg}9.1%,44.47%{rotate:x 180deg}46.12%,66.2%{rotate:x 360deg}67.85%,100%{rotate:x 540deg}0%,66.54%{animation-timing-function:step-end;background:var(--p0)}7.78%{animation-timing-function:step-end;background:var(--p1)}44.81%{animation-timing-function:step-end;background:var(--p2)}}
+.native-people-mosaic i:nth-child(9n+9){animation-name:p8;--live-busy:.0744 .0910 .4447 .4612 .6620 .6785}
+.native-people-mosaic i:nth-child(n+10){animation-delay:-19.05s}
+.native-start-music,.native-start-games{background:#107c10}
+.native-start-music>.native-start-asset{filter:brightness(.9215686)}
+.native-start-office{background:#eb3c00}
+.native-start-onenote{background:#80397b}
+.native-calendar-date{position:absolute;right:calc(1.9cqw * var(--start-caption,1));bottom:calc(1.05cqw * var(--start-caption,1));display:flex;align-items:baseline;gap:calc(1.7cqw * var(--start-caption,1));line-height:1}
+.native-calendar-date>span{font-size:calc(4.166667cqw * var(--start-caption,1));font-weight:600}.native-calendar-date>b{font-size:calc(13.333333cqw * var(--start-glyph,1));font-weight:600;letter-spacing:-.06em}
+.native-calendar-small{width:calc(12.5cqw * var(--start-glyph,1));height:calc(13.75cqw * var(--start-glyph,1));overflow:visible}.native-calendar-small text{font:400 24px 'Segoe WP',sans-serif;fill:currentColor}
+.native-start-photo-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;animation:start-photo-slide 109.8s linear var(--photo-delay) infinite;--live-busy:.9999 .0028 .1111 .114}
+.native-start-photo{position:absolute;top:0;left:50%;width:auto;min-width:100%;max-width:none;height:150%;object-fit:cover;translate:-50% -5%;animation:start-photo-pan 109.8s ease-in-out var(--photo-delay) infinite;--live-busy:.008 .07}
+@keyframes start-photo-slide{0%,100%{visibility:visible;transform:translateY(100%)}.28%,11.11%{visibility:visible;transform:none}11.39%{visibility:visible;transform:translateY(-100%)}11.4%,99.99%{visibility:hidden;transform:translateY(-100%)}}
+@keyframes start-photo-pan{0%,.8%{translate:-50% -5%}7%,100%{translate:-50% -30%}}
+@media(prefers-reduced-motion:reduce){.native-start-photo-scene~.native-start-photo-scene{display:none}}
+.native-start-photos>.native-start-label{text-shadow:0 1px 4px #0009}
+.native-start-photo-scene .native-start-photo{filter:brightness(.796)}
+.display:has(>.native-task-switcher)>.content .native-start :is(.native-people-mosaic i,.native-start-photo-scene,.native-start-photo){animation-play-state:paused}
+/* Stopped by live-tile-idle.js after 30 s without input, at the end of the current flip. --live-busy lists each animation's flips as from/to progress. */
+.native-start [data-tile-rest]{animation-play-state:paused}
+.native-all-apps{display:grid;place-items:center;width:8.958333cqw;height:8.958333cqw;margin:5cqw 0 0 auto}
+.native-all-apps>.native-start-asset{filter:var(--shell-icon-filter,none)}
+@media(prefers-reduced-motion:reduce){.native-start-tile{transition:none}}
+.native-start[data-presented=true] .native-start-grid{transform:scale(.9)}
+.native-start[data-presented=true]>.native-all-apps{visibility:hidden}
+.native-start[data-presented=true] .native-start-tile{opacity:.6;transform:scale(.925926);transition:none;touch-action:none}
+.native-start-selected{z-index:5;transform:scale(1.111111);touch-action:none}
+.native-start[data-presented=true] .native-start-selected>.native-start-tile{opacity:1;transform:none}
+.native-start-edit-control{position:absolute;z-index:6;width:var(--start-control,8.958333cqw);height:var(--start-control,8.958333cqw);right:calc(var(--start-control,8.958333cqw) / -2);display:block;touch-action:none}
+.native-start-edit-control>img{display:block;width:100%;height:100%;pointer-events:none}
+.native-start-edit-control::after{content:"";position:absolute;inset:-45%}
+.native-start-unpin{top:calc(var(--start-control,8.958333cqw) / -2)}.native-start-resize{bottom:calc(var(--start-control,8.958333cqw) / -2)}
+/* Native compact medium anchors: independent Kid and Calendar ring masks. */
+.native-start[data-more-tiles=true] [data-tile-size=medium]{--start-control:7.583333cqw}
+.native-start[data-more-tiles=true] [data-tile-size=medium]>.native-start-edit-control{right:calc(var(--start-control) / -2 + .9375cqw)}
+.native-start[data-more-tiles=true] [data-tile-size=medium]>.native-start-unpin{top:calc(var(--start-control) / -2 + 1.041667cqw)}
+.native-start[data-more-tiles=true] [data-tile-size=medium]>.native-start-resize{bottom:calc(var(--start-control) / -2 + .729167cqw)}
+.native-start[data-dragging=true] .native-start-selected{cursor:grabbing}
+.native-start[data-dragging=true] .native-start-selected>.native-start-tile{opacity:.85}
+.native-start[data-dragging=true] .native-start-edit-control{visibility:hidden}
+.native-start-size-small .native-start-label{display:none}
+.native-start-size-wide .native-people-mosaic{grid-template-columns:repeat(6,1fr)}
+.native-start-pinned-asset{width:calc(13cqw * var(--start-glyph,1));height:calc(13cqw * var(--start-glyph,1));object-fit:contain}
+.native-start-unpin-ghost{position:absolute;z-index:6;transform-origin:center;pointer-events:none}
+.native-start-ghost-face{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;color:#fff;text-align:left}
+@media(prefers-reduced-motion:reduce){.native-start-grid,.native-start-slot,.native-start[data-presented=true] .native-start-tile{transition:none}}
+/* Start background (start-background.js): each accent tile is a window onto one display-sized photo, dimmed to x0.8; --x/--y place the
+   window, --sy (set by Start) is the parallax drift. People cells darken the photo instead (x0.4, x0.6, x0.8). */
+.phone[data-photo] .native-start-tile:not(.native-start-music,.native-start-games,.native-start-office,.native-start-onenote,.native-start-photos,.native-start-familyroom)::before{content:'';position:absolute;left:0;top:0;z-index:-1;width:100cqw;height:200cqw;translate:calc(-1*var(--x)) calc(var(--sy,0px) - var(--y));background:linear-gradient(#0003,#0003),var(--start-photo) 0 0/100% 100%}
+.phone[data-photo] .native-start-tile:has(>.native-people-mosaic)::before{background:var(--start-photo) 0 0/100% 100%}
+.phone[data-photo] .native-people-mosaic{--p0:#0009;--p1:#0006;--p2:#0003;background:none}

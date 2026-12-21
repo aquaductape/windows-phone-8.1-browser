@@ -1,0 +1,535 @@
+{
+  "measurement": "Original decoded PNG neutral126 grip: x185..295, >60 pixels per row, consecutive>=3; squareRGB61 x30..180 >120px per row. PTS/hash from original frame-index.jsonl.",
+  "presentationLagMs": 64,
+  "coastRate": 0.45,
+  "timingCaveat": "Input-to-presentation mapping only. Guest delivery is unacknowledged; source frame holds and contact variability prevent a per-pose2px temporal fit.6c5997 retains35.5px residual with shared64ms mapping and is recorded rather than fitted away.",
+  "samples": [
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4681,
+      "videoTimeMs": 32567.2257,
+      "afterDownMs": 202.9882,
+      "afterUpMs": -152.151,
+      "grip": [],
+      "square": [
+        [
+          520,
+          680
+        ]
+      ],
+      "pixelSha256": "16be5f0e12f890a4e1795f21bb1302b5f5631df375afed9ee4312c994f5f9e1f"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4688,
+      "videoTimeMs": 32615.8749,
+      "afterDownMs": 251.6374,
+      "afterUpMs": -103.5018,
+      "grip": [],
+      "square": [
+        [
+          480,
+          640
+        ]
+      ],
+      "pixelSha256": "3a38eb9d249c8812a84070476972189a7f4bf5e5aabacef64c94b88420824747"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4695,
+      "videoTimeMs": 32664.475,
+      "afterDownMs": 300.2375,
+      "afterUpMs": -54.9017,
+      "grip": [],
+      "square": [
+        [
+          411,
+          571
+        ]
+      ],
+      "pixelSha256": "b43a41a4ad57c2dbc767175c478c447c07220cffa0a5525b57941f00ad358837"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4703,
+      "videoTimeMs": 32720.0291,
+      "afterDownMs": 355.7916,
+      "afterUpMs": 0.6524,
+      "grip": [],
+      "square": [
+        [
+          357,
+          517
+        ]
+      ],
+      "pixelSha256": "b7243502b75bc61a1694cdf209b1127657e5ff4a7c1bd9df11fe17a400ad4a59"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4705,
+      "videoTimeMs": 32733.9266,
+      "afterDownMs": 369.6891,
+      "afterUpMs": 14.5499,
+      "grip": [
+        [
+          790,
+          797
+        ]
+      ],
+      "square": [
+        [
+          340,
+          500
+        ]
+      ],
+      "pixelSha256": "c6fcff7cf7787bcee7eec688cf611f730f5f5c9bce6aee3f1dd744ad3efb4f11"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4707,
+      "videoTimeMs": 32747.8265,
+      "afterDownMs": 383.589,
+      "afterUpMs": 28.4498,
+      "grip": [
+        [
+          769,
+          776
+        ]
+      ],
+      "square": [
+        [
+          319,
+          479
+        ]
+      ],
+      "pixelSha256": "b4f3ff250f79e7a216b3c1ce7b2d8595254f94f2a50a3bfa25c0b51751eebbf1"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4709,
+      "videoTimeMs": 32761.7333,
+      "afterDownMs": 397.4958,
+      "afterUpMs": 42.3566,
+      "grip": [
+        [
+          753,
+          760
+        ]
+      ],
+      "square": [
+        [
+          303,
+          463
+        ]
+      ],
+      "pixelSha256": "40a42fccafa93ea769ab650cce60d1c9e8a84bbb5a811adb43e6ef0ff847ef64"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 16,
+      "frameIndex": 4711,
+      "videoTimeMs": 32775.6036,
+      "afterDownMs": 411.3661,
+      "afterUpMs": 56.2269,
+      "grip": [
+        [
+          735,
+          742
+        ]
+      ],
+      "square": [
+        [
+          285,
+          445
+        ]
+      ],
+      "pixelSha256": "d110d26b39441bd7af62dc99267f93da13c73e2be00b9b5b87e16cd97623338c"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 17,
+      "frameIndex": 4795,
+      "videoTimeMs": 33359.0509,
+      "afterDownMs": 146.6909,
+      "afterUpMs": -387.3893,
+      "grip": [
+        [
+          716,
+          723
+        ]
+      ],
+      "square": [
+        [
+          266,
+          426
+        ]
+      ],
+      "pixelSha256": "4a70ae14c316c5107c13f7e45eedd6ee53251ae209fa054d2aac7b6514a301f1"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 17,
+      "frameIndex": 4803,
+      "videoTimeMs": 33414.5892,
+      "afterDownMs": 202.2292,
+      "afterUpMs": -331.851,
+      "grip": [
+        [
+          651,
+          658
+        ]
+      ],
+      "square": [
+        [
+          201,
+          361
+        ]
+      ],
+      "pixelSha256": "7497e86c42e33726404c2159fc685889f0f27ca84a0cea3aa42295b5c3962ab8"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 17,
+      "frameIndex": 4810,
+      "videoTimeMs": 33463.1934,
+      "afterDownMs": 250.8334,
+      "afterUpMs": -283.2468,
+      "grip": [
+        [
+          583,
+          590
+        ]
+      ],
+      "square": [
+        [
+          194,
+          293
+        ]
+      ],
+      "pixelSha256": "48d8b36a6b384d7340bd1a69f01b006f638c992e935478600d7829d7bb1714cc"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 17,
+      "frameIndex": 4817,
+      "videoTimeMs": 33511.816,
+      "afterDownMs": 299.456,
+      "afterUpMs": -234.6242,
+      "grip": [
+        [
+          543,
+          550
+        ]
+      ],
+      "square": [
+        [
+          194,
+          253
+        ]
+      ],
+      "pixelSha256": "cc07079fafd0ea4e7e37e64790c60c46e1b8bd373fd0267b383c53dc8839b952"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 17,
+      "frameIndex": 4824,
+      "videoTimeMs": 33560.4709,
+      "afterDownMs": 348.1109,
+      "afterUpMs": -185.9693,
+      "grip": [
+        [
+          513,
+          520
+        ]
+      ],
+      "square": [
+        [
+          194,
+          223
+        ]
+      ],
+      "pixelSha256": "5e39b223bdace64aa14cf598d21502478cf1506a1a3af54e61be38c7cc940333"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6746,
+      "videoTimeMs": 46958.2282,
+      "afterDownMs": 248.5628,
+      "afterUpMs": 11.2915,
+      "grip": [
+        [
+          739,
+          746
+        ]
+      ],
+      "square": [
+        [
+          289,
+          449
+        ]
+      ],
+      "pixelSha256": "c10627ab142c1c9d741c23724a339a2f1b8d1a713f14fd7bc6c87a62278bf321"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6748,
+      "videoTimeMs": 46972.1132,
+      "afterDownMs": 262.4478,
+      "afterUpMs": 25.1765,
+      "grip": [
+        [
+          680,
+          687
+        ]
+      ],
+      "square": [
+        [
+          230,
+          390
+        ]
+      ],
+      "pixelSha256": "b9dfa7b214311ecbcae30bf760710ba516477589fbde4000fd502c795ef49d92"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6750,
+      "videoTimeMs": 46985.9806,
+      "afterDownMs": 276.3152,
+      "afterUpMs": 39.0439,
+      "grip": [
+        [
+          634,
+          641
+        ]
+      ],
+      "square": [
+        [
+          194,
+          344
+        ]
+      ],
+      "pixelSha256": "4bc7ef5c86af76a22578a737ea9e1d2a5338a12f4f95d34f5724bd21fcc1331d"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6752,
+      "videoTimeMs": 46999.8673,
+      "afterDownMs": 290.2019,
+      "afterUpMs": 52.9306,
+      "grip": [
+        [
+          598,
+          605
+        ]
+      ],
+      "square": [
+        [
+          194,
+          308
+        ]
+      ],
+      "pixelSha256": "f5446273f9ce6ad1e90e73ba060c5e014c163aef96dc6bc93a74c7196f3e156c"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6754,
+      "videoTimeMs": 47013.7745,
+      "afterDownMs": 304.1091,
+      "afterUpMs": 66.8378,
+      "grip": [
+        [
+          583,
+          590
+        ]
+      ],
+      "square": [
+        [
+          194,
+          293
+        ]
+      ],
+      "pixelSha256": "1fd543e335f573e03e9eb94677bd254b9a37b938edc8c2a54c4e62c4c1dfab3e"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6756,
+      "videoTimeMs": 47027.6834,
+      "afterDownMs": 318.018,
+      "afterUpMs": 80.7467,
+      "grip": [
+        [
+          569,
+          575
+        ]
+      ],
+      "square": [
+        [
+          194,
+          279
+        ]
+      ],
+      "pixelSha256": "ef7c37f5b21d12d147ec78388d7848fbee7a26cc61c0e4c37025463aed4afce3"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6761,
+      "videoTimeMs": 47062.3745,
+      "afterDownMs": 352.7091,
+      "afterUpMs": 115.4378,
+      "grip": [
+        [
+          541,
+          547
+        ]
+      ],
+      "square": [
+        [
+          194,
+          251
+        ]
+      ],
+      "pixelSha256": "491a5b798e85214af1311fec3bf468cf54015a227d5215ee8b7766ceff433108"
+    },
+    {
+      "recordingId": "6cbe8e249c894c7894bcd6ea7e19f350",
+      "step": 21,
+      "frameIndex": 5990,
+      "videoTimeMs": 41644.8829,
+      "afterDownMs": 201.0537,
+      "afterUpMs": -188.1354,
+      "grip": [],
+      "square": [
+        [
+          512,
+          672
+        ]
+      ],
+      "pixelSha256": "0dc4b4a0919c0d094e153716285dae1cbc654e857889fdfc664d778c92c32655"
+    },
+    {
+      "recordingId": "6cbe8e249c894c7894bcd6ea7e19f350",
+      "step": 21,
+      "frameIndex": 5997,
+      "videoTimeMs": 41693.4795,
+      "afterDownMs": 249.6503,
+      "afterUpMs": -139.5388,
+      "grip": [
+        [
+          795,
+          800
+        ]
+      ],
+      "square": [
+        [
+          345,
+          505
+        ]
+      ],
+      "pixelSha256": "bb39c8d83f0187eb5ee4fd8b637cba4e644914f85e05736a8b797841d0d98570"
+    },
+    {
+      "recordingId": "6cbe8e249c894c7894bcd6ea7e19f350",
+      "step": 21,
+      "frameIndex": 6004,
+      "videoTimeMs": 41742.1102,
+      "afterDownMs": 298.281,
+      "afterUpMs": -90.9081,
+      "grip": [
+        [
+          698,
+          705
+        ]
+      ],
+      "square": [
+        [
+          248,
+          408
+        ]
+      ],
+      "pixelSha256": "1b988958695db35b881e1a53daf44dd84b3a8e4d9c9a7c95843cd633d9f14ff4"
+    },
+    {
+      "recordingId": "6cbe8e249c894c7894bcd6ea7e19f350",
+      "step": 21,
+      "frameIndex": 6011,
+      "videoTimeMs": 41790.7572,
+      "afterDownMs": 346.928,
+      "afterUpMs": -42.2611,
+      "grip": [
+        [
+          586,
+          593
+        ]
+      ],
+      "square": [
+        [
+          194,
+          296
+        ]
+      ],
+      "pixelSha256": "c992ae42391c7991e814ec0cf3fe496f7cdaf77f293a79fc468c6a35c2374030"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6770,
+      "videoTimeMs": 47124.8943,
+      "afterDownMs": 415.2289,
+      "afterUpMs": 177.9576,
+      "grip": [
+        [
+          489,
+          496
+        ]
+      ],
+      "square": [],
+      "pixelSha256": "5765ca814083ea75c0e2e6612e0fe752c13b6125d2f82b507a83634fe69b96a2"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6784,
+      "videoTimeMs": 47222.1442,
+      "afterDownMs": 512.4788,
+      "afterUpMs": 275.2075,
+      "grip": [
+        [
+          455,
+          461
+        ]
+      ],
+      "square": [],
+      "pixelSha256": "40148291f425cbcc1750f82d10f7834032b5eb072f3cac75eebd59945d46efb1"
+    },
+    {
+      "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+      "step": 26,
+      "frameIndex": 6816,
+      "videoTimeMs": 47444.3978,
+      "afterDownMs": 734.7324,
+      "afterUpMs": 497.4611,
+      "grip": [
+        [
+          485,
+          492
+        ]
+      ],
+      "square": [],
+      "pixelSha256": "ebbe58d6e8f1fccb9a00264c3684b471bcbda46802ff06adb235de2744d6b361"
+    }
+  ]
+}

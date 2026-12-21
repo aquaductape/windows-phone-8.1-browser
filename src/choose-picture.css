@@ -1,0 +1,4 @@
+/* CHOOSE PICTURE page: the Photos hub above the 72 px bar. */
+.choose-hub{position:absolute;inset:0 0 15cqw}
+.choose-hub>.photo-hub{height:100%}
+.pf.choose:has([data-framed])>.pf-bar{display:none}

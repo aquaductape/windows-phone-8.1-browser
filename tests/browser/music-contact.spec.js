@@ -1,0 +1,92 @@
+import {test,expect,boot,launch,hardware} from './phone.js';
+
+test('Music keeps full-width collection rows, search focus and separate hardware Back levels',async({page})=>{
+  await boot(page,'/?empty=1');
+  await launch(page,'Music','.native-music');
+  const active=page.locator('.music-panel[aria-hidden=false]');
+  await expect.poll(()=>active.locator('h2').innerText()).toBe('collection');
+  await page.waitForTimeout(850);
+  await page.mouse.move(393,331);
+  await page.mouse.down();
+  await page.mouse.move(394,343,{steps:5});
+  await expect(active.getByRole('button',{name:'artists'})).not.toHaveCSS('transform','none');
+  await page.mouse.up();
+  await expect(page.locator('.music-filter')).toHaveText('all music');
+  await hardware(page,'Back').click();
+  const search=page.locator('.music-native-bar').getByRole('button',{name:'search',exact:true});
+  await search.click();
+  const field=page.getByRole('textbox',{name:'Search collection'});
+  await expect(field).toBeFocused();
+  await expect(page.getByRole('region',{name:'On-screen keyboard'})).toBeVisible();
+  await hardware(page,'Back').click();
+  await expect(field).toBeVisible();
+  await expect(field).not.toBeFocused();
+  await hardware(page,'Back').click();
+  await expect(search).toBeVisible();
+});
+
+test('Music toolbar opens during a handle drag and the store preserves its vertical position on Back',async({page})=>{
+  await boot(page,'/?empty=1');
+  await launch(page,'Music','.native-music');
+  await page.waitForTimeout(850);
+  const bar=page.locator('.music-native-bar');
+  await page.mouse.move(455,775);await page.mouse.down();
+  await page.mouse.move(440,687,{steps:6});
+  await expect.poll(()=>bar.evaluate(el=>el.offsetHeight)).toBeGreaterThan(126);
+  expect(await bar.evaluate(el=>el.offsetHeight)).toBeLessThan(192);
+  await page.mouse.up();
+  await expect(bar).toHaveClass(/expanded/);
+  await page.mouse.click(367,543);
+  await expect(bar).not.toHaveClass(/expanded/);
+  await page.mouse.move(418,545);await page.mouse.down();
+  await page.mouse.move(171,545,{steps:6});await page.mouse.up();
+  const active=page.locator('.music-panel[aria-hidden=false]');
+  await expect(active.locator('h2')).toHaveText('get music');
+  await page.waitForTimeout(650);
+  const scroller=active.locator('.music-get-scroll');
+  await page.mouse.move(180,395);await page.mouse.down();
+  await page.mouse.move(178,279,{steps:8});await page.mouse.up();
+  await expect.poll(()=>scroller.evaluate(el=>el.scrollTop)).toBeGreaterThan(60);
+  await page.waitForTimeout(350);
+  const position=await scroller.evaluate(el=>el.scrollTop);
+  await active.getByRole('button',{name:'Top music',exact:true}).click();
+  await expect(page.locator('.music-detail-header>p')).toHaveText('ALL');
+  await hardware(page,'Back').click();
+  await expect.poll(()=>scroller.evaluate(el=>el.scrollTop)).toBe(position);
+});
+
+test('Music toolbar projects the command and overflow row and opens the recorded Music settings page',async({page})=>{
+  // WVGA ef26eb90, steps 1 and 4: settings pivots toward the left press,
+  // and both the white search ring and caption move above their idle positions.
+  await boot(page,'/?empty=1');
+  await launch(page,'Music','.native-music');
+  await page.waitForTimeout(850);
+  const bar=page.locator('.music-native-bar');
+  await bar.getByRole('button',{name:'More music options'}).click();
+  await expect.poll(()=>bar.evaluate(el=>el.offsetHeight)).toBe(192);
+  const row=bar.getByRole('button',{name:'settings',exact:true});
+  await page.mouse.move(33,740);await page.mouse.down();
+  await page.mouse.move(37,741,{steps:4});
+  await expect(row).not.toHaveCSS('transform','none');
+  await page.mouse.up();
+  const streaming=page.getByRole('switch',{name:'Show streaming music in my collection'});
+  await expect(streaming).toBeChecked();
+  await streaming.click();
+  await expect(streaming).not.toBeChecked();
+  await expect(page.getByText('Version 2.5.1330.0')).toBeVisible();
+  await hardware(page,'Back').click();
+  await bar.getByRole('button',{name:'More music options'}).click();
+  await expect.poll(()=>bar.evaluate(el=>el.offsetHeight)).toBe(192);
+  const search=bar.getByRole('button',{name:'search',exact:true});
+  const ring=search.locator('span').first(),caption=search.locator('small');
+  const idleRing=await ring.boundingBox(),idleCaption=await caption.boundingBox();
+  await page.mouse.move(269,639);await page.mouse.down();await page.mouse.move(273,640,{steps:4});
+  await expect(ring).toHaveCSS('background-color','rgb(62, 101, 255)');
+  await expect(search).toHaveCSS('opacity','1');
+  await expect.poll(async()=>(await ring.boundingBox()).y).toBeLessThan(idleRing.y-1);
+  expect((await caption.boundingBox()).y).toBeLessThan(idleCaption.y-1);
+  await page.mouse.move(400,642);
+  await expect(ring).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await page.mouse.move(269,639);await page.mouse.up();
+  await expect(page.getByRole('textbox',{name:'Search collection'})).toBeFocused();
+});

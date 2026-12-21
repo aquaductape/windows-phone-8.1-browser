@@ -1,0 +1,7 @@
+.route-host,.route-session{position:absolute;inset:0;min-width:0;min-height:0}
+.route-session{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;touch-action:pan-y}
+.route-session::-webkit-scrollbar{display:none}
+.route-session>.scroll-surface{min-height:100%}
+.route-host[hidden],.route-session[hidden],.home-session[hidden]{display:none!important}
+.home-session{position:absolute;inset:0}
+.home-session[hidden]{pointer-events:none}

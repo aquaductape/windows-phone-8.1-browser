@@ -1,0 +1,1387 @@
+{
+  "recordingId": "0b1b7deef408472f93a8861d2c32649b",
+  "nativeViewport": [
+    480,
+    800
+  ],
+  "method": "Exact accent RGB connected component, then white handset component within face. Opaque pixel bounds exclude antialiasing edge coverage. Faces checked against viewport boundaries; controls are outside glyph component.",
+  "samples": [
+    {
+      "size": "small",
+      "frame": 5668,
+      "elapsedAfterReleaseMs": 75.6316,
+      "sourcePts": "393946171",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "12e53f72a5f1c5c61493f9cebf6234e149a2dceceb563feed4d7cab3b6470f02",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        17,
+        86,
+        147,
+        147
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        73,
+        134,
+        34,
+        53
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5670,
+      "elapsedAfterReleaseMs": 89.5179,
+      "sourcePts": "394085034",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "a03f75291e647e2e8e3aba185aaacf7642c03f4c0cdb9586009cfe98fe60440e",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        22,
+        86,
+        137,
+        137
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        74,
+        131,
+        32,
+        49
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5672,
+      "elapsedAfterReleaseMs": 103.4019,
+      "sourcePts": "394223874",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "ff81504a9c3d80722c5c01a0c798d5cf66003fb67521167bde8e35d0a8ec5966",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        26,
+        86,
+        129,
+        129
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        75,
+        128,
+        30,
+        46
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5674,
+      "elapsedAfterReleaseMs": 117.2968,
+      "sourcePts": "394362823",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "de755531964a05d937170e80f1af9bbac0449e3152a64ef72886703de6b7a20c",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        29,
+        86,
+        122,
+        123
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        76,
+        126,
+        28,
+        44
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5676,
+      "elapsedAfterReleaseMs": 131.1875,
+      "sourcePts": "394501730",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "b9e313c8840e85b6e49abb8dad26a48d191b9dc17fb68b1be49f7b7b1f6e3f13",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        31,
+        86,
+        118,
+        117
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        77,
+        124,
+        27,
+        42
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5678,
+      "elapsedAfterReleaseMs": 145.0963,
+      "sourcePts": "394640818",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "f6e24d0384d2b084063ca0a41b73e8c2a2b7e6b2fcb399f5513504008ac8b6ec",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        33,
+        86,
+        114,
+        113
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        77,
+        123,
+        26,
+        41
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5681,
+      "elapsedAfterReleaseMs": 165.9201,
+      "sourcePts": "394849056",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "2ca52542c7e6a473b3622d7c75101c3e3e7cd05fdf6287942f2043e32e4d474a",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        35,
+        86,
+        110,
+        110
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        78,
+        122,
+        25,
+        39
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5683,
+      "elapsedAfterReleaseMs": 179.8074,
+      "sourcePts": "394987929",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "3fe5b583d0704b128a57109fd14c8fbd5c9e728f55d51a632ace00d28f3a6b5a",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        36,
+        86,
+        108,
+        108
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        78,
+        121,
+        25,
+        39
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5685,
+      "elapsedAfterReleaseMs": 193.6962,
+      "sourcePts": "395126817",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "67423ebb2c181d84c3af6c4217008b964efbe8f37dd720bf19aa672119885f51",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        37,
+        86,
+        106,
+        106
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        78,
+        120,
+        24,
+        38
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5687,
+      "elapsedAfterReleaseMs": 207.58,
+      "sourcePts": "395265655",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "74bf2fce0fb6ff4749d9d45083267dccd45019b58860db9f051fe2f90e8bb7dc",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        38,
+        86,
+        104,
+        104
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        78,
+        120,
+        24,
+        37
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5689,
+      "elapsedAfterReleaseMs": 221.4818,
+      "sourcePts": "395404673",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "cdbb76509857ed05f8a802ca79a4163e03d817e161793cc5b628edf4db685979",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        39,
+        86,
+        102,
+        103
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        78,
+        119,
+        24,
+        37
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5692,
+      "elapsedAfterReleaseMs": 242.3149,
+      "sourcePts": "395613004",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "963dab8d20e4ed0cddf70d9009726f21a1d8c871acc0186bce7203b674f0dd1f",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        39,
+        86,
+        102,
+        102
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        79,
+        119,
+        23,
+        36
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5694,
+      "elapsedAfterReleaseMs": 256.2022,
+      "sourcePts": "395751877",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "0aadb7493649d3605c92d2045d6f05babf9467e5b5c7a7e6f60327ff8e5ac5f2",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        40,
+        86,
+        101,
+        101
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        79,
+        119,
+        23,
+        36
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5696,
+      "elapsedAfterReleaseMs": 270.0973,
+      "sourcePts": "395890828",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "46aa5d5be3939d7a3fb5cb738753c5bf5923315199fc4f514268a8f1a234bb8c",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        40,
+        86,
+        100,
+        100
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        79,
+        119,
+        23,
+        35
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5698,
+      "elapsedAfterReleaseMs": 283.9834,
+      "sourcePts": "396029689",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "36cd183ca11fba0296aedc144fb80e6694c3f6754e3077b8317a5db42c136941",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        40,
+        86,
+        100,
+        100
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        79,
+        118,
+        23,
+        36
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5700,
+      "elapsedAfterReleaseMs": 297.8853,
+      "sourcePts": "396168708",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "4131f5fd80fe0ed4fc6a6f6dd434aa2273b985df6ead3def6360549c320d6cac",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        41,
+        86,
+        99,
+        99
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        79,
+        118,
+        23,
+        36
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5888,
+      "elapsedAfterReleaseMs": 71.4825,
+      "sourcePts": "409226129",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "9aa50a8ce1c87019c2864f7b6224d6d02b550e3e9e2bb83841674a2f7a6e2833",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        68,
+        80,
+        344,
+        168
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        219,
+        131,
+        41,
+        65
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5890,
+      "elapsedAfterReleaseMs": 85.3751,
+      "sourcePts": "409365055",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "8843c3efb09942cb896cd36f8bb1c215c07f02dc92988d118b0a6ee3577323e5",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        59,
+        80,
+        362,
+        176
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        218,
+        134,
+        43,
+        68
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5892,
+      "elapsedAfterReleaseMs": 99.2646,
+      "sourcePts": "409503950",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "b5a34b41cbca70e70ce719588a00dc3e885a4c5457a9cc15427ac8e4c4ae0123",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        52,
+        80,
+        376,
+        183
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        217,
+        136,
+        44,
+        70
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5895,
+      "elapsedAfterReleaseMs": 120.091,
+      "sourcePts": "409712214",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "c67248756551baa8284f826f4f72fb22c3d44865a06f77f56a0375942ea1a7e0",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        46,
+        80,
+        388,
+        188
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        217,
+        138,
+        45,
+        72
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5897,
+      "elapsedAfterReleaseMs": 134.0178,
+      "sourcePts": "409851482",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "2a06a523eac19f1ceccfab4a11f64df90633a28966e43660f5a82296ee3ecfb9",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        42,
+        80,
+        396,
+        193
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        216,
+        139,
+        47,
+        74
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5899,
+      "elapsedAfterReleaseMs": 147.8875,
+      "sourcePts": "409990179",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "c041f53619eb65ec34a5f01359746b9c4866c1a58cebe235b0d9931818017c1e",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        38,
+        80,
+        404,
+        196
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        216,
+        140,
+        47,
+        75
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5901,
+      "elapsedAfterReleaseMs": 161.7824,
+      "sourcePts": "410129128",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "6e10f4397d6f2b87a4167ebfa623763e25a5f8b14fef561c1c91debbfc842a05",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        35,
+        80,
+        410,
+        199
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        215,
+        141,
+        48,
+        76
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5903,
+      "elapsedAfterReleaseMs": 175.6623,
+      "sourcePts": "410267927",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "d0c004e361dde72fd56bb660cb0685206dacdcbb78ea4488a4d8ee08fe09e03a",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        33,
+        80,
+        414,
+        201
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        215,
+        142,
+        49,
+        77
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5905,
+      "elapsedAfterReleaseMs": 189.5468,
+      "sourcePts": "410406772",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "f3104b06c9f3ca2d34eba4b36261e53a2a2dc9c35b907cec99d8613a2d6329f2",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        31,
+        80,
+        418,
+        203
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        215,
+        142,
+        49,
+        78
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5907,
+      "elapsedAfterReleaseMs": 203.4395,
+      "sourcePts": "410545699",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "d998d90cb49c8b5316ba0c6e03fd422360129c019d9ed98fbab222f28e3a93fe",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        30,
+        80,
+        420,
+        204
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        215,
+        143,
+        49,
+        78
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5910,
+      "elapsedAfterReleaseMs": 224.2836,
+      "sourcePts": "410754140",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "4b2c10770196840786010a3d894f3ba5c47323286e51048f6bb25d749090e058",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        29,
+        80,
+        422,
+        205
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        143,
+        50,
+        79
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5912,
+      "elapsedAfterReleaseMs": 238.1765,
+      "sourcePts": "410893069",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "474e15ff05fec3da6aa6a497dcb1c73b5e46af4190e179d4632563dbfb17fbc5",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        28,
+        80,
+        424,
+        206
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        143,
+        50,
+        79
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5914,
+      "elapsedAfterReleaseMs": 252.065,
+      "sourcePts": "411031954",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "e411474018dba0660a95bd3a37a9d08fa33ecc2cadcd1feac9d5402e6bdcd67b",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        27,
+        80,
+        426,
+        207
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        143,
+        50,
+        80
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5916,
+      "elapsedAfterReleaseMs": 265.9538,
+      "sourcePts": "411170842",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "3a044ce1db27555995ec798ae369c121703512a3a965a1e1ddb2e54aaa1ecd02",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        26,
+        80,
+        428,
+        208
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        144,
+        50,
+        79
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5918,
+      "elapsedAfterReleaseMs": 279.8429,
+      "sourcePts": "411309733",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "750f625e9bf36226257af0197f028994ef5472070dbe57d4b5a901daae4b37ac",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        26,
+        80,
+        428,
+        208
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        144,
+        50,
+        80
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5920,
+      "elapsedAfterReleaseMs": 293.7465,
+      "sourcePts": "411448769",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "750f625e9bf36226257af0197f028994ef5472070dbe57d4b5a901daae4b37ac",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        26,
+        80,
+        428,
+        208
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        144,
+        50,
+        80
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6106,
+      "elapsedAfterReleaseMs": 75.35,
+      "sourcePts": "424367151",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "15eea82c1caaa89822d0ac7055ab6c9b305d03fb04c08ba02df1a82fe3d7c38a",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        76,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        154,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6108,
+      "elapsedAfterReleaseMs": 89.2574,
+      "sourcePts": "424506225",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "7fcdc18dc8ab10aafefc535847641497de201473a23e5ed8a6fe823c1710b891",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        67,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        146,
+        144,
+        50,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6110,
+      "elapsedAfterReleaseMs": 103.1381,
+      "sourcePts": "424645032",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "711ea112f189ff76f445ebcb98c69478908200432126acfca4eb187523b99f6b",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        61,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        139,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6113,
+      "elapsedAfterReleaseMs": 123.9735,
+      "sourcePts": "424853386",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "ce73d589d77bddc940620803264f95517adf5c0cafeedf59d7656039e06eb2b1",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        56,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        134,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6115,
+      "elapsedAfterReleaseMs": 137.8629,
+      "sourcePts": "424992280",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "0b12adaedf5a3622455b9b950b4ad7602302841926dff645803999ec0c12d915",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        51,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        130,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6117,
+      "elapsedAfterReleaseMs": 151.7492,
+      "sourcePts": "425131143",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "bdbf88f3a1f59223d3d3ca04bc26c261bf96d5d3b85c3105b41860b4199436a3",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        48,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        127,
+        144,
+        50,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6119,
+      "elapsedAfterReleaseMs": 165.6481,
+      "sourcePts": "425270132",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "a550494c240f20b8893f133726b3b6c2a45bebe00a11a65881985385fd1dab4b",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        46,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        124,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6121,
+      "elapsedAfterReleaseMs": 179.5338,
+      "sourcePts": "425408989",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "3083d76932e2dc0d9a413b342d79035efd0b4d1cbdc9a4031541b64d415620ab",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        43,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        122,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6123,
+      "elapsedAfterReleaseMs": 193.4227,
+      "sourcePts": "425547878",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "fe263117d8c4354bb1f0295d929335ab841ebe387037184672c2007b086e23e2",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        42,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        120,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6126,
+      "elapsedAfterReleaseMs": 214.255,
+      "sourcePts": "425756201",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "f47e8c70a14f3111c693d145fc22c1de84bfb5d8432a6389d6871cae12203172",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        40,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        119,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6128,
+      "elapsedAfterReleaseMs": 228.1455,
+      "sourcePts": "425895106",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "8eb90f4b2d5aa4929d842e2bab7aa5458f836c1d43ac2e55702dae74b5d0131b",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        39,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        118,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6130,
+      "elapsedAfterReleaseMs": 242.0407,
+      "sourcePts": "426034058",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "5cefebf7c072d155b0a54b2fda4d6c54fc81285dfd6a48f2688e10e1921ecc6d",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        39,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        117,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6132,
+      "elapsedAfterReleaseMs": 255.9394,
+      "sourcePts": "426173045",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "fbb28f2731d5894552898e52b2820385d9800056cb99c43ef8bc70779f9d20eb",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        38,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        116,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6134,
+      "elapsedAfterReleaseMs": 269.8315,
+      "sourcePts": "426311966",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "e841e58722c45600affd6a6fb1f828022a9e7dcd42ddfa8ab55e93a88046afc5",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        37,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        116,
+        144,
+        50,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6136,
+      "elapsedAfterReleaseMs": 283.7157,
+      "sourcePts": "426450808",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "69d1bb71ca61260714f739eab247dca13f84b9336ccfcef29c37ce8907e12dba",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        37,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        115,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6138,
+      "elapsedAfterReleaseMs": 297.6067,
+      "sourcePts": "426589718",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "69d1bb71ca61260714f739eab247dca13f84b9336ccfcef29c37ce8907e12dba",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        37,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        115,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "small",
+      "frame": 5765,
+      "elapsedAfterReleaseMs": 749.3379,
+      "sourcePts": "400683234",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "4704892743b19aa52ab180fc6377ce5f717b021ef9feb88647bd01c9e86e39ad",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        41,
+        86,
+        98,
+        98
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        79,
+        118,
+        22,
+        35
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "wide",
+      "frame": 5985,
+      "elapsedAfterReleaseMs": 745.1859,
+      "sourcePts": "415963163",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "3a8e19e0235f78611e7e925fb2f49f554eef6afd1e907df7bc032b8043be11ea",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        24,
+        80,
+        432,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        214,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    },
+    {
+      "size": "medium",
+      "frame": 6203,
+      "elapsedAfterReleaseMs": 749.0621,
+      "sourcePts": "431104272",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "34cba5cbce718be70288e41d6a47afad8aac92f249a1f95c5d6080cc1a9dffdf",
+      "faceRgb": [
+        62,
+        101,
+        255
+      ],
+      "faceOpaqueBounds": [
+        36,
+        80,
+        209,
+        209
+      ],
+      "glyphThresholdMinRgb": 230,
+      "phoneGlyphBounds": [
+        114,
+        144,
+        51,
+        81
+      ],
+      "faceTouchesViewportBoundary": false
+    }
+  ]
+}

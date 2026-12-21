@@ -1,0 +1,26 @@
+.lock-fields{display:contents}
+.native-setting-lock .native-settings-heading h1{translate:-.416667cqw -2.291667cqw}
+.native-setting-lock .setting-switch-field>span{position:relative;top:-1.041667cqw}
+.native-setting-lock .setting-picker[data-index-picker]>header{margin-bottom:3.541667cqw}
+.native-setting-lock .setting-picker[data-index-picker]>div>button{width:100%;text-align:left;text-indent:-.625cqw}
+.native-setting-lock .setting-inline-choice{margin-bottom:9.583333cqw}
+.lock-lower{padding-top:10cqw;padding-bottom:13.125cqw}
+.lock-lower .setting-switch-field{margin-top:20.416667cqw}
+.lock-password{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;background:#000;color:white}
+.lock-password-body{flex:1;overflow:auto;min-height:0;padding:10cqw 5cqw 0}
+.lock-password h2{font-size:6.667cqw;font-weight:600;margin-bottom:1.875cqw}
+.lock-password label,.lock-password input{display:block;width:100%}
+.lock-password label{font-size:4.167cqw;line-height:5.208cqw;color:#999}
+.lock-password input{margin:1.667cqw 0 2.5cqw;height:10cqw;border:3px solid transparent;background:#ccc;color:#000;padding:0 1.25cqw;outline:none;font-size:5.33cqw}
+.lock-password input:focus{border-color:var(--accent);background:white}
+.lock-password-body>div+div{margin-top:7.708333cqw}
+.lock-password [role=checkbox]{display:flex;align-items:center;gap:2.5cqw;font-size:4.722cqw}
+.lock-password [role=checkbox] i{border:3px solid white;width:6.667cqw;height:6.667cqw}
+.lock-keypad{display:grid;grid-template-columns:152fr 157fr 153fr;gap:1.25cqw;background:#1f1f1f;padding:1.25cqw .625cqw .625cqw}
+.lock-keypad button{height:16.25cqw;background:#474747;color:white;font-size:9.167cqw;font-weight:300;padding-bottom:.625cqw}
+.lock-keypad button:disabled{opacity:1}
+.lock-keypad button:active:not(:disabled){background:var(--accent)}
+.lock-password footer{display:flex;background:#1f1f1f;gap:5cqw;padding:2.5cqw 5cqw}
+.lock-password footer button{flex:1;height:10cqw;border:3px solid currentColor;font-size:4.722cqw;font-weight:600}
+.lock-password footer button:disabled{color:#808080;opacity:1}
+.lock-keypad button:has(svg){padding:0}.lock-keypad svg{display:block;width:10cqw;height:7.5cqw;margin:auto}

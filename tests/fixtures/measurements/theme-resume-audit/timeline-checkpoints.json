@@ -1,0 +1,143 @@
+{
+  "nativeViewport": [
+    480,
+    800
+  ],
+  "samples": [
+    {
+      "group": "ba7",
+      "frame": 2386,
+      "role": "last-visible-start",
+      "elapsedAfterReleaseMs": 172.7396,
+      "sourcePts": "166135253",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "240e679095a4d29ff663529ff287bdc63e67f3f34d67a5efebbd8b501bcbdb2f",
+      "nonBlackPixelsBelowTray32": 179052
+    },
+    {
+      "group": "ba7",
+      "frame": 2387,
+      "role": "first-black",
+      "elapsedAfterReleaseMs": 179.6836,
+      "sourcePts": "166204693",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "29a6ef9e709d83ae8efffcf41c1f2ce8f4e4e42028341ceb40de918915f35d7c",
+      "nonBlackPixelsBelowTray32": 0
+    },
+    {
+      "group": "ba7",
+      "frame": 2433,
+      "role": "last-black",
+      "elapsedAfterReleaseMs": 499.162,
+      "sourcePts": "169399477",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "29a6ef9e709d83ae8efffcf41c1f2ce8f4e4e42028341ceb40de918915f35d7c",
+      "nonBlackPixelsBelowTray32": 0
+    },
+    {
+      "group": "ba7",
+      "frame": 2434,
+      "role": "first-theme-plane",
+      "elapsedAfterReleaseMs": 506.1105,
+      "sourcePts": "169468962",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "742e801ea9ee5d618326ae230bcb13eb691961230a0274c47870b34630249926",
+      "nonBlackPixelsBelowTray32": 51906
+    },
+    {
+      "group": "ba7",
+      "frame": 2469,
+      "role": "theme-rest-checkpoint",
+      "elapsedAfterReleaseMs": 749.201,
+      "sourcePts": "171899867",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "48c043060f45060d6eb6ff8988495c851bcc1e66a7af0c762063476fe7876428",
+      "nonBlackPixelsBelowTray32": 58461
+    },
+    {
+      "group": "ba11",
+      "frame": 3577,
+      "role": "visible-start",
+      "elapsedAfterReleaseMs": 166.818,
+      "sourcePts": "248994408",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "b3dd5881be6ab2adbf31861733e9d3de69db17413a080c170e889c72e2dd5f37",
+      "nonBlackPixelsBelowTray32": 368640
+    },
+    {
+      "group": "ba11",
+      "frame": 3601,
+      "role": "empty-light-sample",
+      "elapsedAfterReleaseMs": 333.501,
+      "sourcePts": "250661238",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "0cf225cc8aa23da6dcf8871ecdee846f92526019a3403096ab6aabbc64e45ad8",
+      "nonBlackPixelsBelowTray32": 368640,
+      "solidRgbBelowTray32": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "group": "ba11",
+      "frame": 3625,
+      "role": "incoming-theme-sample",
+      "elapsedAfterReleaseMs": 500.197,
+      "sourcePts": "252328198",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "27b8b862e5c2936fd22a0f200618114b4647da90f52ffe864ed3016dd5c39157",
+      "nonBlackPixelsBelowTray32": 364232
+    },
+    {
+      "group": "ba11",
+      "frame": 3660,
+      "role": "theme-rest-checkpoint",
+      "elapsedAfterReleaseMs": 743.2921,
+      "sourcePts": "254759149",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "eb19b9ce7c2428c41413c608ae9172cb635dea1182fe835290ff0fec3644a816",
+      "nonBlackPixelsBelowTray32": 363427
+    },
+    {
+      "group": "ba25",
+      "frame": 6574,
+      "role": "last-black",
+      "elapsedAfterReleaseMs": 615.8271,
+      "sourcePts": "457635753",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "f0f27a97e6da69fce81d53f64e4f20c427e70dad27195e294cc6f4dca1515135",
+      "nonBlackPixelsBelowTray32": 0
+    },
+    {
+      "group": "ba25",
+      "frame": 6575,
+      "role": "first-identity-theme",
+      "elapsedAfterReleaseMs": 622.7812,
+      "sourcePts": "457705294",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "8f0deb240c854a39890b13d8dbd9768b0125a1c16ef0dfb3cd21f1d098a73039",
+      "nonBlackPixelsBelowTray32": 50698
+    },
+    {
+      "group": "6c20",
+      "frame": 5858,
+      "role": "last-black",
+      "elapsedAfterReleaseMs": 630.1867,
+      "sourcePts": "407280664",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "8e0e98c8c2a761ffc2f6e16a212e8ce5011fa77e8e80cfe8390ba893dcb9784b",
+      "nonBlackPixelsBelowTray32": 0
+    },
+    {
+      "group": "6c20",
+      "frame": 5859,
+      "role": "first-identity-theme",
+      "elapsedAfterReleaseMs": 637.1395,
+      "sourcePts": "407350192",
+      "sourceTimeBase": "1/10000000",
+      "pixelSha256": "87ac4af470df2974066a7d3b72c24e88cceed6bf6984fcee01e4f7b1a5441f2e",
+      "nonBlackPixelsBelowTray32": 50698
+    }
+  ]
+}

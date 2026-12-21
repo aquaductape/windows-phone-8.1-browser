@@ -1,0 +1,41 @@
+{
+  "description": "Native pixel measurements from supplied emulator recordings, not browser screenshot baselines.",
+  "start": {
+    "source": "XDE_u5LwCmjbTJ.mp4 / static source264",
+    "phone": {"x":24,"y":56,"width":210,"height":210},
+    "messages": {"x":246,"y":56,"width":99,"height":99},
+    "browser": {"x":357,"y":56,"width":99,"height":99}
+  },
+  "smallGamesGlyph": {
+    "recordingId": "8283a130f9c24e7586a80da69c706a0e",
+    "frame": 522,
+    "pixelSha256": "790c00080bfd1c29e56e3c7f15d334a98fa507ece9e02d75bea751e7a29b0222",
+    "tile": {"x":357,"y":278,"width":99,"height":99},
+    "inkBoundsAtRed136": {"left":21,"top":30,"right":78,"bottom":69},
+    "edgePixelsAtRed31To240": 183
+  },
+  "return": {
+    "source": "XDE_u5LwCmjbTJ.mp4 / source362 and363; direct native tile-edge fits",
+    "box": {"x":24,"y":56,"width":210,"height":210},
+    "frame362": [0.567815,0,-47.4729,-0.173587,0.961667,15.2612,-0.000432042,0],
+    "frame363": [0.814311,0.000796,-35.4138,-0.111725,0.993268,6.132,-0.000274817,0.000023251],
+    "frame362_edges": {"phone_right":95,"messages_left":199,"browser_left":332}
+  },
+  "calendar_editor": {
+    "source": "XDE_HbQsYh9m7l.mp4 / source930",
+    "subject": {"x":23,"y":148,"width":434,"height":48},
+    "location_top":224,
+    "date_top":334,
+    "time_top":445,
+    "more_top":533,
+    "footer_top":728,
+    "footer_height":72
+  },
+  "office_bar": {
+    "source": "XDE_UZFSVtv5zm.mp4 / source180 and397",
+    "normal_top":728,
+    "normal_height":72,
+    "expanded_top":698,
+    "expanded_height":102
+  }
+}

@@ -1,0 +1,2088 @@
+{
+  "recordingId": "da739b92dd4a4c32a5be912b23740f7d",
+  "method": {
+    "rowProbeXs": [
+      120,
+      470
+    ],
+    "rowProbeY": [
+      198,
+      728
+    ],
+    "minRGBThreshold": 80,
+    "eventTemplateFrame": 5022,
+    "eventTemplateROI": [
+      25,
+      353,
+      116,
+      380
+    ]
+  },
+  "profiles": {
+    "open": [
+      {
+        "frame": 4914,
+        "ms": -6.8421,
+        "pixelSha256": "fbbed8f74b7e224fa38035eff24440949574cafa4baa20e219d41bf813be0af4",
+        "leftLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "event": {
+          "templateTop": 454,
+          "score": 0.2088,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "353": 0.0
+          }
+        },
+        "miniAlpha": 1.0
+      },
+      {
+        "frame": 4924,
+        "ms": 62.6122,
+        "pixelSha256": "35caae8caf4c47bedbe15e95d4631432717f08260eaaeda0980f20acf6228450",
+        "leftLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "event": {
+          "templateTop": 454,
+          "score": 0.2088,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "353": 0.0
+          }
+        },
+        "miniAlpha": 1.0
+      },
+      {
+        "frame": 4928,
+        "ms": 90.45,
+        "pixelSha256": "4dfef240881979e014ebc0d5680d7930761bc9235698ce37a01481dd8b708fe3",
+        "leftLines": [
+          198.0,
+          315.624,
+          494.0,
+          612.0
+        ],
+        "rightLines": [
+          198.0,
+          315.624,
+          432.376,
+          494.0,
+          612.0
+        ],
+        "event": {
+          "templateTop": 485,
+          "score": 0.2207,
+          "alpha": 0.302,
+          "fixedAlpha": {
+            "353": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4930,
+        "ms": 104.3144,
+        "pixelSha256": "1d45b1fb1faeaf9401143cf9c097d1b627732073bed080369a2201c7f7556715",
+        "leftLines": [
+          198.0,
+          304.0,
+          518.0,
+          624.0
+        ],
+        "rightLines": [
+          198.0,
+          304.0,
+          409.0,
+          518.0,
+          624.0
+        ],
+        "event": {
+          "templateTop": 509,
+          "score": 0.1954,
+          "alpha": 0.2805,
+          "fixedAlpha": {
+            "353": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4932,
+        "ms": 118.2063,
+        "pixelSha256": "ad7825c586f708fba077273b7da7828435b07e72f9a6303c9ce2966834f76eee",
+        "leftLines": [
+          198.0,
+          288.0,
+          550.0,
+          640.0
+        ],
+        "rightLines": [
+          198.0,
+          288.0,
+          377.0,
+          550.0,
+          640.0
+        ],
+        "event": {
+          "templateTop": 541,
+          "score": 0.2089,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "353": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4934,
+        "ms": 132.0865,
+        "pixelSha256": "b87c66e4ab2c91cb289f9f8eea75629ea11a05ed6f5df49bd8330c7792186f15",
+        "leftLines": [
+          198.0,
+          283.0,
+          560.624,
+          645.624
+        ],
+        "rightLines": [
+          198.0,
+          283.0,
+          367.0,
+          560.624,
+          645.624
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 0.6692,
+          "alpha": 0.4874,
+          "fixedAlpha": {
+            "353": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4936,
+        "ms": 145.9994,
+        "pixelSha256": "3b6f4c6fe64985cbcf758d555f89a0a526daca51e75bb3d098f4c3dca2f855a9",
+        "leftLines": [
+          198.0,
+          279.0,
+          569.0,
+          650.0
+        ],
+        "rightLines": [
+          198.0,
+          279.0,
+          359.0,
+          569.0,
+          650.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 0.9999,
+          "alpha": 0.9966,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4939,
+        "ms": 166.8255,
+        "pixelSha256": "f8760743b1c6c7b38d37a8a10b23b6cc0e14657073647094934a25bdecb91925",
+        "leftLines": [
+          198.0,
+          276.0,
+          575.0,
+          653.0
+        ],
+        "rightLines": [
+          198.0,
+          276.0,
+          352.624,
+          575.0,
+          653.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4941,
+        "ms": 180.7261,
+        "pixelSha256": "b2f32165ba7f6103b3c3615fddda809713e1704ddd6945284f89ad2d614bdb21",
+        "leftLines": [
+          198.0,
+          273.5,
+          580.0,
+          655.0
+        ],
+        "rightLines": [
+          198.0,
+          273.5,
+          348.0,
+          580.0,
+          655.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4943,
+        "ms": 194.598,
+        "pixelSha256": "2a6f04c716059fa84e6ba9be30e4f072cbafb88cf1a04a040a4bd469896da16e",
+        "leftLines": [
+          198.0,
+          271.624,
+          583.5,
+          657.0
+        ],
+        "rightLines": [
+          198.0,
+          271.624,
+          344.376,
+          583.5,
+          657.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4945,
+        "ms": 208.4824,
+        "pixelSha256": "9dc51c1a2e8c08f52d672d7810c760bf992250ffb4441f2f316cde84174fcf57",
+        "leftLines": [
+          198.0,
+          270.0,
+          586.0,
+          658.5
+        ],
+        "rightLines": [
+          198.0,
+          270.0,
+          341.624,
+          586.0,
+          658.5
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4947,
+        "ms": 222.3789,
+        "pixelSha256": "42e421e41ffdb0e730e7b9c858794ff3b02c76a05a25a8c22b49d335dbefb4ee",
+        "leftLines": [
+          198.0,
+          269.0,
+          588.376,
+          659.624
+        ],
+        "rightLines": [
+          198.0,
+          269.0,
+          339.5,
+          588.376,
+          659.624
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4949,
+        "ms": 236.2616,
+        "pixelSha256": "0124fa232b48605759c98cc31eaffe6b4c81e2095d28daa7578a6e439dc37bc8",
+        "leftLines": [
+          198.0,
+          268.5,
+          590.0,
+          660.5
+        ],
+        "rightLines": [
+          198.0,
+          268.5,
+          338.0,
+          590.0,
+          660.5
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4954,
+        "ms": 271.0046,
+        "pixelSha256": "3ab9cf6890465f8dc89aecba4168bc4886b45b68013c8a638a5dd743fedee3f1",
+        "leftLines": [
+          198.0,
+          268.0,
+          591.0,
+          661.0
+        ],
+        "rightLines": [
+          198.0,
+          268.0,
+          336.624,
+          591.0,
+          661.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4956,
+        "ms": 284.8939,
+        "pixelSha256": "f26b00239902a1c4aae949188082ce9545ab60aaa100970ef32d792313c3b7fb",
+        "leftLines": [
+          198.0,
+          267.376,
+          592.0,
+          661.624
+        ],
+        "rightLines": [
+          198.0,
+          267.376,
+          336.0,
+          592.0,
+          661.624
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4958,
+        "ms": 298.7829,
+        "pixelSha256": "c8d636ff204702901f450e446a437db048714e16726fb06087091c293f736dc9",
+        "leftLines": [
+          198.0,
+          267.0,
+          593.0,
+          662.0
+        ],
+        "rightLines": [
+          198.0,
+          267.0,
+          335.0,
+          593.0,
+          662.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4960,
+        "ms": 312.6705,
+        "pixelSha256": "e4db0217a70c339e8659027e064229f7ab4261b0ec400d1d09661b0d75ebc48f",
+        "leftLines": [
+          198.0,
+          267.0,
+          593.5,
+          662.0
+        ],
+        "rightLines": [
+          198.0,
+          267.0,
+          334.5,
+          593.5,
+          662.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4962,
+        "ms": 326.5742,
+        "pixelSha256": "89ff9c3063af6e0d00d4d4410fac592e4d36b87b4996cf494eef859dc7d08378",
+        "leftLines": [
+          198.0,
+          266.5,
+          594.0,
+          662.5
+        ],
+        "rightLines": [
+          198.0,
+          266.5,
+          334.0,
+          594.0,
+          662.5
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4965,
+        "ms": 347.394,
+        "pixelSha256": "6696cea1bd26786840306fc686f7ee5761f0b3fb137882062a7c911e3f059e3e",
+        "leftLines": [
+          198.0,
+          266.376,
+          594.0,
+          662.624
+        ],
+        "rightLines": [
+          198.0,
+          266.376,
+          334.0,
+          594.0,
+          662.624
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4967,
+        "ms": 361.2989,
+        "pixelSha256": "9eac7bbf41c8623640b0d3bc21f1bffb842636353138a105ba1a1a200fcd0005",
+        "leftLines": [
+          198.0,
+          266.0,
+          594.5,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.5,
+          594.5,
+          663.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4969,
+        "ms": 375.1778,
+        "pixelSha256": "91a81f113f40e7cba2f87b985acdcf4165cc37de211e575def9f086db46ec3a8",
+        "leftLines": [
+          198.0,
+          266.0,
+          595.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          595.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4971,
+        "ms": 389.081,
+        "pixelSha256": "ddaf0b1a096b6233c91d7883ebc214d9cf2f9b56fd7f5a2a41d69407581eed29",
+        "leftLines": [
+          198.0,
+          266.0,
+          595.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          595.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4973,
+        "ms": 402.956,
+        "pixelSha256": "22b674179fbf7e0e9dd679c03314a16456f59340934203a7ad1619c738554b24",
+        "leftLines": [
+          198.0,
+          266.0,
+          595.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          595.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 4975,
+        "ms": 416.8599,
+        "pixelSha256": "281019242a8948f3372ec1822df31326cb196057b1091d66ed207dd81e83175c",
+        "leftLines": [
+          198.0,
+          266.0,
+          595.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          595.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 353,
+          "score": 1.0,
+          "alpha": 1.0,
+          "fixedAlpha": {
+            "353": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      }
+    ],
+    "move": [
+      {
+        "frame": 5301,
+        "ms": -6.193,
+        "pixelSha256": "852991153a3d459931ac5a32786913271b4e69a161ecbc156fab4bedd7b44c1c",
+        "leftLines": [
+          198.0,
+          266.0,
+          528.0,
+          595.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          528.0,
+          595.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 1.0,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5308,
+        "ms": 42.3899,
+        "pixelSha256": "77792b91d5b7c72e4a75a836694de2d5db50918b373f8abe5b2cbeb15d5187b8",
+        "leftLines": [
+          198.0,
+          266.0,
+          528.0,
+          595.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          528.0,
+          595.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5312,
+        "ms": 70.1756,
+        "pixelSha256": "ddeadc654f6ee4358fb8e3526ea6891eb12a3ef9f1d663adffdf6467389ea039",
+        "leftLines": [
+          198.0,
+          266.0,
+          466.0,
+          533.319,
+          601.0
+        ],
+        "rightLines": [
+          198.0,
+          466.0,
+          533.0,
+          601.0,
+          668.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5314,
+        "ms": 84.0698,
+        "pixelSha256": "cc85b2ae4f131eb27f4640084565bb37ebd39a967597ffc064067c68521503a1",
+        "leftLines": [
+          198.0,
+          266.0,
+          419.0,
+          486.0,
+          554.0
+        ],
+        "rightLines": [
+          198.0,
+          419.0,
+          486.0,
+          554.0,
+          621.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5316,
+        "ms": 97.96,
+        "pixelSha256": "5149da24e58bdcd8832ba74c3cd636fdc11ea0b31fb5522fa54f8388d0a6ad1f",
+        "leftLines": [
+          198.0,
+          266.0,
+          383.0,
+          450.0,
+          518.0
+        ],
+        "rightLines": [
+          198.0,
+          383.0,
+          450.0,
+          518.0,
+          585.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5318,
+        "ms": 111.8647,
+        "pixelSha256": "c35d41252d11d985cdac7501d340db2e3c1f0bdb7ba3bc2fce0c78568c8b4088",
+        "leftLines": [
+          198.0,
+          266.0,
+          355.0,
+          422.319,
+          490.0
+        ],
+        "rightLines": [
+          198.0,
+          355.0,
+          422.0,
+          490.0,
+          557.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5321,
+        "ms": 132.6841,
+        "pixelSha256": "46902628c9f0560589eab86f7dee6542add5e6d3042acf29969240b008bee5a5",
+        "leftLines": [
+          198.0,
+          266.0,
+          334.0,
+          401.0,
+          469.0
+        ],
+        "rightLines": [
+          198.0,
+          334.0,
+          401.0,
+          469.0,
+          536.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5323,
+        "ms": 146.5826,
+        "pixelSha256": "f13f67049c1fc7261f17d1ef3e6af3de617d41c5efb33d820b27c26bed0d0f7c",
+        "leftLines": [
+          198.0,
+          266.0,
+          318.0,
+          385.0,
+          453.0
+        ],
+        "rightLines": [
+          198.0,
+          318.0,
+          385.0,
+          453.0,
+          520.0
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5325,
+        "ms": 160.4732,
+        "pixelSha256": "91a8260c9b6d7471e974ce394f355802e011b6748ec7f9e82d99a996bd304055",
+        "leftLines": [
+          198.0,
+          266.0,
+          305.624,
+          372.584,
+          440.624
+        ],
+        "rightLines": [
+          198.0,
+          305.624,
+          372.624,
+          440.624,
+          507.624
+        ],
+        "event": {
+          "templateTop": 286,
+          "score": 0.7899,
+          "alpha": 1.0521,
+          "fixedAlpha": {
+            "286": 1.0,
+            "487": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5327,
+        "ms": 174.3571,
+        "pixelSha256": "71507ee7108d7f34f8b69defbe602448cbf03d56d318a75e7f3dc700848aa656",
+        "leftLines": [
+          198.0,
+          266.0,
+          296.0,
+          363.0,
+          431.0
+        ],
+        "rightLines": [
+          198.0,
+          296.0,
+          363.0,
+          431.0,
+          498.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 0.8853,
+          "alpha": 0.8087,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 0.9935
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5331,
+        "ms": 202.1609,
+        "pixelSha256": "080ccf012570bcd642f15fc0e6e7e99b0dab968b43a35abc652096d479a9e805",
+        "leftLines": [
+          198.0,
+          266.0,
+          289.0,
+          356.0,
+          424.0
+        ],
+        "rightLines": [
+          198.0,
+          289.0,
+          356.0,
+          424.0,
+          491.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5334,
+        "ms": 222.9814,
+        "pixelSha256": "38e9ffe5663a886e1689775f9fd44690c658766e2431301478112e2a78ffb095",
+        "leftLines": [
+          198.0,
+          266.0,
+          283.376,
+          350.416,
+          418.376
+        ],
+        "rightLines": [
+          198.0,
+          283.376,
+          350.376,
+          418.376,
+          485.376
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5336,
+        "ms": 236.8806,
+        "pixelSha256": "0919949cff9bda5c73f21e0b8ee1bdb3497bbc9b25a85ad2e4982f15d23d9507",
+        "leftLines": [
+          198.0,
+          266.0,
+          279.0,
+          346.0,
+          414.0
+        ],
+        "rightLines": [
+          198.0,
+          279.0,
+          346.0,
+          414.0,
+          481.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5338,
+        "ms": 250.7765,
+        "pixelSha256": "3b79169e1e2665fc6dda24b16854c63daaa496da6facd239bff3827c0477a6db",
+        "leftLines": [
+          198.0,
+          266.0,
+          276.0,
+          343.0,
+          411.0
+        ],
+        "rightLines": [
+          198.0,
+          276.0,
+          343.0,
+          411.0,
+          478.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5340,
+        "ms": 264.6437,
+        "pixelSha256": "72faad44acf009f6f033fd6bbca0713b109257fbc758e9b359c0955321633f8b",
+        "leftLines": [
+          198.0,
+          266.0,
+          273.376,
+          340.416,
+          408.376
+        ],
+        "rightLines": [
+          198.0,
+          273.376,
+          340.376,
+          408.376,
+          475.376
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5342,
+        "ms": 278.5429,
+        "pixelSha256": "d076badaf4b04c8f3109456e62174e622da4d88dc50a3b062b7225f97eafc986",
+        "leftLines": [
+          198.0,
+          266.0,
+          271.5,
+          338.5,
+          406.5
+        ],
+        "rightLines": [
+          198.0,
+          271.5,
+          338.5,
+          406.5,
+          473.5
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5345,
+        "ms": 299.3788,
+        "pixelSha256": "53a31ad19dcf430a5a9686f9271762c81951e24ca6db3ec606c9cf7747d41d4b",
+        "leftLines": [
+          198.0,
+          266.0,
+          270.0,
+          337.0,
+          405.0
+        ],
+        "rightLines": [
+          198.0,
+          270.0,
+          337.0,
+          405.0,
+          472.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5347,
+        "ms": 313.2694,
+        "pixelSha256": "f25e6517413874e0ee4e223d088e78ae60304c24408109e1e1c4479bfe6932e7",
+        "leftLines": [
+          198.0,
+          266.0,
+          269.0,
+          336.0,
+          404.0
+        ],
+        "rightLines": [
+          198.0,
+          269.0,
+          336.0,
+          404.0,
+          471.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5349,
+        "ms": 327.1721,
+        "pixelSha256": "1e0964750847255a561cd06e2d9eca3417023ce837b3ccd5db85e523e6c249f4",
+        "leftLines": [
+          198.0,
+          266.0,
+          268.0,
+          335.0,
+          403.0
+        ],
+        "rightLines": [
+          198.0,
+          268.0,
+          335.0,
+          403.0,
+          470.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5351,
+        "ms": 341.054,
+        "pixelSha256": "ec107011d1103de50040f7aaa48261a53687e5ed6c093e7c9348dacef03e9b7d",
+        "leftLines": [
+          198.0,
+          266.751,
+          334.5,
+          402.5
+        ],
+        "rightLines": [
+          198.0,
+          267.5,
+          334.5,
+          402.5,
+          469.5
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5353,
+        "ms": 354.9506,
+        "pixelSha256": "518158df3c3f08e79a647960d1e5474a420078dc68dbcb7ac20b58c7e2d88374",
+        "leftLines": [
+          198.0,
+          266.5,
+          334.0,
+          402.0
+        ],
+        "rightLines": [
+          198.0,
+          267.0,
+          334.0,
+          402.0,
+          469.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5355,
+        "ms": 368.8413,
+        "pixelSha256": "746e8457c0ee051a1240981d06e1c4e06915b5d381d8b0bf3dc9e4974965c9d3",
+        "leftLines": [
+          198.0,
+          266.384,
+          333.584,
+          401.624
+        ],
+        "rightLines": [
+          198.0,
+          266.624,
+          333.624,
+          401.624,
+          468.624
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5358,
+        "ms": 389.6728,
+        "pixelSha256": "4f18033b571fbf3f5bb2af18df4c6213e25d847820017f1a3a47ecd4471cde26",
+        "leftLines": [
+          198.0,
+          266.0,
+          333.319,
+          401.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0,
+          468.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5360,
+        "ms": 403.5651,
+        "pixelSha256": "9c9cfa5713fe3cfec55c5ae74b1b8fd733887d234f19d84e398cff560a6dc7f9",
+        "leftLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0,
+          468.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5362,
+        "ms": 417.4601,
+        "pixelSha256": "d7c8fe0e1ff500734ed477d4637a30ea8b8854c17543b066dd8137363898c715",
+        "leftLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0,
+          468.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 5364,
+        "ms": 431.3401,
+        "pixelSha256": "aab4b21aa53153a8c61f62d9960e5a2324447b5fdd211fcb89179d9fc6838522",
+        "leftLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0,
+          468.0
+        ],
+        "event": {
+          "templateTop": 487,
+          "score": 1.0,
+          "alpha": 1.0,
+          "fixedAlpha": {
+            "286": 0.0,
+            "487": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      }
+    ],
+    "close": [
+      {
+        "frame": 6027,
+        "ms": -8.6136,
+        "pixelSha256": "da597be9321348d9df145b745cf489908bebef7b747d98adf762bcd5164b0966",
+        "leftLines": [
+          198.0,
+          266.0,
+          333.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 420,
+          "score": 1.0,
+          "alpha": 1.0,
+          "fixedAlpha": {
+            "420": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6037,
+        "ms": 60.8352,
+        "pixelSha256": "a5afd64d921d543b162637ebb5f1ebe65769672b84935344fa5cdd3dbc6b8540",
+        "leftLines": [
+          198.0,
+          266.0,
+          333.0,
+          663.0
+        ],
+        "rightLines": [
+          198.0,
+          266.0,
+          333.0,
+          401.0,
+          663.0
+        ],
+        "event": {
+          "templateTop": 420,
+          "score": 1.0,
+          "alpha": 0.9967,
+          "fixedAlpha": {
+            "420": 1.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6042,
+        "ms": 95.5523,
+        "pixelSha256": "656fa186842d7176ab86f7a129c07e75b6ebf93e4143e6eaae9a727ff80f9dec",
+        "leftLines": [
+          198.0,
+          281.319,
+          363.584,
+          647.0
+        ],
+        "rightLines": [
+          198.0,
+          281.0,
+          363.624,
+          447.0,
+          647.0
+        ],
+        "event": {
+          "templateTop": 354,
+          "score": 0.2349,
+          "alpha": 0.3736,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6044,
+        "ms": 109.4528,
+        "pixelSha256": "4a465ccb19fd5c036a718f6dc6e5f2c92c94ce667cb9643799f393d39fbd1384",
+        "leftLines": [
+          198.0,
+          293.0,
+          387.0,
+          635.0
+        ],
+        "rightLines": [
+          198.0,
+          293.0,
+          387.0,
+          482.0,
+          635.0
+        ],
+        "event": {
+          "templateTop": 378,
+          "score": 0.2097,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6046,
+        "ms": 123.3472,
+        "pixelSha256": "c09d81e50e753d1cbe43209b44253ab803e7e723ad20d99541a77f02bf4c23de",
+        "leftLines": [
+          198.0,
+          302.0,
+          405.0,
+          626.0
+        ],
+        "rightLines": [
+          198.0,
+          302.0,
+          405.0,
+          509.0,
+          626.0
+        ],
+        "event": {
+          "templateTop": 396,
+          "score": 0.2088,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6048,
+        "ms": 137.2417,
+        "pixelSha256": "a5fa3c3220b65db33f2ece7e24bc62f4286b1f2f98fd480eb659480df034e5fb",
+        "leftLines": [
+          198.0,
+          309.0,
+          418.584,
+          619.0
+        ],
+        "rightLines": [
+          198.0,
+          309.0,
+          418.624,
+          529.5,
+          619.0
+        ],
+        "event": {
+          "templateTop": 409,
+          "score": 0.2355,
+          "alpha": 0.3736,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6050,
+        "ms": 151.1245,
+        "pixelSha256": "a316f37d7ac6b7cc79480790a7df16c4b5ac0e372053bdadd8f9f89006fa0681",
+        "leftLines": [
+          198.0,
+          314.0,
+          429.0,
+          613.376
+        ],
+        "rightLines": [
+          198.0,
+          314.0,
+          429.0,
+          545.0,
+          613.376
+        ],
+        "event": {
+          "templateTop": 420,
+          "score": 0.238,
+          "alpha": 0.3598,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6052,
+        "ms": 165.0117,
+        "pixelSha256": "c03ff6f76a15b3f8b7b7b27ca43f4b36917bd8db25c4c39a0f3744962aba52d6",
+        "leftLines": [
+          198.0,
+          318.0,
+          437.319,
+          609.0
+        ],
+        "rightLines": [
+          198.0,
+          318.0,
+          437.0,
+          557.0,
+          609.0
+        ],
+        "event": {
+          "templateTop": 428,
+          "score": 0.2502,
+          "alpha": 0.3879,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6054,
+        "ms": 178.9041,
+        "pixelSha256": "c8a2aeaac343fd58a09cc41bdeec1e6a5610159b35fce314705a7d5f8844de82",
+        "leftLines": [
+          198.0,
+          321.0,
+          443.416,
+          606.0
+        ],
+        "rightLines": [
+          198.0,
+          321.0,
+          443.376,
+          566.5,
+          606.0
+        ],
+        "event": {
+          "templateTop": 434,
+          "score": 0.2532,
+          "alpha": 0.3995,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6057,
+        "ms": 199.7413,
+        "pixelSha256": "e3fea8c2373bf43a56b616021cb95fdac5efa7e8f3edc70fb6b81a74d295756e",
+        "leftLines": [
+          198.0,
+          323.5,
+          448.0,
+          604.0
+        ],
+        "rightLines": [
+          198.0,
+          323.5,
+          448.0,
+          573.5,
+          604.0
+        ],
+        "event": {
+          "templateTop": 314,
+          "score": 0.2278,
+          "alpha": 0.3958,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6059,
+        "ms": 213.6306,
+        "pixelSha256": "eaf91f38a2bdcb39d0ede6b63bf4b8249d3a1cc70383ddc123d5c4ca9211e4d6",
+        "leftLines": [
+          198.0,
+          325.319,
+          451.584,
+          602.0
+        ],
+        "rightLines": [
+          198.0,
+          325.0,
+          451.624,
+          579.0,
+          602.0
+        ],
+        "event": {
+          "templateTop": 442,
+          "score": 0.2349,
+          "alpha": 0.3736,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6061,
+        "ms": 227.5344,
+        "pixelSha256": "025cada5a33a2aaac56f69c963583c23c5a54fd3b45d53088d2e0aabfda87409",
+        "leftLines": [
+          198.0,
+          326.584,
+          454.416,
+          600.5
+        ],
+        "rightLines": [
+          198.0,
+          326.624,
+          454.376,
+          583.0,
+          600.5
+        ],
+        "event": {
+          "templateTop": 445,
+          "score": 0.2538,
+          "alpha": 0.3995,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6063,
+        "ms": 241.4168,
+        "pixelSha256": "c7657a1063f2154a35b55fbff76ed3cb305e00a0d71cd31566df9fd48523769c",
+        "leftLines": [
+          198.0,
+          327.681,
+          456.5,
+          599.376
+        ],
+        "rightLines": [
+          198.0,
+          328.0,
+          456.5,
+          586.0,
+          599.376
+        ],
+        "event": {
+          "templateTop": 447,
+          "score": 0.2471,
+          "alpha": 0.3958,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6065,
+        "ms": 255.3,
+        "pixelSha256": "a39500bdc568e4173a29017c8f3caffc664b21627799ba4e193c155dd4bd2532",
+        "leftLines": [
+          198.0,
+          328.5,
+          458.0,
+          598.5
+        ],
+        "rightLines": [
+          198.0,
+          328.5,
+          458.0,
+          588.624,
+          598.5
+        ],
+        "event": {
+          "templateTop": 449,
+          "score": 0.2363,
+          "alpha": 0.3598,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6067,
+        "ms": 269.2067,
+        "pixelSha256": "98ea3f6e39b2cdbc04239cabdef0a9cb682282b5396fb74dd214410b7a2f1b1d",
+        "leftLines": [
+          198.0,
+          329.0,
+          459.416,
+          598.0
+        ],
+        "rightLines": [
+          198.0,
+          329.0,
+          459.376,
+          590.5,
+          598.0
+        ],
+        "event": {
+          "templateTop": 450,
+          "score": 0.2529,
+          "alpha": 0.3995,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6070,
+        "ms": 290.0365,
+        "pixelSha256": "efe55a9e2cef8133dada1a9eeea64f7f60f754ae955e830c9d2f72c1b869468b",
+        "leftLines": [
+          198.0,
+          329.584,
+          460.319,
+          597.376
+        ],
+        "rightLines": [
+          198.0,
+          329.624,
+          460.0,
+          592.0,
+          597.376
+        ],
+        "event": {
+          "templateTop": 451,
+          "score": 0.2513,
+          "alpha": 0.3879,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0
+      },
+      {
+        "frame": 6072,
+        "ms": 303.924,
+        "pixelSha256": "ee40c55a67ac7bc03c12bb171a494603aa830a37dac693337504721ab3ef22cc",
+        "leftLines": [
+          198.0,
+          330.0,
+          461.0,
+          597.0
+        ],
+        "rightLines": [
+          198.0,
+          330.0,
+          461.0,
+          593.0,
+          597.0
+        ],
+        "event": {
+          "templateTop": 452,
+          "score": 0.2088,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.0312
+      },
+      {
+        "frame": 6074,
+        "ms": 317.8144,
+        "pixelSha256": "9ccc3f6fe888ad4b6c7908dc984b7f22ccee1b693bc82010b12f078eef68060a",
+        "leftLines": [
+          198.0,
+          330.319,
+          461.5,
+          597.0
+        ],
+        "rightLines": [
+          198.0,
+          330.0,
+          461.5,
+          594.0,
+          597.0
+        ],
+        "event": {
+          "templateTop": 452,
+          "score": 0.2506,
+          "alpha": 0.3958,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.2
+      },
+      {
+        "frame": 6076,
+        "ms": 331.7139,
+        "pixelSha256": "4fc001ebc6476120c08afad1ffd340e22514c984e0d045863f78e3b12c4e3654",
+        "leftLines": [
+          198.0,
+          330.5,
+          462.0,
+          596.5
+        ],
+        "rightLines": [
+          198.0,
+          330.5,
+          462.0,
+          595.44
+        ],
+        "event": {
+          "templateTop": 321,
+          "score": 0.2229,
+          "alpha": 0.3958,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.5651
+      },
+      {
+        "frame": 6078,
+        "ms": 345.5997,
+        "pixelSha256": "d17ad6ab7f742a629361e92e7904079acaec5c8770ca22ebb2e1f30da3f6bcb8",
+        "leftLines": [
+          198.0,
+          330.584,
+          462.319,
+          596.376
+        ],
+        "rightLines": [
+          198.0,
+          330.624,
+          462.0,
+          595.734
+        ],
+        "event": {
+          "templateTop": 453,
+          "score": 0.2515,
+          "alpha": 0.3879,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.7175
+      },
+      {
+        "frame": 6080,
+        "ms": 359.487,
+        "pixelSha256": "5bda78d72c295090078ce8fd961657d2b7f144c9d033e286f522b778bb2077bd",
+        "leftLines": [
+          198.0,
+          330.681,
+          462.5,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          462.5,
+          595.52
+        ],
+        "event": {
+          "templateTop": 453,
+          "score": 0.2505,
+          "alpha": 0.3958,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.8027
+      },
+      {
+        "frame": 6083,
+        "ms": 380.3266,
+        "pixelSha256": "ad10484053c16b256162e382dfde7c00b802132855f68751444774e1ee2940eb",
+        "leftLines": [
+          198.0,
+          331.0,
+          462.681,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          463.0,
+          595.651
+        ],
+        "event": {
+          "templateTop": 453,
+          "score": 0.2091,
+          "alpha": 0.3357,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.9804
+      },
+      {
+        "frame": 6085,
+        "ms": 394.2129,
+        "pixelSha256": "2e39b46102a5513374d24a0b1fbd2e02a330b5a1792c4ef8a2a05b1761245e15",
+        "leftLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "event": {
+          "templateTop": 454,
+          "score": 0.1957,
+          "alpha": 0.3194,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.9882
+      },
+      {
+        "frame": 6087,
+        "ms": 408.1048,
+        "pixelSha256": "26b8b761f8be169ea4f8ddd73f47317f3e3b593a97a786f7ee7cc07ba2fb684d",
+        "leftLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "event": {
+          "templateTop": 454,
+          "score": 0.2088,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 0.9922
+      },
+      {
+        "frame": 6089,
+        "ms": 422.0038,
+        "pixelSha256": "5bf9d94c1a6f5593d712580374c26c502d7d7f49f886063a61574d62ea145ae8",
+        "leftLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "rightLines": [
+          198.0,
+          331.0,
+          463.0,
+          596.0
+        ],
+        "event": {
+          "templateTop": 454,
+          "score": 0.2088,
+          "alpha": 0.3152,
+          "fixedAlpha": {
+            "420": 0.0
+          }
+        },
+        "miniAlpha": 1.0
+      }
+    ]
+  }
+}

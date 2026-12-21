@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "recordingId": "0b1b7deef408472f93a8861d2c32649b",
+  "step": 14,
+  "observedReleaseMs": 44476.5554,
+  "presentationCutMs": 56.54,
+  "presentationCutBoundsAfterReleaseMs": [
+    50.7379,
+    57.7216
+  ],
+  "controlsEvidence": {
+    "roi": [
+      215,
+      45,
+      60,
+      70
+    ],
+    "minimumChannelThreshold": 230,
+    "lastOldFrame": 6406,
+    "firstNewFrame": 6407,
+    "oldBrightPixels": 424,
+    "newBrightPixels": 0,
+    "oldOpaqueControlBounds": [
+      224,
+      59,
+      41,
+      41
+    ]
+  },
+  "durationAfterCutMs": 195.6289,
+  "columns": [
+    "elapsedAfterCutMs",
+    "calendarWidthProgress",
+    "normalizedBackgroundAlphaProgress"
+  ],
+  "normalization": {
+    "p": "(opaque Calendar width -175)/35",
+    "a": "(Calendar blue channel -153)/102; absolute alpha=.6+.4*a"
+  },
+  "rows": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1.1816,
+      0.0,
+      0.0
+    ],
+    [
+      21.9727,
+      0.25714286,
+      0.32352941
+    ],
+    [
+      35.8812,
+      0.42857143,
+      0.54901961
+    ],
+    [
+      49.7737,
+      0.54285714,
+      0.69607843
+    ],
+    [
+      63.6564,
+      0.65714286,
+      0.80392157
+    ],
+    [
+      77.5382,
+      0.74285714,
+      0.8627451
+    ],
+    [
+      98.3811,
+      0.82857143,
+      0.91176471
+    ],
+    [
+      112.2796,
+      0.85714286,
+      0.94117647
+    ],
+    [
+      126.1719,
+      0.91428571,
+      0.96078431
+    ],
+    [
+      140.0584,
+      0.94285714,
+      0.97058824
+    ],
+    [
+      153.9511,
+      0.97142857,
+      0.98039216
+    ],
+    [
+      167.839,
+      0.97142857,
+      0.99019608
+    ],
+    [
+      188.6946,
+      1.0,
+      0.99019608
+    ],
+    [
+      195.6289,
+      1.0,
+      1.0
+    ]
+  ],
+  "samples": [
+    {
+      "frame": 6407,
+      "elapsedAfterReleaseMs": 57.7216,
+      "pixelSha256": "ffe5fabd250b0c9b26ca10fa4a5a3afe946ab022558101dcd6919b9d7a96c3f9",
+      "sourcePts": "445342770",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        37,
+        61,
+        153
+      ],
+      "calendarBounds": [
+        53,
+        497,
+        175,
+        175
+      ],
+      "elapsedAfterCutMs": 1.1816,
+      "calendarWidthProgress": 0.0,
+      "normalizedBackgroundAlphaProgress": 0.0,
+      "phoneOpaqueBounds": [
+        36,
+        80,
+        209,
+        209
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6410,
+      "elapsedAfterReleaseMs": 78.5127,
+      "pixelSha256": "391433f7d8422f56090dab358ef24a024cd8c6f5075d4e27fc62b1a19fea38dc",
+      "sourcePts": "445550681",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        45,
+        74,
+        186
+      ],
+      "calendarBounds": [
+        46,
+        497,
+        184,
+        183
+      ],
+      "elapsedAfterCutMs": 21.9727,
+      "calendarWidthProgress": 0.25714286,
+      "normalizedBackgroundAlphaProgress": 0.32352941,
+      "phoneOpaqueBounds": [
+        35,
+        77,
+        206,
+        207
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6412,
+      "elapsedAfterReleaseMs": 92.4212,
+      "pixelSha256": "8dfa74746f2811c82acde159fb8d0d6e0f63508047ad57ec948f841efa930004",
+      "sourcePts": "445689766",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        51,
+        83,
+        209
+      ],
+      "calendarBounds": [
+        41,
+        497,
+        190,
+        189
+      ],
+      "elapsedAfterCutMs": 35.8812,
+      "calendarWidthProgress": 0.42857143,
+      "normalizedBackgroundAlphaProgress": 0.54901961,
+      "phoneOpaqueBounds": [
+        34,
+        74,
+        205,
+        205
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6414,
+      "elapsedAfterReleaseMs": 106.3137,
+      "pixelSha256": "04009566dc05e57f4a040f21d39bf002f9c794194d497986ea756b44319d89aa",
+      "sourcePts": "445828691",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        54,
+        89,
+        224
+      ],
+      "calendarBounds": [
+        38,
+        497,
+        194,
+        194
+      ],
+      "elapsedAfterCutMs": 49.7737,
+      "calendarWidthProgress": 0.54285714,
+      "normalizedBackgroundAlphaProgress": 0.69607843,
+      "phoneOpaqueBounds": [
+        33,
+        71,
+        204,
+        205
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6416,
+      "elapsedAfterReleaseMs": 120.1964,
+      "pixelSha256": "f50688e2d005a4ad2b01690153ef9879f5b2f9eef7c081d6e6d74a2e0979e0ae",
+      "sourcePts": "445967518",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        57,
+        93,
+        235
+      ],
+      "calendarBounds": [
+        35,
+        497,
+        198,
+        198
+      ],
+      "elapsedAfterCutMs": 63.6564,
+      "calendarWidthProgress": 0.65714286,
+      "normalizedBackgroundAlphaProgress": 0.80392157,
+      "phoneOpaqueBounds": [
+        31,
+        69,
+        205,
+        204
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6418,
+      "elapsedAfterReleaseMs": 134.0782,
+      "pixelSha256": "aabf1f0eb5af60fce9978248f445bce6631d4fee7c08af9a5c4ff4c367d52543",
+      "sourcePts": "446106336",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        59,
+        95,
+        241
+      ],
+      "calendarBounds": [
+        32,
+        498,
+        201,
+        201
+      ],
+      "elapsedAfterCutMs": 77.5382,
+      "calendarWidthProgress": 0.74285714,
+      "normalizedBackgroundAlphaProgress": 0.8627451,
+      "phoneOpaqueBounds": [
+        30,
+        66,
+        205,
+        205
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6421,
+      "elapsedAfterReleaseMs": 154.9211,
+      "pixelSha256": "12c9427d8df62abf8cc623bb811b37a5f4c3676885ed7a3497cdcf7bb3161172",
+      "sourcePts": "446314765",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        60,
+        97,
+        246
+      ],
+      "calendarBounds": [
+        30,
+        498,
+        204,
+        203
+      ],
+      "elapsedAfterCutMs": 98.3811,
+      "calendarWidthProgress": 0.82857143,
+      "normalizedBackgroundAlphaProgress": 0.91176471,
+      "phoneOpaqueBounds": [
+        29,
+        64,
+        206,
+        206
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6423,
+      "elapsedAfterReleaseMs": 168.8196,
+      "pixelSha256": "682f8b111de13a0a107982d149269318611143eaa5997a93e931fb67f9c80050",
+      "sourcePts": "446453750",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        61,
+        99,
+        249
+      ],
+      "calendarBounds": [
+        29,
+        498,
+        205,
+        206
+      ],
+      "elapsedAfterCutMs": 112.2796,
+      "calendarWidthProgress": 0.85714286,
+      "normalizedBackgroundAlphaProgress": 0.94117647,
+      "phoneOpaqueBounds": [
+        28,
+        63,
+        206,
+        206
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6425,
+      "elapsedAfterReleaseMs": 182.7119,
+      "pixelSha256": "c75f5bce1ba9f067d3272b837ad2bc580aa82429d0486c4a2f613d043ef7d983",
+      "sourcePts": "446592673",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        61,
+        99,
+        251
+      ],
+      "calendarBounds": [
+        27,
+        499,
+        207,
+        206
+      ],
+      "elapsedAfterCutMs": 126.1719,
+      "calendarWidthProgress": 0.91428571,
+      "normalizedBackgroundAlphaProgress": 0.96078431,
+      "phoneOpaqueBounds": [
+        27,
+        61,
+        207,
+        207
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6427,
+      "elapsedAfterReleaseMs": 196.5984,
+      "pixelSha256": "d92f524aa544d4c85122a5eacaca1222d5031f50b733ab7522633a5129b51831",
+      "sourcePts": "446731538",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        61,
+        100,
+        252
+      ],
+      "calendarBounds": [
+        26,
+        499,
+        208,
+        208
+      ],
+      "elapsedAfterCutMs": 140.0584,
+      "calendarWidthProgress": 0.94285714,
+      "normalizedBackgroundAlphaProgress": 0.97058824,
+      "phoneOpaqueBounds": [
+        26,
+        60,
+        208,
+        207
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6429,
+      "elapsedAfterReleaseMs": 210.4911,
+      "pixelSha256": "f16ee8ef7abe4b0530b817d042afc9a1d8a56788f0e31adc05b78fe328484f16",
+      "sourcePts": "446870465",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        62,
+        100,
+        253
+      ],
+      "calendarBounds": [
+        25,
+        499,
+        209,
+        209
+      ],
+      "elapsedAfterCutMs": 153.9511,
+      "calendarWidthProgress": 0.97142857,
+      "normalizedBackgroundAlphaProgress": 0.98039216,
+      "phoneOpaqueBounds": [
+        26,
+        59,
+        208,
+        208
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6431,
+      "elapsedAfterReleaseMs": 224.379,
+      "pixelSha256": "60d62aa238491db2a72989bb621c324b8f0b12f77e182a91264dbc88e0444397",
+      "sourcePts": "447009344",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        62,
+        101,
+        254
+      ],
+      "calendarBounds": [
+        25,
+        500,
+        209,
+        209
+      ],
+      "elapsedAfterCutMs": 167.839,
+      "calendarWidthProgress": 0.97142857,
+      "normalizedBackgroundAlphaProgress": 0.99019608,
+      "phoneOpaqueBounds": [
+        25,
+        58,
+        209,
+        208
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6434,
+      "elapsedAfterReleaseMs": 245.2346,
+      "pixelSha256": "4bd53f282dcd066dd659fde48052686a5fe54bd7aef986b3f08c2e11ff84a116",
+      "sourcePts": "447217900",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        62,
+        101,
+        254
+      ],
+      "calendarBounds": [
+        24,
+        500,
+        210,
+        210
+      ],
+      "elapsedAfterCutMs": 188.6946,
+      "calendarWidthProgress": 1.0,
+      "normalizedBackgroundAlphaProgress": 0.99019608,
+      "phoneOpaqueBounds": [
+        25,
+        57,
+        209,
+        209
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 6435,
+      "elapsedAfterReleaseMs": 252.1689,
+      "pixelSha256": "c13d35e30035819bbb5b06e61d99072d17cea7e7ab41bbbc477f2580a069f823",
+      "sourcePts": "447287243",
+      "sourceTimeBase": "1/10000000",
+      "calendarRGB": [
+        62,
+        101,
+        255
+      ],
+      "calendarBounds": [
+        24,
+        500,
+        210,
+        210
+      ],
+      "elapsedAfterCutMs": 195.6289,
+      "calendarWidthProgress": 1.0,
+      "normalizedBackgroundAlphaProgress": 1.0,
+      "phoneOpaqueBounds": [
+        24,
+        56,
+        210,
+        210
+      ],
+      "phoneRGB": [
+        62,
+        101,
+        255
+      ]
+    }
+  ],
+  "limitations": [
+    "Cut56.54ms is selected inside observed presentation bounds, not measured guest processing latency.",
+    "Opaque RGB connected-component bounds are integer/antialiasing measurements, not exact native layout properties.",
+    "Calendar x/y rebases when controls disappear; selected Phone stays bright/large then shrinks and regrows independently.",
+    "This outside-dismiss profile does not replace the separately recorded physical Back profile."
+  ]
+}

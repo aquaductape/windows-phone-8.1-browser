@@ -1,0 +1,11 @@
+# Merge this table into your Codex config after building the package.
+# Adjust the absolute path if the checkout moves.
+[mcp_servers.windows-phone]
+command = "C:/Program Files/nodejs/node.exe"
+args = ["D:/cable-dev/windows-phone/tools/windows-phone-mcp/dist/index.js"]
+startup_timeout_sec = 30
+tool_timeout_sec = 240
+
+[mcp_servers.windows-phone.env]
+WINDOWS_PHONE_FFMPEG_PATH = "D:/Program Files/ShareX/ffmpeg.exe"
+WINDOWS_PHONE_RECORDING_DIR = "D:/cable-dev/windows-phone/reference-assets/emulator-recordings"

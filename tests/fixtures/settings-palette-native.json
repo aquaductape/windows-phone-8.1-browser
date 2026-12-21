@@ -1,0 +1,247 @@
+{
+  "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+  "nativeViewport": [
+    480,
+    800
+  ],
+  "bandEdges": [
+    0,
+    144,
+    288,
+    432,
+    576,
+    720,
+    800
+  ],
+  "sampleConvention": "Original opaque-color pixel bounds, with target alpha-edge tolerance; tray separate.",
+  "samples": [
+    {
+      "frame": 1288,
+      "time": 69.8624,
+      "phase": "entry",
+      "band": 0,
+      "sourceRect": [
+        357,
+        118,
+        99,
+        26
+      ],
+      "nativePixelBounds": [
+        361,
+        84,
+        103,
+        7
+      ],
+      "pixelSha256": "7fd2ebbcc34a361a6d65e8615c17dfefe615a806c780df5171c488c0549ff127"
+    },
+    {
+      "frame": 1296,
+      "time": 125.4243,
+      "phase": "entry",
+      "band": 1,
+      "sourceRect": [
+        357,
+        0,
+        99,
+        73
+      ],
+      "nativePixelBounds": [
+        356,
+        149,
+        99,
+        67
+      ],
+      "pixelSha256": "07999ecaeae3bfa18c1c1f93f78274d0f7429d29e306efc8771357e883bdfa0c"
+    },
+    {
+      "frame": 1296,
+      "time": 125.4243,
+      "phase": "entry",
+      "band": 2,
+      "sourceRect": [
+        357,
+        52,
+        99,
+        92
+      ],
+      "nativePixelBounds": [
+        356,
+        351,
+        108,
+        45
+      ],
+      "pixelSha256": "07999ecaeae3bfa18c1c1f93f78274d0f7429d29e306efc8771357e883bdfa0c"
+    },
+    {
+      "frame": 1296,
+      "time": 125.4243,
+      "phase": "entry",
+      "band": 3,
+      "sourceRect": [
+        357,
+        19,
+        99,
+        99
+      ],
+      "nativePixelBounds": [
+        354,
+        498,
+        107,
+        11
+      ],
+      "pixelSha256": "07999ecaeae3bfa18c1c1f93f78274d0f7429d29e306efc8771357e883bdfa0c"
+    },
+    {
+      "frame": 1303,
+      "time": 174.0348,
+      "phase": "entry",
+      "band": 4,
+      "sourceRect": [
+        357,
+        0,
+        99,
+        85
+      ],
+      "nativePixelBounds": [
+        353,
+        619,
+        104,
+        34
+      ],
+      "pixelSha256": "995d95cfd0f004f66085dcea2d149e86536107b4fb851b85d9d166862faea9b3"
+    },
+    {
+      "frame": 1305,
+      "time": 187.8937,
+      "phase": "entry",
+      "band": 5,
+      "sourceRect": [
+        0,
+        0,
+        480,
+        80
+      ],
+      "nativePixelBounds": [
+        0,
+        750,
+        480,
+        20
+      ],
+      "pixelSha256": "4933587c5c88ae5e18a75813a1afc04f85c892e13e000140bf0f619708504541"
+    },
+    {
+      "frame": 1705,
+      "time": 101.7991,
+      "phase": "exit",
+      "band": 0,
+      "sourceRect": [
+        357,
+        118,
+        99,
+        26
+      ],
+      "nativePixelBounds": [
+        353,
+        97,
+        97,
+        14
+      ],
+      "pixelSha256": "5a9c9da8902e0571fab964abd064dca3e0448c09fb5662c183521376dc8bcfec"
+    },
+    {
+      "frame": 1705,
+      "time": 101.7991,
+      "phase": "exit",
+      "band": 1,
+      "sourceRect": [
+        357,
+        0,
+        99,
+        73
+      ],
+      "nativePixelBounds": [
+        357,
+        144,
+        101,
+        73
+      ],
+      "pixelSha256": "5a9c9da8902e0571fab964abd064dca3e0448c09fb5662c183521376dc8bcfec"
+    },
+    {
+      "frame": 1711,
+      "time": 143.4792,
+      "phase": "exit",
+      "band": 2,
+      "sourceRect": [
+        357,
+        52,
+        99,
+        92
+      ],
+      "nativePixelBounds": [
+        354,
+        347,
+        103,
+        60
+      ],
+      "pixelSha256": "15ae1212365e740d869d01849811b6adc70270cc8353db43c2dba3d043a70f0f"
+    },
+    {
+      "frame": 1711,
+      "time": 143.4792,
+      "phase": "exit",
+      "band": 3,
+      "sourceRect": [
+        357,
+        19,
+        99,
+        99
+      ],
+      "nativePixelBounds": [
+        357,
+        452,
+        99,
+        97
+      ],
+      "pixelSha256": "15ae1212365e740d869d01849811b6adc70270cc8353db43c2dba3d043a70f0f"
+    },
+    {
+      "frame": 1720,
+      "time": 206.0054,
+      "phase": "exit",
+      "band": 4,
+      "sourceRect": [
+        357,
+        0,
+        99,
+        85
+      ],
+      "nativePixelBounds": [
+        357,
+        624,
+        107,
+        28
+      ],
+      "pixelSha256": "ca0ab32dce6b6c3edf1f2096e4c6f1de4006550f195b8e2a6936b71e04420493"
+    },
+    {
+      "frame": 1720,
+      "time": 206.0054,
+      "phase": "exit",
+      "band": 5,
+      "sourceRect": [
+        0,
+        0,
+        480,
+        80
+      ],
+      "nativePixelBounds": [
+        0,
+        724,
+        480,
+        72
+      ],
+      "pixelSha256": "ca0ab32dce6b6c3edf1f2096e4c6f1de4006550f195b8e2a6936b71e04420493"
+    }
+  ]
+}

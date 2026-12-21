@@ -1,0 +1,10 @@
+.display [data-control-contact]{opacity:1;transform:var(--control-contact-tilt);transform-origin:center}
+[data-contact-return]{opacity:1;transform:none;transition:transform 120ms ease-out}
+.setting-choice[data-control-contact]:not([data-contact-inside]){background:transparent;color:inherit;border-color:currentColor}
+.setting-choice[data-contact-inside]{opacity:1;background:white;color:black;border-color:var(--accent)}
+.setting-choice[data-contact-inside]:has(.setting-accent-sample){color:white;border-color:white;background:var(--accent)}
+.setting-start-photo .outline-button[data-contact-inside]{background:var(--accent);color:white;border-color:white}
+.setting-start-photo .outline-button:active:not([data-contact-inside]){background:transparent;color:white}
+.native-settings[data-theme=light] .setting-start-photo .outline-button:active:not([data-contact-inside]){color:#1f1f1f}
+.setting-switch:active{opacity:1}
+@media(prefers-reduced-motion:reduce){.display [data-control-contact]{transform:none}[data-contact-return]{transition:none}}

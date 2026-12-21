@@ -1,0 +1,21 @@
+.page:has(>.phone-pick){position:absolute;inset:0;padding:0;overflow:hidden}
+.phone-pick{position:absolute;inset:0}
+.phone-pick>.message-caption,.phone-pick-title{padding-inline:5cqw}
+.phone-pick-list{position:absolute;left:5cqw;right:0;top:23.125cqw;bottom:15cqw;overflow:hidden auto;scrollbar-width:none;touch-action:pan-y}
+.phone-pick-list::-webkit-scrollbar{display:none}
+.phone-pick-list .people-contact-list{padding-top:0}
+.phone-pick-list .people-contact{white-space:nowrap;overflow:hidden}
+.phone-pick>.message-no-contacts{margin:14.166667cqw 5cqw 0}
+.phone-pick>footer{position:absolute;left:0;right:0;bottom:0}
+.phone-pick-title{padding-top:3.333333cqw}
+.phone-pick-title>h1{margin:0;font-size:4.722222cqw;font-weight:600;line-height:6.041667cqw;text-transform:uppercase;white-space:nowrap}
+.phone-pick-title>p{color:#999;font-size:4.166667cqw;line-height:6.25cqw;margin-top:-.8cqw}
+.phone-numbers{position:absolute;left:5cqw;right:0;top:18.333333cqw}
+.phone-number-row{display:block;width:100%;height:18.125cqw;text-align:left}
+.phone-number-row>b{display:block;font:350 7.777778cqw/9.5cqw 'Segoe WP Semilight',sans-serif}
+.phone-number-row>small{display:block;color:var(--accent);font-size:4.166667cqw;line-height:5cqw}
+/* Native list metrics from 41-call-a-contact-list (accent letter tile 62px, 12px gap, Semilight 37.33px names at x100). */
+.phone-pick .people-contact-letter{width:12.916667cqw;height:12.916667cqw;margin-bottom:2.5cqw;padding:0 0 1.145833cqw 1.041667cqw;background:var(--accent);color:#fff;font:300 10cqw/11.875cqw 'Segoe WP',sans-serif}
+.phone-pick .people-contact{gap:2.708333cqw;height:12.916667cqw;margin:0 0 2.5cqw;font:350 7.777778cqw/9cqw 'Segoe WP Semilight',sans-serif}
+.phone-pick .people-avatar{width:12.916667cqw;height:12.916667cqw;background:#333 center/cover}
+.phone-pick .people-contact>span:last-child{margin-bottom:1.666667cqw}

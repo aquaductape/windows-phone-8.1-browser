@@ -1,0 +1,75 @@
+/* The supplied recording uses a 480px native viewport, 432px panel stride. */
+.page-music:has(.native-music){padding:0;position:relative;overflow:hidden}
+.native-music{position:relative;min-height:calc(100dvh - var(--hardware));height:100%;width:100%;overflow:hidden;background:#000;color:#fff;touch-action:pan-y}
+.music-hub{position:absolute;inset:0;overflow:hidden;transform-origin:0 0;backface-visibility:hidden}
+.music-title-viewport{position:absolute;inset:0 0 auto;height:41.666667cqw;overflow:hidden;pointer-events:none}
+.music-title-track{position:absolute;inset:0;will-change:transform}
+.music-title-track h1{position:absolute;top:-3.333333cqw;margin:0;white-space:nowrap;font-size:35.416667cqw;font-weight:300;line-height:41.666667cqw;letter-spacing:-1.354167cqw}
+.music-panels{position:absolute;inset:0;will-change:transform}
+.music-panel{position:absolute;top:41.666667cqw;width:90cqw;min-height:calc(100% - 41.666667cqw);padding-left:5cqw;overflow:visible}
+.music-panel h2{height:15.833333cqw;margin:0;font-size:13.333333cqw;line-height:15.833333cqw;font-weight:300;white-space:nowrap;letter-spacing:-.066667cqw}
+.music-panel h2 button{font:inherit;line-height:inherit;white-space:nowrap}
+.music-menu{display:flex;flex-direction:column;align-items:flex-start;margin-top:4.583333cqw}
+.music-menu button{display:block;width:100%;text-align:left;font-size:8.333333cqw;font-weight:300;line-height:13.333333cqw;height:13.333333cqw;white-space:nowrap}
+.music-get-scroll{position:absolute;top:25.416667cqw;bottom:0;left:6.041667cqw;right:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.music-get-body{padding-bottom:23.75cqw}
+.music-get-body h3:last-child{margin-top:4cqw}
+.music-panel button:active{opacity:1}
+.music-howto{position:relative;display:block;width:74.583333cqw;height:36.041667cqw;background:#008a00;text-align:left}
+.music-howto img{position:absolute;width:52.708333cqw;height:18.958333cqw;left:50%;top:6.25cqw;transform:translateX(-50%);max-width:none}
+.music-howto span{position:absolute;left:2.5cqw;bottom:1.875cqw;font-size:5.833333cqw;font-weight:400;line-height:7.083333cqw;white-space:nowrap}
+.music-get-body h3{margin:11.25cqw 0 0;font-size:5.833333cqw;font-weight:400;line-height:7.083333cqw;white-space:nowrap}
+.music-store-grid{display:grid;grid-template-columns:36.041667cqw 36.041667cqw;gap:2.5cqw;margin-top:9.166667cqw}
+.music-store-grid button{height:36.041667cqw;background:#008a00;text-align:left;align-self:start;padding:.42cqw 2.5cqw;font-size:6.666667cqw;line-height:8.333333cqw;font-weight:400;white-space:nowrap;display:flex;align-items:flex-start}
+.music-native-bar{position:absolute;bottom:0;left:0;right:0;height:15cqw;background:rgb(34 34 34/.9);padding-top:2.5cqw;z-index:5;transition:height 220ms ease-out;overflow:hidden}
+.music-native-bar.expanded{height:40cqw}
+.music-native-bar[data-pulling]{transition:height 48ms linear}
+.music-native-bar button:active{opacity:1}.music-command:disabled{color:#848484}
+.music-command[data-music-press]>span{background:var(--accent);border-radius:50%}
+.music-native-commands{display:flex;justify-content:center}
+.music-command{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.666667cqw;width:17.5cqw;transition:translate 180ms ease-out,opacity 180ms ease-out}
+.music-command>span{position:relative;display:grid;place-items:center;width:10cqw;height:10cqw}
+.music-command>span::before{content:'';position:absolute;inset:0;background:currentColor;mask:url('/native/icons/circle.svg') center/contain no-repeat;-webkit-mask:url('/native/icons/circle.svg') center/contain no-repeat}
+.music-command>span>.icon.native-icon{width:10cqw;height:10cqw;mask-image:var(--native-command-icon);-webkit-mask-image:var(--native-command-icon)}
+.music-command small{display:none;font-size:2.777778cqw;font-weight:600;line-height:3.333333cqw}
+.music-native-bar:is(.expanded,[data-pulling]) .music-command small{display:block}
+.music-get-bar .music-shuffle-command{opacity:0;pointer-events:none;translate:-17.5cqw}
+.music-get-bar .music-search-command{translate:-8.75cqw}
+.music-overflow{position:absolute;right:0;top:0;width:16cqw;height:12cqw;padding:.625cqw 4.375cqw 0 0;display:flex;justify-content:flex-end;align-items:flex-start;font-size:4.166667cqw;line-height:1;letter-spacing:.416667cqw}
+.music-native-more{position:absolute;top:19.583333cqw;width:100%}.music-native-more button{display:block;text-align:left;padding:0 5cqw;font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:6.666667cqw;font-weight:350;line-height:15cqw;width:100%}
+.music-detail{position:relative;min-height:calc(100dvh - var(--hardware));height:100%;background:#000;overflow:hidden}
+.music-entry-tray,.music-detail-tray{position:absolute;top:0;left:0;overflow:hidden;color:#fff!important;background:transparent!important;pointer-events:none;z-index:8}
+.music-entry-tray .status-right>span,.music-detail-tray .status-right>span{display:flex;align-items:center;flex:none}
+.music-entry-tray .status-right>span>.icon,.music-detail-tray .status-right>span>.icon{width:6.666667cqw;height:5.625cqw}
+.music-detail-projection{position:absolute;inset:0;padding-top:6.666667cqw;transform-origin:0 0;will-change:transform}
+.music-retiring-bar{position:absolute;bottom:0;left:0;right:0;height:15cqw;background:#1f1f1f;z-index:5;pointer-events:none}
+.music-detail-content{padding:0 5cqw;overflow-y:auto;max-height:calc(100dvh - var(--hardware) - 6.666667cqw);scrollbar-width:none}
+.music-detail-header{padding-top:1.666667cqw}
+.music-detail-header>p{position:relative;top:-.208333cqw;margin:0;font-size:5cqw;line-height:6.041667cqw;font-weight:400;letter-spacing:-.08cqw}
+.music-detail-tab-window{overflow:hidden;margin-right:-5cqw;height:15.833333cqw}
+.music-detail-tabs{position:relative;left:-.625cqw;display:flex;gap:5cqw;white-space:nowrap;transition:transform 350ms linear(0,.3305,.552,.7005,.8001,.8668,.9115,.9415,.9616,.9751,.9841,.9902,.9942,.997,.9988,1)}
+.music-detail-tabs button{font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:15cqw;line-height:17.083333cqw;font-weight:350;color:#777;white-space:nowrap;flex:none;letter-spacing:normal}
+.music-detail-tabs .selected{color:#fff}
+.music-filter{font-size:4.583333cqw;font-weight:300;line-height:5cqw;color:#008a00;margin:8.75cqw 0 0}
+.music-detail-list{margin-top:5.208333cqw;display:flex;flex-direction:column;align-items:stretch}
+.music-entry{display:flex;align-items:center;gap:3cqw;width:100%;text-align:left;margin-bottom:5cqw;font-size:7.5cqw;font-weight:300;line-height:9cqw}
+.music-entry small{display:block;font-size:4.166667cqw;line-height:5cqw;color:#999}
+.music-empty{font-size:4.166667cqw;line-height:5.416667cqw;font-weight:400;margin:0}
+.music-album-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw}
+.music-album-list .music-entry{display:block;min-width:0;font-size:4.583333cqw;line-height:5.416667cqw}
+.music-entry img{display:block;object-fit:cover;width:100%;aspect-ratio:1;margin-bottom:1.25cqw}
+.music-find .text-input{display:block;width:100%;height:10.625cqw;margin-top:1.875cqw;background:#bfbfbf;border:0;color:black}
+.music-find .text-input:focus{background:white;outline:3px solid #008a00;outline-offset:-3px}
+.music-find h3{margin:6.25cqw 0;color:#888;font-size:6.25cqw;font-weight:300}
+.display:has(.music-find) .soft-keyboard-enter{color:black;background:white}
+@media(prefers-reduced-motion:reduce){.native-music *{animation:none!important;transition:none!important}}
+
+.music-entry-tray,.music-detail-tray{--tray-brightness:1}
+
+.music-preferences .music-detail-header p{font-size:4.166667cqw;letter-spacing:normal}
+.music-preferences .music-detail-header h1{font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:15cqw;font-weight:350;line-height:19cqw;margin:.208333cqw 0 5cqw}
+.music-preferences .setting-switch-field{margin-bottom:5cqw}
+.music-preferences .setting-field label{margin-bottom:.833333cqw}
+.music-preferences .setting-switch{right:-2.708333cqw;top:5.416667cqw;--switch-inset:4px}
+.music-preferences .setting-link{font-size:4.722222cqw;margin:0 0 10.625cqw}
+.music-preferences .setting-caption{font-size:3.888889cqw}

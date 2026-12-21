@@ -1,0 +1,17 @@
+{
+ "source":"ba3f24e38cee4f8ea1fbb983f4a9a233",
+ "compactAppsFrame":5615,
+ "compactAppsPixelSha256":"eae9678e4dedbd6ccb1660b7ea796db80753b4dacb12fcd741a6b3e25ea48f94",
+ "compactApps":{"left":87,"nameLeft":154,"size":52,"pitch":64,"firstTop":57,"fontSize":32,"inkThreshold":120},
+ "labelInk":[
+  {"name":"Alarms","top":121,"ink":{"left":157,"top":134,"right":249,"bottom":158},"icon":{"left":98,"top":130,"right":128,"bottom":164}},
+  {"name":"Battery Saver","top":249,"ink":{"left":157,"top":263,"right":334,"bottom":293},"icon":{"left":96,"top":266,"right":133,"bottom":284}},
+  {"name":"Calculator","top":377,"ink":{"left":157,"top":390,"right":293,"bottom":414},"icon":{"left":100,"top":387,"right":126,"bottom":419}},
+  {"name":"Calendar","top":441,"ink":{"left":157,"top":454,"right":278,"bottom":478},"icon":{"left":97,"top":451,"right":130,"bottom":483}},
+  {"name":"Camera","top":505,"ink":{"left":157,"top":519,"right":259,"bottom":542},"icon":{"left":94,"top":519,"right":131,"bottom":543}},
+  {"name":"Cortana","top":569,"ink":{"left":157,"top":583,"right":262,"bottom":606},"icon":{"left":95,"top":577,"right":130,"bottom":612}},
+  {"name":"Data Sense","top":697,"ink":{"left":157,"top":711,"right":305,"bottom":734},"icon":{"left":99,"top":711,"right":126,"bottom":734}}
+ ],
+ "lightStart":{"frame":3375,"background":[255,255,255],"tray":[102,102,102]},
+ "scrolledStart":{"source":"6cbe8e249c894c7894bcd6ea7e19f350","frame":8259,"scrollTop":448,"tops":{"kidcorner":52,"photos":163,"mail":385,"calendar":496}}
+}

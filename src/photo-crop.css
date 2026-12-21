@@ -1,0 +1,14 @@
+/* Crop page, measured from the native emulator: frame 384x384 at x48, centred above the 72 px bar. */
+.crop-stage{position:absolute;inset:0 0 15cqw;display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:grab}
+.crop-frame{position:relative;width:80cqw;height:80cqw}
+.crop-frame img{position:absolute;max-width:none;translate:-50% -50%;user-select:none;-webkit-user-drag:none}
+.crop-frame::after{content:'';position:absolute;inset:0;border:1px solid #fff;box-shadow:0 0 0 100vmax rgb(0 0 0/.63);pointer-events:none;transition:box-shadow .2s linear}
+.crop-stage[data-saving] .crop-frame::after{box-shadow:0 0 0 100vmax rgb(0 0 0/.94)}
+/* Start background crop: 1:2 frame x94..386, y73..655 (image area), outside x0.39 then x0.064, only the white signal bars above it until saved. */
+.crop-portrait .crop-stage{inset:15.208333cqw 0 30.208333cqw}
+.crop-portrait .crop-frame{width:60.833333cqw;height:121.25cqw}
+.crop-portrait .crop-frame::after{box-shadow:0 0 0 100vmax rgb(0 0 0/.61)}
+.crop-portrait .crop-stage[data-saving] .crop-frame::after{box-shadow:0 0 0 100vmax rgb(0 0 0/.936)}
+.crop-signal{position:absolute;left:5cqw;top:1.041667cqw;width:6.041667cqw;height:5.625cqw;pointer-events:none}
+.crop-signal>.icon{display:block;width:100%;height:100%}
+.crop-stage[data-saving]~.crop-signal{visibility:hidden}

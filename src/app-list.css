@@ -1,0 +1,47 @@
+/* Native480x800 list and alphabet overlay measured from all434 source frames. */
+.page.page-apps{padding:0}
+.native-apps{position:relative;min-height:100%;width:100%;padding:5.208333cqw 0 5cqw;color:var(--shell-fg,#fff);background:var(--shell-bg,#000)}
+.native-apps,.native-app-context{--app-size:12.916667cqw;--app-gap:3.541667cqw;--app-letter:8.333333cqw}
+.native-apps[data-more-tiles=true],.native-app-context[data-more-tiles=true]{--app-size:10.833333cqw;--app-gap:3.125cqw;--app-letter:6.666667cqw}
+.native-app-search-anchor{position:sticky;top:5cqw;height:0;z-index:2;margin-top:-.208333cqw;margin-bottom:.208333cqw}
+.native-app-search-button{position:absolute;top:0;left:5.208333cqw;width:8.958333cqw;height:8.958333cqw}
+.native-app-search-button>img{display:block;width:100%;height:100%;pointer-events:none;filter:var(--shell-icon-filter,none)}
+.native-app-column{margin-left:17.916667cqw;transform-origin:0 0;will-change:transform}
+.native-apps[data-more-tiles=true] .native-app-column{margin-left:18.125cqw}
+.native-app-item,.native-app-letter{height:var(--app-size);min-height:var(--app-size);margin-bottom:2.5cqw}
+.native-app-letter{display:block;width:var(--app-size);padding:0 0 0 1.25cqw;border:.625cqw solid var(--accent,#3e65ff);background:var(--shell-bg,#000);color:var(--accent,#3e65ff);font-size:var(--app-letter);font-weight:300;line-height:calc(var(--app-size) - 1.25cqw);text-align:left;transform-origin:0 50%}
+.native-app-letter:active{opacity:1}
+.native-app-item{display:flex;align-items:center;gap:var(--app-gap);width:100%;text-align:left;font-size:6.666667cqw;font-weight:300;line-height:1;white-space:nowrap;overflow:hidden}
+.native-app-tile{display:block;flex:none;width:var(--app-size);height:var(--app-size);background:var(--accent,#3e65ff)}
+.native-app-tile>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+[data-more-tiles=true] .native-app-tile>img[src$="/data.svg"]{transform:scale(.875,.75)}
+.native-app-name{font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-weight:350;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-bottom:1.458333cqw}
+.native-app-no-results{font-size:7.5cqw;font-weight:300;color:#999;padding:5cqw 0}
+.native-app-search-input{position:absolute;top:0;left:5cqw;right:5cqw;height:10cqw;background:#fff;color:#000}
+.native-app-search-input>input{height:100%;width:100%;padding:1.25cqw 2.083333cqw;border:0;border-radius:0;background:#fff;color:#000;font-size:5cqw}
+.native-apps-searching .native-app-column{padding-top:14.791667cqw}
+.native-apps-jumping .native-app-column,.native-apps-jumping .native-app-search-button{opacity:.4}
+.native-app-scroll-indicator{position:absolute;right:.416667cqw;top:-5cqw;width:.625cqw;background:#666;opacity:0;pointer-events:none;transition:opacity 250ms linear}
+.native-app-jump{position:absolute;inset:0;z-index:15;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
+.native-app-jump-closing{pointer-events:none}
+.native-app-jump-grid{position:absolute;left:5cqw;top:3.958333cqw;display:grid;grid-template-columns:repeat(4,20.625cqw);grid-auto-rows:20.625cqw;gap:2.5cqw;width:90cqw}
+.native-app-jump-grid>button{position:relative;width:20.625cqw;height:20.625cqw;background:var(--accent,#3e65ff);color:#fff;overflow:hidden;transform-origin:0 0;backface-visibility:hidden;text-align:left;font-size:10cqw;font-weight:600;line-height:13.541667cqw}
+.native-app-jump-grid>button>span{position:absolute;bottom:0;left:2.083333cqw;line-height:13.541667cqw}
+.native-app-jump-grid>button:disabled{background:#1f1f1f;color:#fff;opacity:1}
+.native-app-jump-grid>button>img{position:absolute;left:2.5cqw;bottom:2.5cqw;width:7.083333cqw;height:7.083333cqw;max-width:none;opacity:1}
+.display:has(.native-app-jump)>.status-bar{visibility:hidden}
+.native-jump-tray{position:absolute;left:0;right:0;top:0;height:6.666667cqw;z-index:2;pointer-events:none;overflow:visible;color:var(--shell-tray,#bfbfbf)}
+.native-jump-tray>span{position:absolute;top:0;height:6.666667cqw;display:flex;align-items:center;transform-origin:0 0}
+.native-jump-signal{left:5cqw;width:6.041667cqw}.native-jump-battery{left:76.666667cqw;width:6.666667cqw}
+.native-jump-signal>.icon{width:6.041667cqw;height:5.625cqw;align-self:flex-start;margin-top:1.041667cqw}
+.native-jump-battery>.icon{width:6.666667cqw;height:5.625cqw;align-self:flex-start;margin-top:1.041667cqw}
+.native-jump-tray .native-raster{filter:brightness(var(--shell-tray-brightness,.7490196))}
+.native-jump-time{left:86.875cqw;width:8.125cqw;justify-content:flex-end;font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:4.166667cqw;font-weight:350;line-height:1}
+@media(prefers-reduced-motion:reduce){.native-app-column{will-change:auto}.native-app-scroll-indicator{transition:none}}
+.native-app-item:active{opacity:1}
+.native-app-context{position:absolute;inset:0;z-index:17;overflow:hidden;touch-action:none;color:var(--shell-fg,#fff)}
+.native-app-item.native-app-context-row{position:absolute;margin:0}
+.native-app-context-menu{position:absolute;left:0;width:100%;height:23.333333cqw;background:#fff;color:#000;transform-origin:50% 0}
+.native-app-context-menu>button{display:flex;align-items:center;width:100%;height:100%;padding-left:5cqw;text-align:left;font-size:6.666667cqw;font-weight:300;line-height:8.333333cqw}
+.native-app-context-menu>button>span{translate:0 -1.458333cqw}
+.native-app-context-menu>button:disabled{color:#999}

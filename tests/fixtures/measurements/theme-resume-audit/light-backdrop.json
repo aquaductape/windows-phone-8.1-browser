@@ -1,0 +1,23 @@
+{
+  "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+  "step": 11,
+  "frame": 3625,
+  "sourcePts": "252328198",
+  "sourceTimeBase": "1/10000000",
+  "elapsedAfterBackReleaseMs": 500.197,
+  "pixelSha256": "27b8b862e5c2936fd22a0f200618114b4647da90f52ffe864ed3016dd5c39157",
+  "outsideIncomingPlaneRect": [
+    440,
+    32,
+    40,
+    768
+  ],
+  "rgb": [
+    255,
+    255,
+    255
+  ],
+  "pixels": 30720,
+  "exactRgbMatches": 30720,
+  "interpretation": "Native Theme incoming fromleft occupies aboutx0..427 in this firstpose. Rightstrip beyondit remainswhite. The stationarytray isoutsideROI."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "windows-phone-emulator-mcp",
+  "version": "0.3.1",
+  "private": true,
+  "description": "Local MCP tools for the Microsoft Windows Phone 8.1 emulator",
+  "type": "module",
+  "bin": {
+    "windows-phone-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:bridge": "npm run build && node dist/index.js --build-bridge",
+    "start": "node dist/index.js",
+    "record:navigation": "node dist/record-navigation.js",
+    "analyze:navigation": "node dist/analyze-navigation.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:live": "npm run build && node dist/live-test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "pngjs": "7.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "26.6.11",
+    "@types/pngjs": "6.0.5",
+    "typescript": "7.0.2"
+  }
+}

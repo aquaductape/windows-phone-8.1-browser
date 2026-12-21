@@ -1,0 +1,7 @@
+{
+ "logicalHoldMs":1000,
+ "presentationLeadMs":56.54,
+ "stationary":{"recordingId":"7c7dd6cd2eb5468599aab4682499baf0","downMs":450.637,"firstControlsMs":1507.18,"firstControlsAfterDownMs":1056.543},
+ "drifting":{"recordingId":"54e4f684016a4b48861007f095484f08","downMs":18807.712,"releaseAfterDownMs":1003.2004,"firstAfterReleaseFrame":2853,"firstAfterReleaseAfterDownMs":1007.6543,"lastNormalFrame":2861,"lastNormalAfterDownMs":1063.2166,"firstControlsFrame":2862,"firstControlsAfterDownMs":1070.1875},
+ "caveat":"The model keeps logical recognition at1000ms and delays Start presentation56.54ms. The two observed first-control samples differ by13.6445ms; the browser's next paint remains a bracket, not an inferred guest-processing cause."
+}

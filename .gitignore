@@ -1,0 +1,14 @@
+node_modules/
+dist/
+playwright-report/
+playwright-report-*/
+test-results/
+test-results-*/
+/test-results-*.log
+/test-results-*.png
+# Historical regression evidence cited by the seven-recording review.
+!/test-results-final-check-79648036.log
+__pycache__/
+*.pyc
+# Machine-local MCP configuration.
+/.codex/config.toml

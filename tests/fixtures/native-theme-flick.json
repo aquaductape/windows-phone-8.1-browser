@@ -1,0 +1,30 @@
+{
+ "source":"ba3f24e38cee4f8ea1fbb983f4a9a233",
+ "fastStep":"step-0026",
+ "fastDurationMs":237.2713,
+ "fastDisplacement":-458,
+ "claimDistance":20,
+ "settledScroll":534,
+ "settledToggleTop":371,
+ "slowStep16Scroll":287,
+ "slowStep16ToggleTop":621,
+ "slowStep17ToggleTop":373,
+ "samples":[
+  {"frame":6745,"afterUpMs":4.3274,"blueBandTop":632},
+  {"frame":6748,"afterUpMs":25.1765,"blueBandTop":573},
+  {"frame":6750,"afterUpMs":39.0439,"blueBandTop":527},
+  {"frame":6752,"afterUpMs":52.9306,"blueBandTop":491},
+  {"frame":6754,"afterUpMs":66.8378,"blueBandTop":476},
+  {"frame":6756,"afterUpMs":80.7467,"blueBandTop":462},
+  {"frame":6760,"afterUpMs":108.4966,"blueBandTop":434},
+  {"frame":6764,"afterUpMs":136.2673,"blueBandTop":420},
+  {"frame":6770,"afterUpMs":177.9576,"blueBandTop":382},
+  {"frame":6780,"afterUpMs":247.4123,"blueBandTop":355},
+  {"frame":6784,"afterUpMs":275.2075,"blueBandTop":350},
+  {"frame":6800,"afterUpMs":386.3284,"blueBandTop":371},
+  {"frame":6816,"afterUpMs":497.4611,"blueBandTop":378},
+  {"frame":6852,"afterUpMs":747.4994,"blueBandTop":378}
+ ],
+ "timingCaveat":"Host input observation and compositor presentation are aligned, but guest delivery is unacknowledged. Shared64ms queued input presentation is corroborated by BA16/17 and6c21; the linear coast at0.45 times mean contact speed reaches its boundary nearUp174.53ms vs native lastpreovershoot177.9576ms. Source-sampled affine continuation retains its measured28px peak/return. Source temporal residuals and cadence uncertainty remain explicit in theme-scroll-review.md.",
+ "thresholdCaveat":"Theme fast-flick boundary1.5px/ms is inferred between observed slow.864 and fast1.930 averages; it is not a recovered native constant."
+}

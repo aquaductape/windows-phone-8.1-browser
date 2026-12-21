@@ -1,0 +1,70 @@
+{
+  "recordingId": "8283a130f9c24e7586a80da69c706a0e",
+  "frame": {
+    "frameIndex": 1240,
+    "sourcePts": "86123262",
+    "sourceTimeBase": "1/10000000",
+    "videoTimeMs": 8612.3262,
+    "compositorTime100ns": "406894993505",
+    "containerPts": "86120000",
+    "containerTimeBase": "1/10000000",
+    "pixelSha256": "4a9e595e8b69f74ad31ce26eb6562d306242f6951fdb1a8c5bb1620126317c90",
+    "samePixelsAsPrevious": true,
+    "sourceChecksum": "EE34F758",
+    "decodedChecksum": "EE34F758"
+  },
+  "contactReleaseVideoTimeMs": 7868.0292,
+  "elapsedAfterReleaseMs": 744.297,
+  "elapsedAfterFirstPhoneMs": 125.0199,
+  "barTop": 730,
+  "ink": [
+    {
+      "name": "history",
+      "region": {
+        "x": 10,
+        "y": 80,
+        "width": 250,
+        "height": 100
+      },
+      "threshold": 220,
+      "bounds": {
+        "left": 33,
+        "top": 93,
+        "right": 232,
+        "bottom": 164
+      }
+    },
+    {
+      "name": "body",
+      "region": {
+        "x": 10,
+        "y": 190,
+        "width": 450,
+        "height": 190
+      },
+      "threshold": 100,
+      "bounds": {
+        "left": 33,
+        "top": 205,
+        "right": 430,
+        "bottom": 351
+      }
+    },
+    {
+      "name": "voicemail",
+      "region": {
+        "x": 85,
+        "y": 700,
+        "width": 60,
+        "height": 100
+      },
+      "threshold": 220,
+      "bounds": {
+        "left": 91,
+        "top": 750,
+        "right": 137,
+        "bottom": 795
+      }
+    }
+  ]
+}

@@ -1,0 +1,692 @@
+{
+  "recordingId": "965606fc73ca4d449df4eac86314efbb",
+  "releaseMs": 8037.4829,
+  "onsetInterval": [
+    95.6301,
+    102.5924
+  ],
+  "emptyInterval": [
+    185.9303,
+    192.8724
+  ],
+  "entryEpochMs": 310.9978,
+  "firstColoredTileAfterUpMs": 338.7568,
+  "quality": {
+    "preciseReferenceChecksPassed": true,
+    "captureCadenceHasNoLargeGaps": false,
+    "guestInputProcessingAcknowledged": false,
+    "guestFrameGenerationObserved": false,
+    "warnings": [
+      "2 compositor intervals exceeded 1.5 times the median sampling interval. Inspect original PTS around those gaps; their cause and guest-frame impact are unknown."
+    ]
+  },
+  "preceding828": {
+    "firstMatchingColoredTileAfterUpMs": 385.1792,
+    "epochFromThatPoseMs": 357.4202,
+    "explanation": "The preceding capture has a longer observed empty interval; no recording-specific runtime delay is inferred."
+  },
+  "headerBody": [
+    {
+      "frame": 1167,
+      "afterUpMs": 102.5924,
+      "sourcePts": "81400753",
+      "pixelSha256": "d49b6dc46dba2792e94a3ae6775a67117f9bc84809ee19826a2b3db5894e0a32",
+      "headerH": [
+        [
+          0.994176519992914,
+          0.0,
+          -2.865316791222249
+        ],
+        [
+          -0.007702017222410984,
+          0.9981963555798432,
+          0.4473009947508494
+        ],
+        [
+          -1.9143538614763145e-05,
+          0.0,
+          1.0
+        ]
+      ],
+      "headerInliers": 147,
+      "headerMedianResidual": 0.0988898000702582,
+      "bodyMatchedPoints": 183,
+      "bodyMedianPredictionResidual": 0.18883630321141776,
+      "bodyMaxPredictionResidual": 1.155710949199518
+    },
+    {
+      "frame": 1169,
+      "afterUpMs": 116.4827,
+      "sourcePts": "81539656",
+      "pixelSha256": "af9d6f3bc5da4f891fb2c7b093e902667c573db337d82bec3bc8afafb5704ec3",
+      "headerH": [
+        [
+          0.9867659851699896,
+          0.0,
+          -5.735524871643264
+        ],
+        [
+          -0.015439064091896604,
+          0.9975850848229822,
+          0.8026087415387916
+        ],
+        [
+          -3.9436749974974816e-05,
+          0.0,
+          1.0
+        ]
+      ],
+      "headerInliers": 136,
+      "headerMedianResidual": 0.09635942814012724
+    },
+    {
+      "frame": 1171,
+      "afterUpMs": 130.3576,
+      "sourcePts": "81678405",
+      "pixelSha256": "9d435a4c9d68cb8bd56be46970071b2b986e330267d9d8bc63bf2a47f781a72c",
+      "headerH": [
+        [
+          0.9710389079281483,
+          0.0,
+          -10.965943111182941
+        ],
+        [
+          -0.030193492859697524,
+          0.9957957934041481,
+          1.6486415932914826
+        ],
+        [
+          -7.434083101998112e-05,
+          0.0,
+          1.0
+        ]
+      ],
+      "headerInliers": 128,
+      "headerMedianResidual": 0.10306529475211886,
+      "bodyMatchedPoints": 200,
+      "bodyMedianPredictionResidual": 0.1030071499480322,
+      "bodyMaxPredictionResidual": 0.9722418384074839
+    },
+    {
+      "frame": 1173,
+      "afterUpMs": 144.2662,
+      "sourcePts": "81817491",
+      "pixelSha256": "0dc10a7b7d15e9e788062c4b86fcc3fb9bac5566e7484ebbfc8da52076f67e07",
+      "headerH": [
+        [
+          0.9294069550955183,
+          0.0,
+          -19.775783408721317
+        ],
+        [
+          -0.05735135103853106,
+          0.9902245327626193,
+          3.4902209335550496
+        ],
+        [
+          -0.00014451883372146312,
+          0.0,
+          1.0
+        ]
+      ],
+      "headerInliers": 130,
+      "headerMedianResidual": 0.1532122801601704,
+      "bodyMatchedPoints": 164,
+      "bodyMedianPredictionResidual": 0.22844062562404363,
+      "bodyMaxPredictionResidual": 0.8315892480523482
+    },
+    {
+      "frame": 1176,
+      "afterUpMs": 165.0716,
+      "sourcePts": "82025545",
+      "pixelSha256": "3830c1cd42407453451aefdb1b83c39f94744e0abe1602c2681cc408c5ab48e3",
+      "headerH": [
+        [
+          0.8216166372837076,
+          0.0,
+          -33.21680563052491
+        ],
+        [
+          -0.10617233992012964,
+          0.980485965962234,
+          7.59436569452082
+        ],
+        [
+          -0.00026510217088571153,
+          0.0,
+          1.0
+        ]
+      ],
+      "headerInliers": 62,
+      "headerMedianResidual": 0.24310195717410615,
+      "bodyMatchedPoints": 110,
+      "bodyMedianPredictionResidual": 0.3122614631078898,
+      "bodyMaxPredictionResidual": 1.554241047454918
+    },
+    {
+      "frame": 1178,
+      "afterUpMs": 178.9873,
+      "sourcePts": "82164702",
+      "pixelSha256": "d3b8021ff51fb019f290e2539ec68d954d4fef011cc93f7d185c9e755a7d78c4",
+      "headerH": [
+        [
+          0.5378683903294483,
+          0.0,
+          -46.81323209824674
+        ],
+        [
+          -0.18092920125995093,
+          0.9661762792103821,
+          17.05948651254772
+        ],
+        [
+          -0.0004317472520014576,
+          0.0,
+          1.0
+        ]
+      ],
+      "headerInliers": 6,
+      "headerMedianResidual": 0.20373707541875186,
+      "bodyMatchedPoints": 8,
+      "bodyMedianPredictionResidual": 1.2547123242907707,
+      "bodyMaxPredictionResidual": 1.9070030415950145
+    }
+  ],
+  "footerCorrelation": [
+    {
+      "frame": 1139,
+      "afterUpMs": -126.6214,
+      "footerOpaqueTop": 728,
+      "commandGlobalY": 0.0,
+      "commandAlpha": 1.0,
+      "rmsPixelError": 0.0,
+      "maxPixelError": 0.0,
+      "sourcePts": "79108615",
+      "pixelSha256": "847e527aeca87c21e3d84cae5caa5a76e38c430c4b09be8d94be63489d11c706"
+    },
+    {
+      "frame": 1166,
+      "afterUpMs": 95.6301,
+      "footerOpaqueTop": 728,
+      "commandGlobalY": 0.0,
+      "commandAlpha": 1.0,
+      "rmsPixelError": 0.0,
+      "maxPixelError": 0.0,
+      "sourcePts": "81331130",
+      "pixelSha256": "847e527aeca87c21e3d84cae5caa5a76e38c430c4b09be8d94be63489d11c706"
+    },
+    {
+      "frame": 1167,
+      "afterUpMs": 102.5924,
+      "footerOpaqueTop": 745,
+      "commandGlobalY": 13.3,
+      "commandAlpha": 0.8395696,
+      "rmsPixelError": 0.67177,
+      "maxPixelError": 23.052,
+      "sourcePts": "81400753",
+      "pixelSha256": "d49b6dc46dba2792e94a3ae6775a67117f9bc84809ee19826a2b3db5894e0a32"
+    },
+    {
+      "frame": 1169,
+      "afterUpMs": 116.4827,
+      "footerOpaqueTop": 759,
+      "commandGlobalY": 24.95,
+      "commandAlpha": 0.6984283,
+      "rmsPixelError": 0.50672,
+      "maxPixelError": 3.929,
+      "sourcePts": "81539656",
+      "pixelSha256": "af9d6f3bc5da4f891fb2c7b093e902667c573db337d82bec3bc8afafb5704ec3"
+    },
+    {
+      "frame": 1171,
+      "afterUpMs": 130.3576,
+      "footerOpaqueTop": 775,
+      "commandGlobalY": 38.25,
+      "commandAlpha": 0.535602,
+      "rmsPixelError": 0.43099,
+      "maxPixelError": 12.052,
+      "sourcePts": "81678405",
+      "pixelSha256": "9d435a4c9d68cb8bd56be46970071b2b986e330267d9d8bc63bf2a47f781a72c"
+    },
+    {
+      "frame": 1173,
+      "afterUpMs": 144.2662,
+      "footerOpaqueTop": 789,
+      "commandGlobalY": 48.4,
+      "commandAlpha": 0.3884164,
+      "rmsPixelError": 1.13276,
+      "maxPixelError": 40.0,
+      "sourcePts": "81817491",
+      "pixelSha256": "0dc10a7b7d15e9e788062c4b86fcc3fb9bac5566e7484ebbfc8da52076f67e07"
+    },
+    {
+      "frame": 1176,
+      "afterUpMs": 165.0716,
+      "footerOpaqueTop": 795,
+      "commandGlobalY": 52.25,
+      "commandAlpha": 0.2401454,
+      "rmsPixelError": 3.91619,
+      "maxPixelError": 61.0,
+      "sourcePts": "82025545",
+      "pixelSha256": "3830c1cd42407453451aefdb1b83c39f94744e0abe1602c2681cc408c5ab48e3"
+    },
+    {
+      "frame": 1178,
+      "afterUpMs": 178.9873,
+      "footerOpaqueTop": 799,
+      "commandGlobalY": 52.6,
+      "commandAlpha": 0.0860288,
+      "rmsPixelError": 2.30475,
+      "maxPixelError": 22.0,
+      "sourcePts": "82164702",
+      "pixelSha256": "d3b8021ff51fb019f290e2539ec68d954d4fef011cc93f7d185c9e755a7d78c4"
+    },
+    {
+      "frame": 1180,
+      "afterUpMs": 192.8724,
+      "footerOpaqueTop": null,
+      "commandGlobalY": 0.0,
+      "commandAlpha": 0.0,
+      "rmsPixelError": 0.0,
+      "maxPixelError": 0.0,
+      "sourcePts": "82303553",
+      "pixelSha256": "a32de0fa19eeca3f244d6af9a96a4389a42799649d96a3b3f87573fbd70ccad8"
+    }
+  ],
+  "samples": [
+    {
+      "frame": 1166,
+      "afterUpMs": 95.6301,
+      "sourcePts": "81331130",
+      "pixelSha256": "847e527aeca87c21e3d84cae5caa5a76e38c430c4b09be8d94be63489d11c706",
+      "raster": [
+        {
+          "name": "carrier",
+          "rect": [
+            0,
+            35,
+            250,
+            45
+          ],
+          "threshold": 180,
+          "bounds": [
+            24,
+            55,
+            219,
+            72
+          ]
+        },
+        {
+          "name": "history",
+          "rect": [
+            0,
+            76,
+            480,
+            100
+          ],
+          "threshold": 180,
+          "bounds": [
+            24,
+            91,
+            224,
+            161
+          ]
+        },
+        {
+          "name": "empty-body",
+          "rect": [
+            0,
+            185,
+            470,
+            190
+          ],
+          "threshold": 90,
+          "bounds": [
+            24,
+            204,
+            428,
+            350
+          ]
+        }
+      ],
+      "footerTop": 728,
+      "commandMaxGray": 255,
+      "ellipsisWhiteBounds": [
+        431,
+        740,
+        456,
+        745
+      ]
+    },
+    {
+      "frame": 1167,
+      "afterUpMs": 102.5924,
+      "sourcePts": "81400753",
+      "pixelSha256": "d49b6dc46dba2792e94a3ae6775a67117f9bc84809ee19826a2b3db5894e0a32",
+      "raster": [
+        {
+          "name": "carrier",
+          "rect": [
+            0,
+            35,
+            250,
+            45
+          ],
+          "threshold": 180,
+          "bounds": [
+            21,
+            54,
+            215,
+            72
+          ]
+        },
+        {
+          "name": "history",
+          "rect": [
+            0,
+            76,
+            480,
+            100
+          ],
+          "threshold": 180,
+          "bounds": [
+            21,
+            91,
+            221,
+            160
+          ]
+        },
+        {
+          "name": "empty-body",
+          "rect": [
+            0,
+            185,
+            470,
+            190
+          ],
+          "threshold": 90,
+          "bounds": [
+            21,
+            203,
+            426,
+            350
+          ]
+        }
+      ],
+      "footerTop": 745,
+      "commandMaxGray": 219,
+      "ellipsisWhiteBounds": [
+        432,
+        757,
+        455,
+        761
+      ]
+    },
+    {
+      "frame": 1169,
+      "afterUpMs": 116.4827,
+      "sourcePts": "81539656",
+      "pixelSha256": "af9d6f3bc5da4f891fb2c7b093e902667c573db337d82bec3bc8afafb5704ec3",
+      "raster": [
+        {
+          "name": "carrier",
+          "rect": [
+            0,
+            35,
+            250,
+            45
+          ],
+          "threshold": 180,
+          "bounds": [
+            18,
+            53,
+            212,
+            72
+          ]
+        },
+        {
+          "name": "history",
+          "rect": [
+            0,
+            76,
+            480,
+            100
+          ],
+          "threshold": 180,
+          "bounds": [
+            18,
+            91,
+            217,
+            160
+          ]
+        },
+        {
+          "name": "empty-body",
+          "rect": [
+            0,
+            185,
+            470,
+            190
+          ],
+          "threshold": 90,
+          "bounds": [
+            18,
+            202,
+            424,
+            350
+          ]
+        }
+      ],
+      "footerTop": 759,
+      "commandMaxGray": 187,
+      "ellipsisWhiteBounds": [
+        431,
+        771,
+        456,
+        776
+      ]
+    },
+    {
+      "frame": 1171,
+      "afterUpMs": 130.3576,
+      "sourcePts": "81678405",
+      "pixelSha256": "9d435a4c9d68cb8bd56be46970071b2b986e330267d9d8bc63bf2a47f781a72c",
+      "raster": [
+        {
+          "name": "carrier",
+          "rect": [
+            0,
+            35,
+            250,
+            45
+          ],
+          "threshold": 180,
+          "bounds": [
+            12,
+            51,
+            205,
+            73
+          ]
+        },
+        {
+          "name": "history",
+          "rect": [
+            0,
+            76,
+            480,
+            100
+          ],
+          "threshold": 180,
+          "bounds": [
+            12,
+            92,
+            210,
+            158
+          ]
+        },
+        {
+          "name": "empty-body",
+          "rect": [
+            0,
+            185,
+            470,
+            190
+          ],
+          "threshold": 90,
+          "bounds": [
+            12,
+            200,
+            418,
+            350
+          ]
+        }
+      ],
+      "footerTop": 775,
+      "commandMaxGray": 151,
+      "ellipsisWhiteBounds": [
+        432,
+        788,
+        455,
+        792
+      ]
+    },
+    {
+      "frame": 1173,
+      "afterUpMs": 144.2662,
+      "sourcePts": "81817491",
+      "pixelSha256": "0dc10a7b7d15e9e788062c4b86fcc3fb9bac5566e7484ebbfc8da52076f67e07",
+      "raster": [
+        {
+          "name": "carrier",
+          "rect": [
+            0,
+            35,
+            250,
+            45
+          ],
+          "threshold": 180,
+          "bounds": [
+            2,
+            47,
+            189,
+            74
+          ]
+        },
+        {
+          "name": "history",
+          "rect": [
+            0,
+            76,
+            480,
+            100
+          ],
+          "threshold": 180,
+          "bounds": [
+            2,
+            92,
+            195,
+            156
+          ]
+        },
+        {
+          "name": "empty-body",
+          "rect": [
+            0,
+            185,
+            470,
+            190
+          ],
+          "threshold": 90,
+          "bounds": [
+            2,
+            195,
+            403,
+            350
+          ]
+        }
+      ],
+      "footerTop": 789,
+      "commandMaxGray": 118,
+      "ellipsisWhiteBounds": null
+    },
+    {
+      "frame": 1176,
+      "afterUpMs": 165.0716,
+      "sourcePts": "82025545",
+      "pixelSha256": "3830c1cd42407453451aefdb1b83c39f94744e0abe1602c2681cc408c5ab48e3",
+      "raster": [
+        {
+          "name": "carrier",
+          "rect": [
+            0,
+            35,
+            250,
+            45
+          ],
+          "threshold": 180,
+          "bounds": [
+            0,
+            42,
+            155,
+            74
+          ]
+        },
+        {
+          "name": "history",
+          "rect": [
+            0,
+            76,
+            480,
+            100
+          ],
+          "threshold": 180,
+          "bounds": [
+            0,
+            94,
+            160,
+            153
+          ]
+        },
+        {
+          "name": "empty-body",
+          "rect": [
+            0,
+            185,
+            470,
+            190
+          ],
+          "threshold": 90,
+          "bounds": [
+            0,
+            187,
+            359,
+            350
+          ]
+        }
+      ],
+      "footerTop": 795,
+      "commandMaxGray": 85,
+      "ellipsisWhiteBounds": null
+    },
+    {
+      "frame": 1178,
+      "afterUpMs": 178.9873,
+      "sourcePts": "82164702",
+      "pixelSha256": "d3b8021ff51fb019f290e2539ec68d954d4fef011cc93f7d185c9e755a7d78c4",
+      "raster": [],
+      "footerTop": 799,
+      "commandMaxGray": 50,
+      "ellipsisWhiteBounds": null
+    },
+    {
+      "frame": 1180,
+      "afterUpMs": 192.8724,
+      "sourcePts": "82303553",
+      "pixelSha256": "a32de0fa19eeca3f244d6af9a96a4389a42799649d96a3b3f87573fbd70ccad8",
+      "raster": [],
+      "footerTop": null,
+      "commandMaxGray": 0,
+      "ellipsisWhiteBounds": null
+    }
+  ]
+}

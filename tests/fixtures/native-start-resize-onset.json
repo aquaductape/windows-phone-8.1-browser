@@ -1,0 +1,10 @@
+{
+ "recordingId":"0b1b7deef408472f93a8861d2c32649b",
+ "presentationCutMs":70,
+ "samples":[
+  {"step":11,"from":"medium","to":"small","upMs":39318.9855,"lastOldFrame":5667,"lastOldMs":68.6757,"firstNewFrame":5668,"firstNewMs":75.6316,"oldFace":[36,80,209,209],"firstFace":[17,86,147,147]},
+  {"step":12,"from":"small","to":"wide","upMs":40851.1304,"lastOldFrame":5887,"lastOldMs":64.5531,"firstNewFrame":5888,"firstNewMs":71.4825,"oldFace":[41,86,98,98],"firstFace":[68,80,344,168]},
+  {"step":13,"from":"wide","to":"medium","upMs":42361.3651,"lastOldFrame":6105,"lastOldMs":68.4145,"firstNewFrame":6106,"firstNewMs":75.3500,"oldFace":[24,80,432,209],"firstFace":[76,80,209,209]}
+ ],
+ "caveat":"70ms lies strictly between every last-old and first-new source sample. Bounds are opaque full-accent pixels, not perfect CSS geometry; no universal guest-processing constant is inferred."
+}

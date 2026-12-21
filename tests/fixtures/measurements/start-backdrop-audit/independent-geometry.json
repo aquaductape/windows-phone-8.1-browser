@@ -1,0 +1,440 @@
+{
+  "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+  "normalTemplate": {
+    "recordingId": "8283a130f9c24e7586a80da69c706a0e",
+    "frame": 1953,
+    "appIconSize": 62,
+    "sourcePts": "136061075",
+    "pixelSha256": "7b42ceb2ca786069d65c4cf9bc145cd824f8af3b2efe182f11ad7f9af7a2e462"
+  },
+  "calibrationEpochMs": 327.3386,
+  "rectangles": [
+    {
+      "frame": 2122,
+      "step": 6,
+      "sourcePts": "147729656",
+      "pixelSha256": "d1aaf08513f78d4bc3770faa91a0cd99978e3592fc456969892e14e47a3973a2",
+      "afterUpMs": 327.3386,
+      "alarmNativeQuad": [
+        [
+          58.5,
+          212.5
+        ],
+        [
+          70.5,
+          217.5
+        ],
+        [
+          70.5,
+          259.5
+        ],
+        [
+          58.5,
+          255.5
+        ]
+      ],
+      "alarmTemplateQuad": [
+        [
+          86.5,
+          131.5
+        ],
+        [
+          147.5,
+          131.5
+        ],
+        [
+          147.5,
+          192.5
+        ],
+        [
+          86.5,
+          192.5
+        ]
+      ]
+    },
+    {
+      "frame": 2124,
+      "step": 6,
+      "sourcePts": "147868621",
+      "pixelSha256": "9830dce9c6fd6bdd13e8cd6c5e1ab90d99e7f188db6fed7da423d08a473aaa08",
+      "afterUpMs": 341.2351,
+      "alarmNativeQuad": [
+        [
+          139.5,
+          210.5
+        ],
+        [
+          155.5,
+          215.5
+        ],
+        [
+          155.5,
+          257.5
+        ],
+        [
+          139.5,
+          253.5
+        ]
+      ],
+      "alarmTemplateQuad": [
+        [
+          86.5,
+          131.5
+        ],
+        [
+          147.5,
+          131.5
+        ],
+        [
+          147.5,
+          192.5
+        ],
+        [
+          86.5,
+          192.5
+        ]
+      ]
+    },
+    {
+      "frame": 3313,
+      "step": 10,
+      "sourcePts": "230658565",
+      "pixelSha256": "68e99efcb5c1158913947e16705bb7dfd49412b06939755d59665dcbb76b30e0",
+      "afterUpMs": 314.4287,
+      "alarmNativeQuad": [
+        [
+          58.5,
+          212.5
+        ],
+        [
+          70.5,
+          217.5
+        ],
+        [
+          70.5,
+          259.5
+        ],
+        [
+          58.5,
+          255.5
+        ]
+      ],
+      "alarmTemplateQuad": [
+        [
+          86.5,
+          131.5
+        ],
+        [
+          147.5,
+          131.5
+        ],
+        [
+          147.5,
+          192.5
+        ],
+        [
+          86.5,
+          192.5
+        ]
+      ]
+    },
+    {
+      "frame": 3315,
+      "step": 10,
+      "sourcePts": "230797488",
+      "pixelSha256": "49b4a03ebfbc19ca8b9c6a08f6bf686011005dbb1750a0b9156e7879fe42abcf",
+      "afterUpMs": 328.321,
+      "alarmNativeQuad": [
+        [
+          112.5,
+          211.5
+        ],
+        [
+          126.5,
+          216.5
+        ],
+        [
+          126.5,
+          258.5
+        ],
+        [
+          112.5,
+          254.5
+        ]
+      ],
+      "alarmTemplateQuad": [
+        [
+          86.5,
+          131.5
+        ],
+        [
+          147.5,
+          131.5
+        ],
+        [
+          147.5,
+          192.5
+        ],
+        [
+          86.5,
+          192.5
+        ]
+      ]
+    },
+    {
+      "frame": 3317,
+      "step": 10,
+      "sourcePts": "230936359",
+      "pixelSha256": "7f1824668ee10dfde730304504ce546526a76f835d456daff25c507b7c8f8d46",
+      "afterUpMs": 342.2081,
+      "alarmNativeQuad": [
+        [
+          139.5,
+          210.5
+        ],
+        [
+          155.5,
+          215.5
+        ],
+        [
+          155.5,
+          257.5
+        ],
+        [
+          139.5,
+          253.5
+        ]
+      ],
+      "alarmTemplateQuad": [
+        [
+          86.5,
+          131.5
+        ],
+        [
+          147.5,
+          131.5
+        ],
+        [
+          147.5,
+          192.5
+        ],
+        [
+          86.5,
+          192.5
+        ]
+      ]
+    }
+  ],
+  "circles": [
+    {
+      "frame": 2157,
+      "threshold": "gray>150",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 112,
+      "bounds": [
+        458,
+        101,
+        12,
+        35
+      ],
+      "sourcePts": "150160608",
+      "pixelSha256": "40c96dbcaf9607deed81db03bbd8e617beea38939c35c27a8cb5cb74aa872bf6",
+      "step": 6,
+      "afterUpMs": 570.4338
+    },
+    {
+      "frame": 2159,
+      "threshold": "gray>150",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 202,
+      "bounds": [
+        458,
+        95,
+        22,
+        37
+      ],
+      "sourcePts": "150299519",
+      "pixelSha256": "69da223ef1641382e539d0b63219adacd1f5bcb65f77549af4726a274dacf906",
+      "step": 6,
+      "afterUpMs": 584.3249
+    },
+    {
+      "frame": 2161,
+      "threshold": "gray>150",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 188,
+      "bounds": [
+        461,
+        90,
+        19,
+        38
+      ],
+      "sourcePts": "150438342",
+      "pixelSha256": "f61d8ceb2a6843edc3d55536bba9f17231137595b4f4be2ae61e634ded8e154d",
+      "step": 6,
+      "afterUpMs": 598.2072
+    },
+    {
+      "frame": 2163,
+      "threshold": "gray>150",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 98,
+      "bounds": [
+        469,
+        87,
+        11,
+        35
+      ],
+      "sourcePts": "150577323",
+      "pixelSha256": "eaa8aff1ef1ba7277c92b57f81aecd4902c4982e7d590291937c3ff688459e17",
+      "step": 6,
+      "afterUpMs": 612.1053
+    },
+    {
+      "frame": 2165,
+      "threshold": "gray>150",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 54,
+      "bounds": [
+        476,
+        89,
+        4,
+        23
+      ],
+      "sourcePts": "150716043",
+      "pixelSha256": "2d9bb090c0658f86f9a89b26982aac1a42afe7f2e9043e2b8945bd84c357aa95",
+      "step": 6,
+      "afterUpMs": 625.9773
+    },
+    {
+      "frame": 3350,
+      "threshold": "gray<100",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 100,
+      "bounds": [
+        458,
+        101,
+        12,
+        35
+      ],
+      "sourcePts": "233228428",
+      "pixelSha256": "60ee0945ab091d9d4025e88bc4f0e69c3a543bf6cd9837c70757d1d1e7418d18",
+      "step": 10,
+      "afterUpMs": 571.415
+    },
+    {
+      "frame": 3352,
+      "threshold": "gray<100",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 182,
+      "bounds": [
+        458,
+        95,
+        22,
+        37
+      ],
+      "sourcePts": "233367237",
+      "pixelSha256": "170bd0b512b1bece889d1b34606104e9f30d25f9809f6f2f29ccdda920ce62e2",
+      "step": 10,
+      "afterUpMs": 585.2959
+    },
+    {
+      "frame": 3354,
+      "threshold": "gray<100",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 173,
+      "bounds": [
+        461,
+        90,
+        19,
+        38
+      ],
+      "sourcePts": "233506016",
+      "pixelSha256": "05f50e62ce1cbc3990005d431f2681f9e886e544c633bf32cdb93820b4abcfc3",
+      "step": 10,
+      "afterUpMs": 599.1738
+    },
+    {
+      "frame": 3356,
+      "threshold": "gray<100",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 85,
+      "bounds": [
+        469,
+        87,
+        11,
+        34
+      ],
+      "sourcePts": "233644942",
+      "pixelSha256": "99b01a5a80e896a267d17be7b6deda9945bbd2de94d20a3d45bf2f4e5ecf0d3e",
+      "step": 10,
+      "afterUpMs": 613.0664
+    },
+    {
+      "frame": 3360,
+      "threshold": "gray<100",
+      "roi": [
+        458,
+        33,
+        22,
+        147
+      ],
+      "count": 46,
+      "bounds": [
+        476,
+        89,
+        4,
+        23
+      ],
+      "sourcePts": "233922802",
+      "pixelSha256": "27657c483f09040cb8a7dc8dda77c402460281cc9cf12ca9b72d3b6646d97c74",
+      "step": 10,
+      "afterUpMs": 640.8524
+    }
+  ]
+}

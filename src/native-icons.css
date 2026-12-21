@@ -1,0 +1,23 @@
+/* These masks preserve the original resource canvases and antialiased edges. */
+.icon.native-icon{display:block;flex:none;background:currentColor;-webkit-mask:var(--native-icon) center/contain no-repeat;mask:var(--native-icon) center/contain no-repeat}
+.icon.native-raster{display:block;flex:none;object-fit:contain}
+.app-bar .app-command>span:has(>.native-icon){position:relative;border:0}
+.app-bar .app-command>span:has(>.native-icon)::before{
+  content:'';position:absolute;inset:0;background:currentColor;
+  -webkit-mask:url('/native/icons/circle.svg') center/contain no-repeat;
+  mask:url('/native/icons/circle.svg') center/contain no-repeat;
+}
+.app-bar .app-command>span>.icon.native-icon{
+  position:absolute;inset:0;width:10cqw;height:10cqw;flex:none;
+  -webkit-mask-image:var(--native-command-icon);mask-image:var(--native-command-icon);
+  -webkit-mask-size:contain;mask-size:contain;
+}
+.app-bar .app-command>span>.icon.native-icon[data-id=repeat]{-webkit-mask-size:6.25cqw 6.25cqw;mask-size:6.25cqw 6.25cqw}
+.app-bar .app-command>span>.icon.native-icon[data-id=microphone]{-webkit-mask-size:4.791667cqw 4.791667cqw;mask-size:4.791667cqw 4.791667cqw}
+.app-command[aria-pressed=true] .icon.native-icon[data-id=heart]{-webkit-mask-image:url('/native/icons/heart-filled.svg');mask-image:url('/native/icons/heart-filled.svg')}
+.transport .app-command:has(.native-icon)>span{border:0}
+.transport .app-command>span>.icon.native-icon{width:12.916667cqw;height:12.916667cqw}
+.status-left>.icon[data-id=signal]{display:block;width:6.041667cqw;height:5.625cqw}
+.status-right>.icon[data-id=battery]{width:6.666667cqw;height:5.625cqw}
+
+.status-bar .native-raster:is([data-id=signal],[data-id=battery]){filter:brightness(var(--tray-brightness,.7490196))}

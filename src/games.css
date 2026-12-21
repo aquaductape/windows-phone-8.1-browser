@@ -1,0 +1,32 @@
+.page-games{position:absolute;inset:0;padding:0}
+.native-games{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#535358,#cdcdd1);font-weight:300;touch-action:pan-y;--social:90cqw;--collection:0cqw}
+.games-tray{height:6.666667cqw;padding:0 5.208333cqw 0 4.583333cqw;font-size:4.166667cqw;line-height:6.666667cqw;font-weight:400}
+.games-tray time{float:right;font-family:'Segoe WP Semilight',sans-serif;font-weight:350}
+.games-tray>.icon{position:absolute;top:1.041667cqw;height:5.625cqw}
+.games-tray>[data-id=signal]{left:5cqw;width:6.041667cqw}
+.games-tray>[data-id=battery]{right:16.666667cqw;width:6.666667cqw}
+.native-games .progress-dots[hidden]{display:none}
+.native-games>h1{position:absolute;left:6.458333cqw;top:1.25cqw;margin-left:calc(var(--social)*.5);font-size:20.208333cqw;line-height:25cqw;font-weight:300;white-space:nowrap}
+.native-games>h1>span{position:absolute;right:100%;margin-right:4.583333cqw}
+.native-games h2{font-size:4.583333cqw;line-height:6.25cqw;font-weight:400;letter-spacing:-.125cqw}
+.native-games h2 button:active{opacity:1}
+.native-games>h2{position:absolute;left:5cqw;top:29.166667cqw}
+.native-games>h2,.native-games>.games-join,.native-games>.games-profile,.native-games>.games-avatars{margin-left:var(--social)}
+.games-join,.games-profile{position:absolute;left:5cqw;top:40.416667cqw;width:40cqw;white-space:nowrap;font-size:6.833333cqw;line-height:9.166667cqw;text-align:left;font-weight:350;font-family:'Segoe WP Semilight',sans-serif;letter-spacing:-.14cqw;z-index:1}
+.games-profile{top:68.333333cqw}
+.games-avatars{position:absolute;left:28.958333cqw;top:33.958333cqw;width:64.375cqw;height:106.666667cqw;pointer-events:none;z-index:2}
+.native-games aside{position:absolute;left:5cqw;top:29.166667cqw;margin-left:var(--collection);width:90cqw;white-space:nowrap}
+.native-games aside p{margin-top:4.583333cqw;color:#ccc;font-size:4.583333cqw}
+.native-games aside strong{display:block;margin-top:3.333333cqw;font-size:7.083333cqw;font-weight:300;letter-spacing:-.083333cqw}
+.native-games aside strong+p{margin-top:5.833333cqw}
+.games-store{display:flex;align-items:center;gap:3.75cqw;width:85cqw;margin-top:6.458333cqw;font:350 6.875cqw/1 'Segoe WP Semilight',sans-serif;letter-spacing:-.14cqw}
+.games-store>span{translate:0 -.625cqw}
+.games-store i{display:grid;place-items:center;width:12.916667cqw;height:12.916667cqw;background:#107c10}
+.games-store .icon{width:10.833333cqw;height:10.833333cqw}
+.native-games footer{position:absolute;bottom:0;width:100%;height:6.25cqw;background:rgb(0 0 0 / .7)}
+.native-games footer button{position:absolute;right:3.958333cqw;top:0;font-size:4.166667cqw;letter-spacing:.625cqw}
+.display:has(>.scrim) .native-games{background:black}
+.display:has(>.scrim) .native-games>:not(.games-tray){visibility:hidden}
+.display:has(>.scrim) .games-tray{background:#1f1f1f;color:#bfbfbf}
+.display:has(>.scrim) .games-tray .icon{filter:brightness(.75)}
+.display:has(>.scrim) .native-games[data-prompt=store]::after{content:'Loading...';position:absolute;inset:52% 0 auto;text-align:center}

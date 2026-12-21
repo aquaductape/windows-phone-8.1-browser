@@ -1,0 +1,12 @@
+.tone-picker{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;background:#1f1f1f;color:#fff}
+.display:has(.route-session[data-active=true] .tone-picker)>.status-bar{background:#1f1f1f;color:#bfbfbf;--tray-brightness:.7490196}
+.tone-picker>header{height:17.5cqw}
+.tone-scroll{overflow-y:auto;min-height:0;flex:1;scrollbar-width:none;touch-action:pan-y}
+.tone-scroll>div{padding:0 5cqw 27.916667cqw}
+.tone-scroll p{color:#a5a5a5;font-size:6.25cqw;line-height:8.333333cqw;height:14.166667cqw;padding-top:2.916667cqw;font-weight:300}
+.tone-row{display:flex;align-items:center;height:17.291667cqw;gap:3.333333cqw}
+.tone-scroll:has(.tone-row:first-child) p{height:20cqw;padding-top:8.75cqw}
+.tone-row:first-child{height:14.583333cqw}
+.tone-icon{width:9.166667cqw;height:9.166667cqw;flex:none}.tone-icon svg{width:100%;height:100%;translate:-.104167cqw -.3125cqw}
+.tone-name{height:100%;flex:1;padding-bottom:1.666667cqw;font-size:7.777778cqw;font-weight:300;text-align:left}
+.tone-name[aria-pressed=true]{color:var(--accent)}

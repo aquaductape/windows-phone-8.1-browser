@@ -1,0 +1,44 @@
+.cf{position:absolute;inset:0;background:#000;overflow:hidden}
+.cf-page{position:absolute;inset:0;z-index:1;background:#000;color:#fff}
+.cf-main{z-index:0}
+.cf-head{position:absolute;left:0;right:0;top:0;padding:3.333333cqw 4.791667cqw 0}
+.cf-head>p{font-size:4.722222cqw;font-weight:600;line-height:6.666667cqw;translate:0 -.208333cqw;white-space:nowrap}
+.cf-body{position:absolute;left:0;right:0;top:17.916667cqw;bottom:calc(15cqw + var(--cf-kb,0px));overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:none;touch-action:pan-y}
+.cf-body::-webkit-scrollbar{display:none}
+.cf-mark{position:absolute;right:.416667cqw;top:calc(17.916667cqw + var(--y,0px));width:.625cqw;background:#666;opacity:0;pointer-events:none;transition:opacity 250ms linear}
+.cf-body>div{padding:1.041667cqw 5cqw 18.958333cqw}
+.cf-main .cf-body>div{padding:2.083333cqw 5cqw 20.833333cqw}
+.cf-field{display:block;margin:0 0 7.5cqw}
+.cf-field>span{display:block;height:5cqw;margin-bottom:1.666667cqw;translate:-.208333cqw -.208333cqw;color:#999;font-size:4.166667cqw;line-height:5cqw}
+.cf-input,.cf-field input,.cf-field textarea{display:block;box-sizing:border-box;width:100%;height:10cqw;margin:0;padding:0 1.458333cqw .833333cqw;border:.625cqw solid transparent;border-radius:0;background:#ccc;color:#000;font:400 5.277778cqw/7.708333cqw 'Segoe WP','Segoe UI',sans-serif;text-align:left;outline:0;resize:none}
+.cf-field textarea{height:10cqw;overflow:hidden;padding:.9cqw 1.458333cqw;line-height:6.979167cqw}
+.cf-field :is(input,textarea):focus{border-color:var(--accent);background:#fff}
+.cf-name{display:flex;align-items:center;justify-content:space-between}
+.cf-name>span{overflow:hidden;white-space:nowrap}
+.cf-name>svg{flex:none;width:5cqw;height:5cqw;margin-right:1.041667cqw;fill:none;stroke:#000;stroke-width:4}
+.cf-photo{display:flex;align-items:flex-end;text-align:left;width:36.041667cqw;height:36.041667cqw;margin-bottom:10.625cqw;padding:1.25cqw 16cqw 1.25cqw 1.25cqw;background:var(--accent) center/cover;font-size:8.125cqw;line-height:1;font-weight:300}
+.cf-add{display:flex;align-items:flex-start;gap:3.333333cqw;width:100%;height:17.291667cqw;padding-top:1.041667cqw;text-align:left;font-size:7.833333cqw;font-weight:300;line-height:8.958333cqw}
+.cf-add>em{font-style:normal;translate:-.416667cqw -.416667cqw}
+.cf-plus{position:relative;flex:none;width:8.958333cqw;height:8.958333cqw}
+.cf-plus::before{content:'';position:absolute;inset:0;background:currentColor;-webkit-mask:url('/native/icons/circle.svg') center/contain no-repeat;mask:url('/native/icons/circle.svg') center/contain no-repeat}
+.cf-plus>.icon{position:absolute;inset:0;width:100%;height:100%}
+.cf-row{display:block;width:100%;margin:0 0 6.145833cqw;text-align:left}
+.cf-row>b{display:block;translate:-.416667cqw 0;font-size:7.8125cqw;font-weight:300;line-height:6.458333cqw}
+.cf-row>b+small{margin-top:1.979167cqw}
+.cf-row>small{display:block;color:var(--accent);font-size:4.583333cqw;line-height:4.583333cqw}
+.cf-type{color:#fff;background:transparent;border-color:#fff;font-size:5.15cqw}
+.cf-types{display:flex;flex-direction:column;box-sizing:border-box;height:40cqw;overflow:hidden;border:.625cqw solid var(--accent);background:#fff;color:#000}
+.cf-types>button{flex:none;height:13.333333cqw;padding:0 1.458333cqw 1.666667cqw;text-align:left;font-size:5.25cqw;font-weight:400;line-height:10cqw}
+.cf-types>button[aria-selected=true]{color:var(--accent)}
+.cf-date{display:block;box-sizing:border-box;width:100%;height:10cqw;margin-top:3.541667cqw;padding:0 1.458333cqw 1.25cqw;border:.625cqw solid #fff;text-align:left;font-size:5.277778cqw;line-height:7.5cqw}
+.cf-bar{position:absolute;left:0;right:0;bottom:0;height:15cqw;min-height:15cqw;overflow:hidden;z-index:3}
+.cf-bar .ellipsis{position:absolute}
+.cf-bar[data-expanded]{height:20.625cqw}
+.cf-bar .app-command small{display:none}
+.cf-bar[data-expanded] .app-command small{display:block;font-size:2.5cqw;line-height:3.333333cqw}
+.cf-kb{position:absolute;left:0;right:0;bottom:15cqw;z-index:6}
+.cf-pick{z-index:2;background:#1f1f1f}
+.cf-scroll{position:absolute;left:0;right:0;top:13.4375cqw;bottom:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;touch-action:pan-y}
+.cf-scroll>div{padding:0 4.583333cqw 27.916667cqw}
+.cf-pick button{display:block;width:100%;height:17.291667cqw;text-align:left;font-size:7.777778cqw;font-weight:300;line-height:17.291667cqw}
+.display:has(.route-session[data-active=true] .cf-pick)>.status-bar{background:#1f1f1f;color:#bfbfbf}

@@ -1,0 +1,94 @@
+/* Native emulator coordinates scale from 480 CSS pixels. Import after style.css. */
+.status-bar{
+  height:6.666667cqw;
+  min-height:6.666667cqw;
+  padding:0 5.208333cqw 0 5cqw;
+  color:#bfbfbf;
+  font-size:5cqw;
+  font-weight:400;
+}
+.status-left,.status-right{height:100%;align-items:center}
+.display:has(.home-session:not([hidden]) .home-pane-start[aria-hidden="false"])>.status-bar{background:transparent}
+.status-left>.icon{width:6.25cqw;height:5cqw;font-size:6.25cqw}
+.status-left>.icon+.icon{display:none}
+.status-bar .status-right:has(.icon):has(time){width:18.125cqw;justify-content:space-between;gap:0}
+.status-right>.icon{width:5.625cqw;height:3.75cqw;font-size:5.625cqw}
+.status-right time{font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:4.166667cqw;font-weight:350;line-height:1;min-width:8.125cqw;text-align:right}
+.status-left>.icon[data-id=signal],.status-right>.icon[data-id=battery],.status-right>span:has(>[data-id=battery]){align-self:flex-start;margin-top:1.041667cqw}
+.page{padding:0 5cqw 5cqw}
+.page-start,.page-photo,.page-browser,.page-search,.page-store{padding:0}
+.app-header{padding:3.333333cqw 0 0}
+.app-header>p{
+  font-size:5cqw;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:6.041667cqw;
+}
+.app-header h1{
+  margin:0;
+  font-size:15cqw;
+  font-weight:300;
+  letter-spacing:normal;
+  line-height:18cqw;
+}
+.message-threads{padding-top:7.5cqw}
+.thread-row{margin-bottom:6.25cqw}
+.thread-row h2{font-size:7.5cqw;font-weight:300;line-height:9cqw}
+.thread-row>div>span,.thread-row small{font-size:4.166667cqw}
+.thread-row p{font-size:5cqw;line-height:6.25cqw}
+.thread-header{padding-top:3.333333cqw}
+.thread-header h1{font-size:8.333333cqw;font-weight:300;line-height:10cqw}
+.thread-header p{font-size:5cqw;line-height:6.25cqw}
+.app-bar{
+  min-height:15cqw;
+  padding:2.708333cqw 0 0;
+  background:#1f1f1f;
+}
+.app-bar-commands{justify-content:center;align-items:flex-start;gap:7.5cqw}
+.app-bar .app-command{min-width:10cqw;gap:.833333cqw}
+.app-bar .app-command>span{
+  width:10cqw;
+  height:10cqw;
+  border:3px solid currentColor;
+  border-radius:50%;
+}
+.app-bar .app-command .icon{width:6.25cqw;height:6.25cqw;font-size:6.25cqw}
+.app-bar .app-command small{font-size:2.5cqw;line-height:3.333333cqw}
+.app-bar.expanded{padding-bottom:4.166667cqw}
+.ellipsis{top:1.041667cqw;right:4.375cqw;font-size:4.166667cqw;letter-spacing:.416667cqw;line-height:1}
+.more-options{margin:4.166667cqw 5cqw 0}
+.more-options button{padding:2.083333cqw 0;font-size:5cqw}
+/* The alert starts below the native 32px system tray, which takes the card colour while a notice is open. */
+.scrim{top:6.666667cqw}
+.display:has(>.scrim)>.status-bar{background:#1f1f1f}
+@font-face{font-family:'Segoe WP';src:url('/fonts/segoe-wp-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Segoe WP';src:url('/fonts/segoe-wp-light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Segoe WP';src:url('/fonts/segoe-wp-semibold.woff2') format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:'Segoe WP Semilight';src:url('/fonts/segoe-wp-semilight.woff2') format('woff2');font-weight:350;font-display:swap}
+:root{font-family:'Segoe WP','Segoe UI',sans-serif}
+.hardware-glyph{width:var(--hardware-glyph,11.25cqw);height:var(--hardware-glyph,11.25cqw);object-fit:contain}
+.account-app-icon{width:24cqw;height:24cqw;object-fit:contain}
+.native-recipient{display:flex;align-items:center;gap:1.6cqw;height:13.333333cqw;border-bottom:1px solid #fff;margin-top:0;font-size:5cqw}
+.native-recipient .text-input{background:#000;color:#fff;padding:0;height:10cqw;font-size:5cqw}
+.native-recipient>button{width:5cqw;height:5cqw;border:2px solid white;border-radius:50%;display:grid;place-items:center;font-size:3.6cqw;flex:none}
+.recipient-suggestions{padding-top:2cqw}.recipient-suggestions button{display:block;text-align:left;font-size:6cqw;padding:2cqw 0;width:100%}.recipient-suggestions small{display:block;font-size:4cqw;color:#999}
+.message-compose{position:relative;display:flex;justify-content:flex-end;padding:0 5cqw 5cqw;gap:0;background:#000;flex:none;min-height:15cqw}
+.message-compose .text-input{box-sizing:border-box;resize:none;border:0;width:69cqw;min-height:10cqw;max-height:30cqw;height:10cqw;padding:1.3cqw 1.7cqw;line-height:6.25cqw;font-size:5cqw;font-weight:400;border-radius:0;overflow-y:auto;background:#fff;color:#000}
+.message-compose:after{content:'';position:absolute;right:7.5cqw;bottom:2.5cqw;border-left:3cqw solid transparent;border-top:2.5cqw solid #fff}
+.page-compose{padding-bottom:0}
+.phone,.hardware{border:0}
+.scroll-surface{position:relative}
+
+.hardware-glyph{opacity:.48}.hardware button:active .hardware-glyph{opacity:1}
+.app-command:disabled{opacity:.35;cursor:default}
+.message-compose:not(:focus-within) .text-input{background:#bfbfbf}
+.message-compose:not(:focus-within):after{border-top-color:#bfbfbf}
+.ie-tabs{width:10cqw;height:10cqw;padding:0;display:grid;place-items:center;flex:none}.ie-tabs>.icon{width:10cqw;height:10cqw}
+/* Store owns a 40px loading tray, unlike the regular 32px system tray. */
+.store-status{height:8.333333cqw;min-height:8.333333cqw;font-size:4.166667cqw}
+.store-status .status-right time{font-size:4.166667cqw}
+.display:has(.store-status) .scrim{top:8.333333cqw}
+/* The Store's own Can't connect dialog (store.png, f46b7fb8 frame 192) ends its two body lines 7px sooner than other native notices: button y201, card bottom y273. */
+.display:has(.store-status) .alert{padding-top:.833333cqw}
+.display:has(.store-status) .alert p,.display:has(>.scrim):has(.native-games[data-prompt=store]) .alert p{margin-bottom:7.708333cqw}
+.native-calendar-splash{position:absolute;inset:0;background:#000;z-index:8}.native-calendar-splash>img{position:absolute;left:41.458333cqw;top:73.125cqw;width:20.208333cqw;height:20.416667cqw}

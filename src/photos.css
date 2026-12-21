@@ -1,0 +1,30 @@
+.page:has(>.photo-hub){position:absolute;inset:0;overflow:hidden;padding:0}
+.photo-hub{height:100%;overflow:clip;position:relative;background:#000;color:#fff;touch-action:pan-y}
+.photo-hub header{height:35.625cqw;padding:3.333333cqw 0 0 4.583333cqw;overflow:clip}
+.photo-hub header p{font-size:4.722222cqw;font-weight:600;line-height:6.666667cqw;translate:.208333cqw -.208333cqw}
+.photo-tabs{position:relative;display:flex;align-items:center;gap:5cqw;white-space:nowrap;color:#666}
+.photo-tabs :is(button,h1,span){font:300 15cqw/18.333333cqw 'Segoe WP',sans-serif;letter-spacing:.20cqw;translate:-.416667cqw -1.666667cqw}
+.photo-tabs h1,.photo-tabs .selected{color:white}
+.photo-tabs button{flex:none;text-align:left;translate:-.208333cqw -1.666667cqw}
+.photo-prev-title{position:absolute;right:calc(100% + 5cqw)}
+.photo-pane{position:absolute;inset:35.625cqw 0 0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;padding:0 5cqw 5cqw;scrollbar-width:none}
+.photo-pane>p,.photo-learn,.photo-pane h2{font:350 7.777778cqw/8.333333cqw 'Segoe WP Semilight',sans-serif;color:#999}
+.photo-pane>p{margin:0 0 0 -.416667cqw}.photo-learn{margin:7.083333cqw 0 0 -.416667cqw;color:white}
+.photo-pane[data-tab=favorites]{top:33.541667cqw;padding-right:1.25cqw}
+.photo-pane[data-tab=albums]{top:33.541667cqw;padding-top:2.083333cqw}
+.photo-scroll-hint{position:absolute;right:.416667cqw;top:0;bottom:6.666667cqw;width:.625cqw;background:#666;opacity:0;pointer-events:none}
+.photo-album{width:43.75cqw;height:43.75cqw;background:#3d3d3d;display:grid;place-items:center;position:relative}
+.photo-pane h2{font-size:5.833333cqw;line-height:7.5cqw;margin:10cqw 0 7.083333cqw -.416667cqw}
+.photo-album.online{background:#073b8e}.photo-album svg{width:26.875cqw;fill:#ccc}
+.photo-album span{position:absolute;bottom:1.458333cqw;left:2.291667cqw;font-size:4.166667cqw;font-weight:400}
+.display:has(.route-session[data-active=true] .page-photos)>.status-bar{color:#fff}.display:has(.route-session[data-active=true] .page-photos)>.status-bar .native-raster{filter:none}
+
+.sample-roll-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.photo-albums{display:grid;grid-template-columns:repeat(2,43.75cqw);gap:2.5cqw}
+.photo-thumbs{display:grid;grid-template-columns:repeat(4,20.625cqw);gap:2.5cqw}
+.photo-thumbs button{width:20.625cqw;height:20.625cqw;overflow:hidden;background:#3d3d3d}
+.photo-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-thumbs+.photo-grid{margin-top:2.5cqw}
+/* Backgrounds album of the Start background picker: 99 px thumbnails with a 3 px accent frame, and no app bar. */
+.photo-thumbs[data-framed] button{border:.625cqw solid var(--accent)}

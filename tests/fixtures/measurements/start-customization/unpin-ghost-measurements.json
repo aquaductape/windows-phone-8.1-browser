@@ -1,0 +1,120 @@
+{
+  "recording_id": "4f045acc178b4f0481fb720e42139173",
+  "rows": [
+    {
+      "frame": 1022,
+      "time_ms": 7098.265,
+      "phone_box": [
+        35,
+        79,
+        210,
+        211
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ]
+    },
+    {
+      "frame": 1028,
+      "time_ms": 7139.921,
+      "phone_box": [
+        59,
+        104,
+        162,
+        162
+      ],
+      "background_rgb": [
+        41,
+        66,
+        167
+      ]
+    },
+    {
+      "frame": 1034,
+      "time_ms": 7181.5897,
+      "phone_box": [
+        70,
+        115,
+        140,
+        140
+      ],
+      "background_rgb": [
+        30,
+        49,
+        124
+      ]
+    },
+    {
+      "frame": 1040,
+      "time_ms": 7223.2656,
+      "phone_box": [
+        80,
+        125,
+        120,
+        120
+      ],
+      "background_rgb": [
+        19,
+        30,
+        77
+      ]
+    },
+    {
+      "frame": 1045,
+      "time_ms": 7257.9987,
+      "phone_box": [
+        84,
+        129,
+        112,
+        112
+      ],
+      "background_rgb": [
+        13,
+        21,
+        54
+      ]
+    },
+    {
+      "frame": 1051,
+      "time_ms": 7299.6669,
+      "phone_box": [
+        87,
+        132,
+        106,
+        106
+      ],
+      "background_rgb": [
+        7,
+        11,
+        29
+      ]
+    },
+    {
+      "frame": 1057,
+      "time_ms": 7341.3437,
+      "phone_box": [
+        87,
+        132,
+        106,
+        106
+      ],
+      "background_rgb": [
+        3,
+        4,
+        11
+      ]
+    },
+    {
+      "frame": 1063,
+      "time_ms": 7383.0158,
+      "phone_box": null,
+      "background_rgb": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

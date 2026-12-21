@@ -1,0 +1,135 @@
+{
+  "recordingId": "6cbe8e249c894c7894bcd6ea7e19f350",
+  "region": [
+    400,
+    600,
+    80,
+    200
+  ],
+  "threshold": 220,
+  "samples": [
+    {
+      "frame": 2173,
+      "sourcePts": "151202405",
+      "pixelSha256": "e544539285a56e2b4c343e344a91092fb85c881126d1dd8ea90c18279d67f0bb",
+      "bounds": [
+        427,
+        693,
+        468,
+        734
+      ],
+      "whitePixels": 419
+    },
+    {
+      "frame": 2966,
+      "sourcePts": "206279922",
+      "pixelSha256": "730a7eace0b1090730c5567110a327fed277bcb41befd86225ab79233e339572",
+      "bounds": null,
+      "whitePixels": 0
+    },
+    {
+      "frame": 5101,
+      "sourcePts": "354564929",
+      "pixelSha256": "82a4d81314975a4d7da99be972c5c28d527e0657e459fd01ebcc7e9dee253fa9",
+      "bounds": null,
+      "whitePixels": 0
+    },
+    {
+      "frame": 5122,
+      "sourcePts": "356023439",
+      "pixelSha256": "2500a089cf15d3345112a9289e1554a7f0ae47b5300a69424a962f1ef7f06a00",
+      "bounds": null,
+      "whitePixels": 0
+    },
+    {
+      "frame": 5229,
+      "sourcePts": "363455076",
+      "pixelSha256": "bdd6eb110614ccb82b530b5ff992a47262d79519fedd576c8404477282094da5",
+      "bounds": [
+        427,
+        693,
+        468,
+        734
+      ],
+      "whitePixels": 419
+    }
+  ],
+  "holdOnset": {
+    "lastVisibleAfterDownMs": 1048.5453,
+    "firstHiddenAfterDownMs": 1062.4402
+  },
+  "outsideCutBoundsAfterUpMs": [
+    58.6215,
+    72.5214
+  ],
+  "outside": [
+    {
+      "frame": 5128,
+      "afterUpMs": 44.734000000004016,
+      "bounds": null,
+      "scale": 0.9,
+      "sourcePts": "356440085",
+      "pixelSha256": "43e4a701e11d96af7e934559b6e49040c2e70f17e42a19dfb4a0418361b6bdf0"
+    },
+    {
+      "frame": 5130,
+      "afterUpMs": 58.621500000001106,
+      "bounds": null,
+      "scale": 0.9,
+      "sourcePts": "356578960",
+      "pixelSha256": "e79c801e9dda44f283905b262d94c5da6d7d16b031591e5d09814cfd83f2747d"
+    },
+    {
+      "frame": 5132,
+      "afterUpMs": 72.52139999999781,
+      "bounds": [
+        409,
+        664,
+        445,
+        700
+      ],
+      "scale": 0.8999043459301304,
+      "sourcePts": "356717959",
+      "pixelSha256": "6894881671dd84b61cacce8b5f3c63e29168c88815882a7886cd711ce558819d"
+    },
+    {
+      "frame": 5140,
+      "afterUpMs": 128.09240000000136,
+      "bounds": [
+        417,
+        678,
+        456,
+        716
+      ],
+      "scale": 0.9472038768031847,
+      "sourcePts": "357273669",
+      "pixelSha256": "4ff343cf51dd492afb3a0a6d0e53d18b8a2fe532b194cab7fd892c9176777ebe"
+    },
+    {
+      "frame": 5150,
+      "afterUpMs": 197.52569999999832,
+      "bounds": [
+        425,
+        689,
+        464,
+        729
+      ],
+      "scale": 0.9854830882197793,
+      "sourcePts": "357968002",
+      "pixelSha256": "d7330d22bdce1393b2dacf65f758af87ba33d94b4652b0dd3866b5224a945b69"
+    },
+    {
+      "frame": 5160,
+      "afterUpMs": 266.98599999999715,
+      "bounds": [
+        427,
+        693,
+        468,
+        734
+      ],
+      "scale": 1.0,
+      "sourcePts": "358662605",
+      "pixelSha256": "ae52cb7fe3ca85bed7f517178d30ebc5a62a9e9b168e77920ce0a28a8be6cce4"
+    }
+  ]
+}

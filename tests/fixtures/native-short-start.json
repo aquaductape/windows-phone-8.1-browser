@@ -1,0 +1,182 @@
+{
+  "recordingId": "ba3f24e38cee4f8ea1fbb983f4a9a233",
+  "sourceConvention": "Original native bluePhone pixels in x20..139,y20..259; exact RGB62,101,255. Content fits viewport; both vertical directions remain at rest through199ms.",
+  "samples": [
+    {
+      "step": 22,
+      "frame": 5914,
+      "afterUpMs": -2.4483,
+      "sourcePts": "411587355",
+      "pixelSha256": "cde3f27098a3a2a2bfc05afabf57c6d0bab7d05666929b47e4e7f3c1fb50a87d",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5916,
+      "afterUpMs": 11.4608,
+      "sourcePts": "411726446",
+      "pixelSha256": "feac4ec5fc6457c3a58c723b5356877c91ad12017cbd6754f309cd6d3ffe5c91",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5918,
+      "afterUpMs": 25.3515,
+      "sourcePts": "411865353",
+      "pixelSha256": "b8d7f73509c13ce68058efb64a71263bca363311b0b34524e6d0c875cae90518",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5920,
+      "afterUpMs": 39.2309,
+      "sourcePts": "412004147",
+      "pixelSha256": "f134e84ffb2b8e20a75c048d982a5851ad12c5bbc1c64a69be886d417a5ea0d7",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5922,
+      "afterUpMs": 53.1364,
+      "sourcePts": "412143202",
+      "pixelSha256": "b16ba5d9b84dc33d42d7615a2f1243e6b5912fc7d9cdc0456126040d32537236",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5926,
+      "afterUpMs": 80.9186,
+      "sourcePts": "412421024",
+      "pixelSha256": "6ed5bcb6133937fee122b2aef9f8134c4628ccacdda53c74e62db3670f62a814",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5930,
+      "afterUpMs": 108.6828,
+      "sourcePts": "412698666",
+      "pixelSha256": "1ecc300c93b3bbc9480fdbac80bc51905c3f80f86758eb9fa223e6c0bb6541c1",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 22,
+      "frame": 5943,
+      "afterUpMs": 199.0001,
+      "sourcePts": "413601839",
+      "pixelSha256": "ba09d790f190ea135d80ca5742313471b47a59ecf084287cecd6a37d4060df79",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6119,
+      "afterUpMs": -2.7839,
+      "sourcePts": "425825770",
+      "pixelSha256": "2ca14ea48ddc5aca7934f839ba8f67ef9110b692d2338b50bb5fbe13b237d8b6",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6121,
+      "afterUpMs": 11.0921,
+      "sourcePts": "425964530",
+      "pixelSha256": "4114f70aa33f64f1e28049a625c031b3eccb872c779af07ee1f9204ff1005f09",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6123,
+      "afterUpMs": 24.993,
+      "sourcePts": "426103539",
+      "pixelSha256": "3652b2e7f5e75b2ec7d03e91e45d10db7d9223f6755412e8d8a92b1a8294af10",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6125,
+      "afterUpMs": 38.8782,
+      "sourcePts": "426242391",
+      "pixelSha256": "eb2a787f5ff1afb5ad75035013cab2f8f2cbc649f24729606124ae4ba407417c",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6127,
+      "afterUpMs": 52.7614,
+      "sourcePts": "426381223",
+      "pixelSha256": "6097f40be0f0cbfb7afb857fcf3a3ecaac9b742113adc6958b7cee8be7560f4a",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6131,
+      "afterUpMs": 80.5427,
+      "sourcePts": "426659036",
+      "pixelSha256": "88f0da11efbaaeeb3f7c9fb3e7e96b6c105af0f9f60cd8ee01ac1f04dde49139",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6136,
+      "afterUpMs": 115.2808,
+      "sourcePts": "427006417",
+      "pixelSha256": "d3dd619e5a5ad4fa2bea4d372ce5b7bca7b67e3e267df8eac7435f1cdc31a45f",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    },
+    {
+      "step": 24,
+      "frame": 6148,
+      "afterUpMs": 198.6184,
+      "sourcePts": "427839793",
+      "pixelSha256": "1d6331e96ea9f403a1f257513cb1c93fd85fdb469712a47e9ffc9cc576a54395",
+      "phoneBlueY": [
+        56,
+        200
+      ]
+    }
+  ]
+}

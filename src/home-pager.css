@@ -1,0 +1,8 @@
+.home-pager{position:absolute;inset:-6.666667cqw 0 0;overflow:hidden;touch-action:pan-y;background:#000}
+.home-track{position:absolute;inset:0;will-change:transform}
+.home-pane{position:absolute;top:0;bottom:0;width:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;background:#000}
+.home-pane::-webkit-scrollbar{display:none}
+.home-pane-start{left:0}.home-pane-start>.scroll-surface{padding-top:6.666667cqw}.home-pane-apps{left:100%;top:6.666667cqw}
+.home-pane>.scroll-surface{min-height:100%}
+.home-dragging,.home-dragging *{cursor:grabbing!important}
+@media(prefers-reduced-motion:reduce){.home-track{will-change:auto}}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "windows-phone": {
+      "command": "C:/Program Files/nodejs/node.exe",
+      "args": [
+        "D:/cable-dev/windows-phone/tools/windows-phone-mcp/dist/index.js"
+      ],
+      "env": {
+        "WINDOWS_PHONE_FFMPEG_PATH": "D:/Program Files/ShareX/ffmpeg.exe",
+        "WINDOWS_PHONE_RECORDING_DIR": "D:/cable-dev/windows-phone/reference-assets/emulator-recordings"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+/* Viewfinder and review, measured from the native emulator (480x800 px = cqw * 4.8). */
+.cam-body{position:absolute;inset:0}
+.cam-signal{position:absolute;left:0;top:0;width:100cqw;height:6.25cqw;fill:#fff}
+.cam-ring{position:absolute;top:5cqw;width:10cqw;height:10cqw}
+.cam-ring::before{content:'';position:absolute;inset:0;background:#fff;mask:url('/native/icons/circle.svg') center/contain no-repeat}
+.cam-ring svg{position:relative;display:block;width:10cqw;height:10cqw;fill:#fff}
+.cam-flash{left:45cqw}.cam-front{left:65cqw}
+.cam-feed{position:absolute;left:5cqw;top:17.083333cqw;width:90cqw;height:120cqw;object-fit:cover;background:#000;pointer-events:none}
+.cam-problem{position:absolute;left:5cqw;top:17.083333cqw;width:90cqw;padding:5cqw;font-size:4.722222cqw;line-height:5.625cqw;color:#999}
+.cam-reticle{position:absolute;left:23.75cqw;top:65.208333cqw;width:52.5cqw;height:23.958333cqw;fill:none;stroke:rgb(255 255 255/.106);stroke-width:3;pointer-events:none}
+.cam-shutter{position:absolute;left:60.416667cqw;bottom:7.708333cqw;width:19.375cqw;height:19.375cqw}
+.cam-shutter svg{display:block;width:100%;height:100%;fill:#fff}
+.cam-shutter:disabled{opacity:.35}
+.cam-more{top:calc(100% - 8.541667cqw);z-index:2}
+.cam-menu{position:absolute;left:0;right:0;bottom:0;background:#1f1f1f;padding:4.166667cqw 5cqw 15cqw;z-index:1}
+.cam-menu button{display:block;padding:2.083333cqw 0;font-size:5cqw}
+.cam-actions{position:absolute;left:0;right:0;bottom:0;height:15cqw;background:#1f1f1f;display:flex;gap:5cqw;padding:2.5cqw 5cqw 0}
+.cam-actions .outline-button{width:42.5cqw;min-width:0;height:10cqw;min-height:0;padding:0 .625cqw .416667cqw 0;font-size:4.722222cqw;font-weight:400;line-height:1}
+.cam-actions .outline-button:disabled{opacity:.45}
+.cam-body[data-state=review] :is(.cam-signal,.cam-ring,.cam-reticle,.cam-shutter,.cam-more,.cam-menu){display:none}
+.cam-body:not([data-state=review]) :is(.cam-still,.cam-actions){display:none}
+.cam-body:not([data-state=live]) .cam-reticle{display:none}
+.cam-body:not([data-state=live]) video.cam-feed{visibility:hidden}

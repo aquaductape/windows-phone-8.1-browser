@@ -1,0 +1,50 @@
+.page-phone{position:absolute;inset:0;padding:0}.native-phone{position:absolute;inset:0;overflow:hidden}.native-phone header{padding:3.333333cqw 4.583333cqw 0}.native-phone header>p{font-size:4.895833cqw;line-height:6.041667cqw;translate:0 0}.native-phone header>div{display:flex;gap:4.583333cqw;white-space:nowrap;font-size:15cqw;line-height:18cqw;font-weight:300;font-family:'Segoe WP',sans-serif;letter-spacing:.104167cqw;margin-left:-.833333cqw;translate:0 -1.041667cqw}.native-phone header button{color:#666}.native-phone header button.selected{color:#fff}.native-phone-empty{padding:6.875cqw 4.583333cqw 0;color:#999;font:350 7.777778cqw/8.333333cqw 'Segoe WP Semilight',sans-serif}.native-phone footer{position:absolute;bottom:0;width:100%;height:15cqw;background:#1f1f1f}.native-phone footer>div{display:flex;gap:7.5cqw;justify-content:center;padding-top:2.5cqw}.native-phone footer button>span{position:relative;display:block;width:10cqw;height:10cqw}.native-phone footer button>span:before{content:"";position:absolute;inset:0;background:#fff;mask:url("/native/icons/circle.svg") center/contain no-repeat}.native-phone footer .icon{position:absolute;inset:0;width:10cqw;height:10cqw}.native-phone-more{position:absolute;top:0;font-size:3.958333cqw;letter-spacing:.416667cqw;translate:0 -.416667cqw}
+.native-phone[data-speed] .native-phone-empty{padding:6.25cqw 4.166667cqw 0}
+.native-phone header button:active{opacity:1}
+.phone-dismiss{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+.native-phone footer{overflow:visible}
+.native-phone footer[data-expanded]{height:min(68.125cqw,100%)}
+.native-phone footer .phone-command{position:relative;width:10cqw;height:10cqw}
+.phone-command[data-contact-inside]>span{background:var(--accent);border-radius:50%}
+.phone-command small{position:absolute;left:50%;top:11.875cqw;transform:translateX(-50%);font-size:2.777778cqw;line-height:3.333333cqw;font-weight:400;white-space:nowrap}
+.native-phone-more{width:15cqw;height:10cqw;right:0;text-align:right;padding:0 4.375cqw 4.583333cqw 0}
+.phone-options{position:absolute;top:19.791667cqw;width:100%}
+.phone-options button{display:block;width:100%;height:13.958333cqw;padding:0 5cqw;text-align:left;font-size:6.666667cqw;font-weight:350;font-family:'Segoe WP Semilight',sans-serif}
+.phone-options button:disabled,.dialpad button:disabled{color:#888}
+.page-dialer{position:absolute;inset:0;padding:0}
+.native-dialer{position:absolute;inset:0;overflow:hidden}
+.native-dialer>header{padding:3.333333cqw 4.583333cqw 0;font-size:4.895833cqw;line-height:6.041667cqw;translate:0 0}
+.dial-entry{height:17.5cqw;padding:1.25cqw 5cqw 0;display:flex;align-items:center;gap:3cqw}
+.dial-entry output{flex:1;overflow:hidden;white-space:nowrap;font:300 11.111111cqw/1 'Segoe WP',sans-serif;translate:0 -.625cqw}
+.dial-entry button>.icon{width:10.208333cqw;height:7.083333cqw}
+.dialpad{position:absolute;inset:auto 0 0;height:min(104.166667cqw,76%);display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:1.25cqw;padding-top:1.25cqw;background:#1f1f1f}
+.dialpad button{display:flex;align-items:center;background:#383838;padding-left:8.75cqw;gap:1.875cqw}
+.dialpad b{font:300 11.111111cqw/1 'Segoe WP',sans-serif;translate:0 -.625cqw}
+.dialpad small{color:#bfbfbf;font:350 3.75cqw/1 'Segoe WP Semilight',sans-serif;translate:0 .208333cqw}
+.dialpad button:is([data-symbol="*"],[data-symbol="#"],.dial-call,.dial-save){padding:0;justify-content:center}
+.dialpad button[data-symbol="*"] b{font-size:18.333333cqw;line-height:0;translate:1.041667cqw 2.291667cqw}
+.dialpad button[data-symbol="0"] small{font-size:5cqw}
+.dialpad .dial-call{grid-column:span 2;font-size:5cqw;font-weight:600}
+.dialpad .dial-call:enabled,.dialpad [data-contact-inside]{background:var(--accent)}
+.dialpad [data-contact-inside] small{color:inherit}
+.dialpad .dial-save{flex-direction:column;gap:0;font-size:3.75cqw;line-height:3.75cqw}
+.dialpad button[data-symbol="#"] b{font-size:10cqw;translate:.833333cqw -.416667cqw}
+.dialpad button.dial-call{padding-bottom:1.25cqw}
+.dialpad button.dial-save{padding-bottom:1.666667cqw}
+.dial-save .icon{width:9.583333cqw;height:9.583333cqw}
+.native-phone .native-phone-list{max-height:calc(100% - 42.291667cqw);overflow:hidden auto;scrollbar-width:none;padding:7.708333cqw 0 0 4.583333cqw;color:#fff;touch-action:pan-y}.native-phone-list::-webkit-scrollbar{display:none}
+.native-phone-list button{display:block;text-align:left}
+.phone-call{display:flex;justify-content:space-between;align-items:flex-start;height:18.75cqw;padding-right:5cqw}
+.phone-call>button:first-child{width:78cqw;overflow:hidden;white-space:nowrap}.phone-call span{margin-left:-.416667cqw}.phone-call small{margin:-.1cqw 0 0 .416667cqw}
+.phone-call span,.phone-speed b{display:block;font:350 7.777778cqw/9cqw 'Segoe WP Semilight',sans-serif}
+.phone-call small,.phone-speed small{display:block;color:#999;font:400 4.166667cqw/5cqw 'Segoe WP',sans-serif}
+.phone-call-card{width:7.916667cqw;height:7.916667cqw;margin-top:1.166667cqw}
+.phone-call-card img{display:block;width:100%;height:100%;pointer-events:none}
+.phone-call-card:active{background:var(--accent);border-radius:50%}
+.phone-speed{display:flex!important;align-items:flex-start;gap:2.708333cqw;width:100%;height:18.75cqw;margin:2.083333cqw 0 0 .833333cqw;overflow:hidden;white-space:nowrap}
+.phone-speed>i{flex:none;width:12.916667cqw;height:12.916667cqw;background:#333 center/cover}
+.phone-speed>span{min-width:0;margin-top:-2.291667cqw}.phone-speed+.phone-speed{margin-top:0}.phone-speed small{margin-left:.625cqw}
+.native-phone footer{touch-action:none;transition:height 170ms cubic-bezier(0,.8,.1,1) 70ms}
+.native-phone footer[data-expanded]{transition-duration:330ms;transition-delay:50ms;transition-timing-function:cubic-bezier(.05,.6,.4,1)}
+.native-phone footer[data-drag]{transition:none}
+@media(prefers-reduced-motion:reduce){.native-phone footer{transition:none}}

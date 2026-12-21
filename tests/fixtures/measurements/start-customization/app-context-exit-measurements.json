@@ -1,0 +1,750 @@
+{
+  "recording_id": "41b68eb6901248088af32af59fd2caef",
+  "source_quality_passed": true,
+  "back_requested_ms": 5100,
+  "probe_pixel": [
+    145,
+    183
+  ],
+  "rows": [
+    {
+      "frame": 738,
+      "time_ms": 5125.7582,
+      "alarms_box": [
+        94,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        37,
+        61,
+        153
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 741,
+      "time_ms": 5146.5589,
+      "alarms_box": [
+        94,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        37,
+        61,
+        153
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 744,
+      "time_ms": 5167.3983,
+      "alarms_box": [
+        93,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        38,
+        62,
+        157
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 747,
+      "time_ms": 5188.2287,
+      "alarms_box": [
+        93,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        39,
+        64,
+        161
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 750,
+      "time_ms": 5209.0691,
+      "alarms_box": [
+        93,
+        143,
+        59,
+        59
+      ],
+      "background_rgb": [
+        40,
+        65,
+        163
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 753,
+      "time_ms": 5229.9136,
+      "alarms_box": [
+        93,
+        143,
+        59,
+        59
+      ],
+      "background_rgb": [
+        40,
+        66,
+        166
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 756,
+      "time_ms": 5250.7426,
+      "alarms_box": [
+        92,
+        142,
+        60,
+        59
+      ],
+      "background_rgb": [
+        42,
+        68,
+        172
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 759,
+      "time_ms": 5271.5752,
+      "alarms_box": [
+        92,
+        141,
+        60,
+        60
+      ],
+      "background_rgb": [
+        43,
+        70,
+        176
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 762,
+      "time_ms": 5292.4108,
+      "alarms_box": [
+        91,
+        140,
+        60,
+        60
+      ],
+      "background_rgb": [
+        45,
+        74,
+        186
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 765,
+      "time_ms": 5313.2523,
+      "alarms_box": [
+        91,
+        139,
+        60,
+        61
+      ],
+      "background_rgb": [
+        46,
+        76,
+        191
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 768,
+      "time_ms": 5334.121,
+      "alarms_box": [
+        90,
+        139,
+        61,
+        60
+      ],
+      "background_rgb": [
+        48,
+        78,
+        198
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 771,
+      "time_ms": 5354.9172,
+      "alarms_box": [
+        89,
+        137,
+        61,
+        60
+      ],
+      "background_rgb": [
+        52,
+        84,
+        213
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 774,
+      "time_ms": 5375.7577,
+      "alarms_box": [
+        88,
+        135,
+        61,
+        61
+      ],
+      "background_rgb": [
+        54,
+        88,
+        222
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 777,
+      "time_ms": 5396.5879,
+      "alarms_box": [
+        87,
+        132,
+        61,
+        62
+      ],
+      "background_rgb": [
+        60,
+        97,
+        245
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 780,
+      "time_ms": 5417.4323,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 783,
+      "time_ms": 5438.2688,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 786,
+      "time_ms": 5459.1086,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 789,
+      "time_ms": 5479.9408,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 792,
+      "time_ms": 5500.7757,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 795,
+      "time_ms": 5521.6147,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 798,
+      "time_ms": 5542.448,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 801,
+      "time_ms": 5563.2978,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 804,
+      "time_ms": 5584.1453,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 807,
+      "time_ms": 5604.965,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 810,
+      "time_ms": 5625.8067,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 813,
+      "time_ms": 5646.6583,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 816,
+      "time_ms": 5667.4775,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 819,
+      "time_ms": 5688.3021,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 822,
+      "time_ms": 5709.1382,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 825,
+      "time_ms": 5729.9928,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 828,
+      "time_ms": 5750.831,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    }
+  ],
+  "first_menu_hidden_ms": 5125.7582,
+  "exit_rows": [
+    {
+      "frame": 738,
+      "time_ms": 5125.7582,
+      "alarms_box": [
+        94,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        37,
+        61,
+        153
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 741,
+      "time_ms": 5146.5589,
+      "alarms_box": [
+        94,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        37,
+        61,
+        153
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 744,
+      "time_ms": 5167.3983,
+      "alarms_box": [
+        93,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        38,
+        62,
+        157
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 747,
+      "time_ms": 5188.2287,
+      "alarms_box": [
+        93,
+        144,
+        59,
+        59
+      ],
+      "background_rgb": [
+        39,
+        64,
+        161
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 750,
+      "time_ms": 5209.0691,
+      "alarms_box": [
+        93,
+        143,
+        59,
+        59
+      ],
+      "background_rgb": [
+        40,
+        65,
+        163
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 753,
+      "time_ms": 5229.9136,
+      "alarms_box": [
+        93,
+        143,
+        59,
+        59
+      ],
+      "background_rgb": [
+        40,
+        66,
+        166
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 756,
+      "time_ms": 5250.7426,
+      "alarms_box": [
+        92,
+        142,
+        60,
+        59
+      ],
+      "background_rgb": [
+        42,
+        68,
+        172
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 759,
+      "time_ms": 5271.5752,
+      "alarms_box": [
+        92,
+        141,
+        60,
+        60
+      ],
+      "background_rgb": [
+        43,
+        70,
+        176
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 762,
+      "time_ms": 5292.4108,
+      "alarms_box": [
+        91,
+        140,
+        60,
+        60
+      ],
+      "background_rgb": [
+        45,
+        74,
+        186
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 765,
+      "time_ms": 5313.2523,
+      "alarms_box": [
+        91,
+        139,
+        60,
+        61
+      ],
+      "background_rgb": [
+        46,
+        76,
+        191
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 768,
+      "time_ms": 5334.121,
+      "alarms_box": [
+        90,
+        139,
+        61,
+        60
+      ],
+      "background_rgb": [
+        48,
+        78,
+        198
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 771,
+      "time_ms": 5354.9172,
+      "alarms_box": [
+        89,
+        137,
+        61,
+        60
+      ],
+      "background_rgb": [
+        52,
+        84,
+        213
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 774,
+      "time_ms": 5375.7577,
+      "alarms_box": [
+        88,
+        135,
+        61,
+        61
+      ],
+      "background_rgb": [
+        54,
+        88,
+        222
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 777,
+      "time_ms": 5396.5879,
+      "alarms_box": [
+        87,
+        132,
+        61,
+        62
+      ],
+      "background_rgb": [
+        60,
+        97,
+        245
+      ],
+      "menu_height": 0
+    },
+    {
+      "frame": 780,
+      "time_ms": 5417.4323,
+      "alarms_box": [
+        86,
+        131,
+        62,
+        62
+      ],
+      "background_rgb": [
+        62,
+        101,
+        255
+      ],
+      "menu_height": 0
+    }
+  ]
+}
