@@ -6,6 +6,11 @@
     <meta name="theme-color" content="#000000">
     <meta name="description" content="An interactive Windows Phone 8.1 recreation with Messaging, People, photos, and Xbox Music.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Windows Phone">
+    <!-- Installing stays in the browser's own menu: cancel the install banner it may offer. -->
+    <script>addEventListener('beforeinstallprompt',event=>event.preventDefault())</script>
     <title>Windows Phone 8.1</title>
   </head>
   <body>
