@@ -635,7 +635,7 @@ function App(){
       <ActionCenter onReady={api=>{actionCenterApi=api}} onOpenChange={setQuick} toggles={toggles()} toggle={toggle} onSettings={event=>{if(!pendingSettings)open('settings',undefined,false,{startedAt:event?.timeStamp})}} onQuickSetting={key=>key==='wifi'?open('wifi-settings'):key==='camera'?open('camera'):toggle(key)}/>
       <Show when={recents()}><TaskSwitcher tasks={recentTasks()} onClose={closeTask} onSelect={resumeTask}/></Show>
     </div>
-    <nav class="hardware" aria-label="Physical phone buttons" onPointerDown={buttonHaptic} ref={switchHaptics}>
+    <nav class="hardware" aria-label="Physical phone buttons" onPointerDown={buttonHaptic} onContextMenu={event=>event.preventDefault()} ref={switchHaptics}>
       <button aria-label="Back" title="Back · hold for recent apps" onPointerDown={()=>{held=false;longPress=setTimeout(()=>{held=true;showRecents()},580)}} onPointerUp={()=>clearTimeout(longPress)} onPointerLeave={()=>clearTimeout(longPress)} onPointerCancel={()=>clearTimeout(longPress)} onClick={event=>{if(!held)back(event)}}><img class="hardware-glyph" src="/native/hardware-back.svg" alt=""/></button>
       <button aria-label="Start" title="Start" onClick={start}><img class="hardware-glyph" src="/native/hardware-start.svg" alt=""/></button>
       <button aria-label="Search" title="Bing search" onClick={()=>launch('search')}><img class="hardware-glyph" src="/native/hardware-search.svg" alt=""/></button>
