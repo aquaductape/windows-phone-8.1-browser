@@ -2,6 +2,7 @@ import {createSignal, For, onSettled, Show} from 'solid-js';
 import Icon from './Icon.jsx';
 import {attachControlContact} from './control-contact.js';
 import {attachWheelSwipe} from './trackpad.js';
+import {flicked} from './release-velocity.js';
 import {contactById,formatPhone} from './contacts.js';
 import {callLog,setCallLog,speedDial,removeSpeedDial,placeCall,kindWord,callStamp} from './calls.js';
 import './phone.css';
@@ -69,12 +70,12 @@ export default function Phone(props) {
   const redial=({contactId,name,number,kind})=>placeCall(props.onOpen,{contactId,name,number,kind});
   function swipeEnd(e) {
     if(origin?.id!==e.pointerId)return;
-    const dx=e.clientX-origin.x, dy=e.clientY-origin.y;
+    const dx=e.clientX-origin.x, dy=e.clientY-origin.y, native=dx*480/root.clientWidth, time=e.timeStamp-origin.time;
     origin=null;
-    if(Math.abs(dx)>root.clientWidth*.14&&Math.abs(dx)>Math.abs(dy)*1.4)setSpeed(!speed());
+    if((Math.abs(dx)>root.clientWidth*.14||flicked(e,native,native/time))&&Math.abs(dx)>Math.abs(dy)*1.4)setSpeed(!speed());
   }
   return <div class="native-phone" ref={el=>{root=el}} data-speed={speed()}
-    onPointerDown={e=>{if(e.isPrimary&&!e.button&&!expanded()&&!e.target.closest('footer,button'))origin={x:e.clientX,y:e.clientY,id:e.pointerId}}}
+    onPointerDown={e=>{if(e.isPrimary&&!e.button&&!expanded()&&!e.target.closest('footer,button'))origin={x:e.clientX,y:e.clientY,id:e.pointerId,time:e.timeStamp}}}
     onPointerUp={swipeEnd} onPointerCancel={()=>{origin=null}}>
     <header><p>Phone</p><div><button class="selected" onClick={dismiss}>{speed()?'speed dial':'history'}</button><button onClick={()=>{setBar(false);setEditing(false);setSpeed(!speed())}}>{speed()?'history':'speed dial'}</button></div></header>
     <Show when={speed()?speedDial().length:callLog().length} fallback={<p class="native-phone-empty">{speed()?'Looking for quicker calling? Tap the plus sign to add someone to speed dial.':'Calls you make or receive will appear here. Tap the keypad icon to call someone.'}</p>}>

@@ -1,5 +1,6 @@
 import {batteryPercent} from './battery.js';
 import {attachWheelSwipe} from './trackpad.js';
+import {flicked,releaseVelocity,trackMovement} from './release-velocity.js';
 
 // The WVGA Settings index, recording 2764cc2d. Entries with a route share
 // the corresponding live page. Each pivot remembers its own scroll position.
@@ -52,11 +53,12 @@ export function attachSettingsPivot(root, scroller, applications, setApplication
   function down(event) {
     if (event.button || !event.isPrimary) return;
     stop();
-    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,claimed:false};
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,claimed:false,samples:[{x:event.clientX,time:event.timeStamp}]};
   }
   function move(event) {
     if (!drag || drag.id !== event.pointerId) return;
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    trackMovement(drag.samples, event.clientX, event.timeStamp);
     if (!drag.claimed) {
       if (Math.abs(dy) > 20 * scale() && Math.abs(dy) >= Math.abs(dx)) {drag = null; return;}
       if (Math.abs(dx) < 40 * scale() || Math.abs(dx) <= Math.abs(dy)) return;
@@ -68,12 +70,15 @@ export function attachSettingsPivot(root, scroller, applications, setApplication
   }
   function finish(event) {
     if (!drag || event.type !== 'blur' && drag.id !== event.pointerId) return;
-    const {claimed,id} = drag;
+    const {claimed,id,x,y,samples} = drag, dx = event.clientX - x;
     drag = null;
-    if (!claimed) return;
+    const flick = event.type === 'pointerup' && Math.abs(dx) > Math.abs(event.clientY - y) * 1.4
+      && flicked(event, dx / scale(), releaseVelocity(samples, event.timeStamp) / scale());
+    if (!claimed && !flick) return;
     if (root.hasPointerCapture(id)) root.releasePointerCapture(id);
     blockClickUntil = performance.now() + 350;
-    if (event.type === 'pointerup' && Math.abs(shift) > 45 * scale()) turn(-Math.sign(shift));
+    if (flick) turn(-Math.sign(dx));
+    else if (event.type === 'pointerup' && Math.abs(shift) > 45 * scale()) turn(-Math.sign(shift));
     else {const x = shift; paint(0); animate(list,x,160); animate(heading,x*.44,160);}
   }
   function click(event) {

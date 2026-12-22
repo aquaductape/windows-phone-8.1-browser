@@ -51,7 +51,8 @@ test('the OneNote tile opens Quick Notes instead of the old account notice',asyn
  expectBoxes(await display(page,testInfo,'list'),[
   ['header',[0,40,480,90],[24,55,128,72]],['title',[0,85,480,170],[24,93,397,154]],['page icon',[0,200,75,262],[32,216,59,253]],
   ['Welcome',[75,200,480,262],[85,219,435,248]],['trip',[75,285,480,345],[85,302,342,339]],['shopping',[75,368,480,430],[85,385,415,422]],
-  ['commands',[150,728,330,800],[175,741,305,787]]],'list');
+  // The app bar's own line on its last row is not part of the commands.
+  ['commands',[150,728,330,798],[175,741,305,787]]],'list');
  // The overflow raises the bar to 192 px with labels and the one menu item.
  await page.getByRole('button',{name:'More options'}).click();
  const bar=await page.locator('.onenote-bar').boundingBox(),box=await page.locator('.display').boundingBox();

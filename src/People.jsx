@@ -205,6 +205,8 @@ export default function People(props) {
       moveTo(advance ? (page() + (direction < 0 ? 1 : count-1)) % count : page());
     }
     function cancel(event) {
+      // A finger starts out captured by the button under it; the hub taking over is not a cancel.
+      if (event.type === 'lostpointercapture' && event.target !== hub) return;
       if (!gesture || event.pointerId !== undefined && gesture.id !== event.pointerId) return;
       const drag = gesture;
       gesture = null;

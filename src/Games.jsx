@@ -3,6 +3,7 @@ import {usePhoneTime} from './demo-date.js';
 import {createSignal,onSettled} from 'solid-js';
 import {attachControlContact} from './control-contact.js';
 import {attachWheelSwipe} from './trackpad.js';
+import {flicked,releaseVelocity,trackMovement} from './release-velocity.js';
 import {blocked} from './data.js';
 import {microsoftAccountPrompt} from './account-prompt.js';
 import Icon from './Icon.jsx';
@@ -46,7 +47,7 @@ export default function Games(props){
  });
  function down(e){
   if(!e.isPrimary||e.button||e.target.closest('footer'))return;
-  block=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:position,dx:0,samples:[]};
+  block=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:position,dx:0,samples:[],moves:[{x:e.clientX,time:e.timeStamp}]};
  }
  function follow(now){
   if(!drag)return;
@@ -58,6 +59,7 @@ export default function Games(props){
  }
  function move(e){
   if(drag?.id!==e.pointerId||drag.released)return;
+  trackMovement(drag.moves,e.clientX,e.timeStamp);
   const scale=480/root.clientWidth,points=e.getCoalescedEvents?.()??[];
   for(const p of points.length?points:[e]){
    const dx=(p.clientX-drag.x)*scale;
@@ -81,7 +83,7 @@ export default function Games(props){
  function end(e){
   if(drag?.id!==e.pointerId||drag.released)return;
   if(!block){drag=null;return}
-  const from=Math.round(drag.start/stride), advance=e.type==='pointerup'&&Math.abs(drag.dx)>65?-Math.sign(drag.dx):0;
+  const from=Math.round(drag.start/stride), advance=e.type==='pointerup'&&(Math.abs(drag.dx)>65||flicked(e,drag.dx,releaseVelocity(drag.moves,e.timeStamp)*480/root.clientWidth))?-Math.sign(drag.dx):0;
   drag.released=e.timeStamp+releaseLag;drag.target=(from+advance)*stride;
   setSocial(Math.abs(from+advance)%2===1);
   cancelAnimationFrame(raf);follow(performance.now());

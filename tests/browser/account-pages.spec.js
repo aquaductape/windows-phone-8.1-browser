@@ -93,7 +93,9 @@ test("the Kid's Corner tile opens the native intro page with its bottom next but
  const underline=inkBox(image,[0,449,300,456]);
  near(underline[1],450,0,'underline y');near(underline[3]-underline[1],1,0,'underline thickness');near(underline[0],24,1,'underline left');
  const px=(x,y)=>Array.from(image.pixels.subarray((y*image.width+x)*image.channels,(y*image.width+x)*image.channels+3));
- expect(px(5,727)).toEqual([0,0,0]);expect(px(5,728)).toEqual([31,31,31]);expect(px(5,799)).toEqual([31,31,31]);
+ expect(px(5,727)).toEqual([0,0,0]);expect(px(5,728)).toEqual([31,31,31]);expect(px(5,798)).toEqual([31,31,31]);
+ // Not native: every app bar ends in a line that sets it apart from the phone buttons.
+ expect(px(5,799)).toEqual([61,61,61]);
  const next=await page.getByRole('button',{name:'next',exact:true}).boundingBox();
  near(next.x-box.x,24,.5,'next x');near(next.y-box.y,740,.5,'next y');near(next.width,204,.5,'next width');near(next.height,48,.5,'next height');
  expectInk(image,[40,750,215,780],[104,757,146,772],1,'next label');

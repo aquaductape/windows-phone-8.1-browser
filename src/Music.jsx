@@ -287,6 +287,8 @@ export default function Music(props) {
     settle(state.page+direction);
   }
   function pointerCancel(event) {
+    // A finger starts out captured by the button under it; the hub taking over is not a cancel.
+    if(event.type==='lostpointercapture'&&event.target!==surface)return;
     clearTilt();
     if(barDrag?.moved){delete nativeBar.dataset.pulling;nativeBar.style.height=''}
     barDrag=undefined;

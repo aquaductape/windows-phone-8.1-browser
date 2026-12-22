@@ -1,6 +1,7 @@
 import {createEffect,createSignal,onSettled,Show} from 'solid-js';
 import {prefersReducedMotion} from './motion-math.js';
 import {attachWheelSwipe} from './trackpad.js';
+import {flicked,releaseVelocity,trackMovement} from './release-velocity.js';
 import './onedrive.css';
 
 const tabs=['files','recent','shared'];
@@ -55,10 +56,11 @@ export default function OneDrive(props){
  }
  function down(e){
   if(e.button||e.isPrimary===false)return;
-  stop();suppress=false;pan={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,painted:0,drag:false,button:e.target.closest('button')};
+  stop();suppress=false;pan={id:e.pointerId,x:e.clientX,y:e.clientY,samples:[{x:e.clientX,time:e.timeStamp}],dx:0,painted:0,drag:false,button:e.target.closest('button')};
  }
  function move(e){
   if(e.pointerId!==pan?.id)return;
+  trackMovement(pan.samples,e.clientX,e.timeStamp);
   const dx=(e.clientX-pan.x)/scale(),dy=(e.clientY-pan.y)/scale();
   if(!pan.drag&&Math.max(Math.abs(dx),Math.abs(dy))<12)return;
   if(!pan.drag&&Math.abs(dy)>Math.abs(dx)){pan=null;suppress=true;return}
@@ -78,7 +80,7 @@ export default function OneDrive(props){
   const p=pan;pan=null;
   if(p.drag){
    suppress=true;
-   if(e.type==='pointerup'&&Math.abs(p.dx)>=65){moveTo(wrap(pane()+(p.dx<0?1:-1)),p.painted);return}
+   if(e.type==='pointerup'&&(Math.abs(p.dx)>=65||flicked(e,p.dx,releaseVelocity(p.samples,e.timeStamp)/scale()))){moveTo(wrap(pane()+(p.dx<0?1:-1)),p.painted);return}
    const restore=el=>{const start=el.style.translate;el.style.translate='';return el.animate([{translate:start},{translate:'0 0'}],{duration:165,easing:'ease-out'})};
    animations.push(restore(body),restore(head));
   }else if(e.type==='pointerup'&&e.pointerType==='touch'&&p.button){

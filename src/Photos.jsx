@@ -1,6 +1,7 @@
 import {createSignal,onSettled,Show} from 'solid-js';
 import {attachControlContact} from './control-contact.js';
 import {attachWheelSwipe} from './trackpad.js';
+import {flicked,releaseVelocity,trackMovement} from './release-velocity.js';
 import {interpolateSample,prefersReducedMotion} from './motion-math.js';
 import {photoUrl,emptyPictures as empty} from './data.js';
 import {photos as library,chooserPhotos,backgroundPhotos} from './photo-library.js';
@@ -61,10 +62,11 @@ export default function Photos(props){
  function schedule(){if(frame===undefined)frame=requestAnimationFrame(tick)}
  function down(e){
   if(inAlbum()||e.button||e.isPrimary===false)return;
-  blockClick=false;pan={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.pointerType==='touch'?e.target.closest('.photo-album,.photo-learn'):null};
+  blockClick=false;pan={id:e.pointerId,x:e.clientX,y:e.clientY,samples:[{x:e.clientX,time:e.timeStamp}],button:e.pointerType==='touch'?e.target.closest('.photo-album,.photo-learn'):null};
  }
  function move(e){
   if(e.pointerId!==pan?.id)return;
+  trackMovement(pan.samples,e.clientX,e.timeStamp);
   const dx=(e.clientX-pan.x)/scale(),dy=(e.clientY-pan.y)/scale();
   if(!pan.active){
    if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){pan=null;return}
@@ -84,7 +86,7 @@ export default function Photos(props){
    return;
   }
   blockClick=true;
-  const dir=e.type==='pointercancel'||Math.abs(state.dx)<67?0:-Math.sign(state.dx);
+  const dir=e.type==='pointercancel'||Math.abs(state.dx)<67&&!flicked(e,state.dx,releaseVelocity(state.samples,e.timeStamp)/scale())?0:-Math.sign(state.dx);
   release={...state,dir,at:e.timeStamp,duration:dir?520:165};
   setPose({from:state.from,head:pose()?.head||0,body:state.painted});
   if(dir)choosePivot(wrap(state.from+dir));

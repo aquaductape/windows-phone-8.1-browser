@@ -2,6 +2,7 @@ import { createEffect, onSettled, untrack } from 'solid-js';
 import { attachSpring } from './spring.js';
 import { homePanAxis,homePanSlop } from './home-gesture.js';
 import { attachWheelSwipe } from './trackpad.js';
+import { flicked,releaseVelocity,trackMovement } from './release-velocity.js';
 import './home-pager.css';
 
 // Remaining distance sampled from the supplied 30 fps recording after release.
@@ -117,13 +118,15 @@ export default function HomePager(props) {
     function down(event) {
       if(props.disabled)return;
       if (event.button !== 0 || event.isPrimary === false || event.target.closest('input,textarea,select,[data-native-scroll]')) return;
-      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, appList: appsPane.contains(event.target), active: false };
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, appList: appsPane.contains(event.target), active: false,
+        samples: [{x: event.clientX, time: event.timeStamp}] };
     }
     function move(event) {
       if (gesture?.id !== event.pointerId) return;
       if (props.disabled || event.pointerType === 'mouse' && !(event.buttons & 1)) {cancel(event); return;}
       const dx = event.clientX - gesture.x;
       const dy = event.clientY - gesture.y;
+      trackMovement(gesture.samples, event.clientX, event.timeStamp);
       // Native Start still recognizes a held tile after 24 px of slow drift.
       // Consume the claim distance so crossing it never jumps the two panes.
       const slop = homePanSlop(width,gesture.appList);
@@ -148,15 +151,18 @@ export default function HomePager(props) {
     }
     function up(event) {
       if (gesture?.id !== event.pointerId) return;
-      const drag = clearGesture();
-      if (!drag.active) return;
+      const drag = clearGesture(), dx = event.clientX - drag.x, ratio = width / 480;
+      const flick = event.type === 'pointerup' && Math.abs(dx) > Math.abs(event.clientY - drag.y) * 1.4
+        && flicked(event, dx / ratio, releaseVelocity(drag.samples, event.timeStamp) / ratio) ? dx < 0 ? 'apps' : 'start' : null;
+      // A flick can lift before it travels far enough to claim the pager.
+      if (!drag.active && (!flick || flick === desired)) return;
       event.preventDefault();
       event.stopPropagation();
       suppressUntil = performance.now() + 400;
-      // All seven native paths agree with a halfway decision. In particular,
+      // All seven native mouse paths agree with a halfway decision. In particular,
       // the 172 px canceled return ends with a fast 2 px pointer packet: that
       // packet must not be treated as an independent flick of the whole page.
-      const page = drag.origin - (event.clientX - drag.x) > width / 2 ? 'apps' : 'start';
+      const page = flick || drag.origin - dx > width / 2 ? flick || 'apps' : 'start';
       snap(page);
     }
     function cancel(event) {

@@ -2,6 +2,7 @@ import {For,Show,Switch,Match,createSignal,onSettled} from 'solid-js';
 import Icon,{appCommand} from './Icon.jsx';
 import {attachControlContact} from './control-contact.js';
 import {attachWheelSwipe} from './trackpad.js';
+import {flicked} from './release-velocity.js';
 import {emptyPictures} from './data.js';
 import './messaging.css';
 
@@ -54,7 +55,7 @@ export function PictureChooser(props){
  const labels=['all','albums','favorites'];
  let root,start;
  onSettled(()=>attachWheelSwipe(root,{disabled:()=>!!props.video,onEnd(t,v,d){if(d)setPivot(p=>(p+(d>0?1:2))%3)}}));
- return <section class="message-picture" ref={el=>{root=el}} onPointerDown={e=>{start=e.clientX}} onPointerUp={e=>{if(!props.video&&Math.abs(e.clientX-start)>70)setPivot((pivot()+(e.clientX<start?1:2))%3)}}>
+ return <section class="message-picture" ref={el=>{root=el}} onPointerDown={e=>{start=e}} onPointerUp={e=>{const dx=e.clientX-start?.clientX,native=dx*480/root.clientWidth;if(!props.video&&(Math.abs(dx)>70||flicked(e,native,native/(e.timeStamp-start?.timeStamp))))setPivot((pivot()+(dx<0?1:2))%3)}}>
   <header>{props.video?'CHOOSE VIDEO':'CHOOSE PICTURE'}</header><nav><For each={props.video?['all']:labels}>{(_,i)=><button class={{selected:i()===0}} onClick={()=>setPivot((pivot()+i())%3)}>{labels[(pivot()+i())%3]}</button>}</For></nav>
   <Show when={pivot()===0}><p>{emptyPictures}</p></Show>
   <Show when={!props.video}><footer><button class="picture-camera" aria-label="camera" onClick={()=>props.open('camera')}><Icon name="camera"/></button><span aria-hidden="true"/></footer></Show>
