@@ -69,6 +69,7 @@ export default function AppList(props) {
  const entries=createMemo(()=>nativeApps.filter(app=>!searching()||app[1].toLocaleLowerCase().includes(query())));
  const available=createMemo(()=>new Set(nativeApps.map(app=>app[1][0].toLocaleLowerCase())));
  const rows=createMemo(()=>{let previous='';return entries().flatMap(app=>{const letter=app[1][0].toLocaleLowerCase(),header=!searching()&&previous!==letter;previous=letter;return header?[{letter},{app}]:[{app}]})});
+ const groups=createMemo(()=>{const list=[];for(const row of rows()){if(row.letter||!list.length)list.push({letter:row.letter,apps:[]});if(row.app)list.at(-1).apps.push(row.app)}return list});
  function showBar(delay=650){
   if(!indicator||jumping()||frozen)return;
   const ratio=root.clientWidth/480,height=Math.min(scroller.clientHeight,195*ratio);
@@ -108,9 +109,10 @@ export default function AppList(props) {
  function pin(id){closeContext(true);props.onPin?.(id)}
  function finishJump(letter){
   if(jumping()?.phase==='closing')return;
-  const marker=letter?root.querySelector(`[data-letter="${letter}"]`):null;
+  const marker=letter?root.querySelector(`[data-group="${letter}"]`):null;
   detach?.stop();
-  // A native letter jump aligns the group to y33, directly under the32px tray.
+  // A native letter jump aligns the group to y33, directly under the32px tray. Measure the
+  // group, since its sticky letter reports the pinned position.
   scroller.scrollTop=marker?marker.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-root.clientWidth/480:restoreScroll;
   setJumping({phase:'closing'});clearTimeout(timer);timer=setTimeout(()=>setJumping(null),22*1000/30);
  }
@@ -158,7 +160,10 @@ export default function AppList(props) {
    <i class="native-app-scroll-indicator" ref={el=>{indicator=el}} aria-hidden="true"/>
   </div>
   <div class="native-app-column" ref={el=>{column=el}} inert={jumping()?.phase==='open'}>
-   {rows().map(row=>row.letter?<button class="native-app-letter" data-list-item data-letter={row.letter} aria-label={`Jump to ${row.letter.toUpperCase()}`} onClick={openLetters}>{row.letter}</button>:<AppRow app={row.app} listItem onOpen={launch} onContext={contextMenu} onPress={(event,app)=>hold?.begin(event,{app,element:event.currentTarget})}/>)}
+   {groups().map(group=><div class="native-app-group" data-group={group.letter}>
+    {group.letter&&<div class="native-app-heading"><button class="native-app-letter" data-list-item data-letter={group.letter} aria-label={`Jump to ${group.letter.toUpperCase()}`} onClick={openLetters}>{group.letter}</button></div>}
+    {group.apps.map(app=><AppRow app={app} listItem onOpen={launch} onContext={contextMenu} onPress={(event,app)=>hold?.begin(event,{app,element:event.currentTarget})}/>)}
+   </div>)}
    <Show when={!entries().length}><p class="native-app-no-results">No results</p></Show>
   </div>
   <Show when={jumping()}><For each={[jumping()]}>{state=><Portal mount={root.closest('.display')}><JumpOverlay phase={state.phase} frame={state.frame} clock={time()} available={available()} onChoose={finishJump}/></Portal>}</For></Show>

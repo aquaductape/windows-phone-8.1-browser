@@ -9,7 +9,11 @@
 .native-app-column{margin-left:17.916667cqw;transform-origin:0 0;will-change:transform}
 .native-apps[data-more-tiles=true] .native-app-column{margin-left:18.125cqw}
 .native-app-item,.native-app-letter{height:var(--app-size);min-height:var(--app-size);margin-bottom:2.5cqw}
-.native-app-letter{display:block;width:var(--app-size);padding:0 0 0 1.25cqw;border:.625cqw solid var(--accent,#3e65ff);background:var(--shell-bg,#000);color:var(--accent,#3e65ff);font-size:var(--app-letter);font-weight:300;line-height:calc(var(--app-size) - 1.25cqw);text-align:left;transform-origin:0 50%}
+/* The current letter pins at y33 in an opaque band that cuts rows off at y106; the next group pushes it out. */
+.native-app-group{display:flow-root}
+.native-app-heading{display:flow-root;position:sticky;top:.208333cqw;z-index:1;background:var(--shell-bg,#000);box-shadow:0 -.208333cqw var(--shell-bg,#000);margin-bottom:.208333cqw}
+.native-app-letter{display:block;width:var(--app-size);padding:0 0 0 1.041667cqw;border:.625cqw solid var(--accent,#3e65ff);background:var(--shell-bg,#000);color:var(--accent,#3e65ff);font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:var(--app-letter);font-weight:350;line-height:calc(var(--app-size) - 1.25cqw);text-align:left;transform-origin:0 50%}
+.native-app-heading>.native-app-letter{margin-bottom:2.291667cqw}
 .native-app-letter:active{opacity:1}
 .native-app-item{display:flex;align-items:center;gap:var(--app-gap);width:100%;text-align:left;font-size:6.666667cqw;font-weight:300;line-height:1;white-space:nowrap;overflow:hidden}
 .native-app-tile{display:block;flex:none;width:var(--app-size);height:var(--app-size);background:var(--accent,#3e65ff)}

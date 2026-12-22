@@ -34,7 +34,7 @@ test('compact Apps retain native52px icons,64px pitch and32px label ink; Off res
  await boot(page);await theme(page);await page.getByRole('switch',{name:'Show more Tiles',exact:true}).click();
  await hardware(page,'Start').click();await settled(page);await apps(page);
  await expect(page.locator('.native-apps')).toHaveAttribute('data-more-tiles','true');
- const rows=page.locator('.native-app-column>button');
+ const rows=page.locator('.native-app-column button');
  for(let i=0;i<11;i++){
   const row=rows.nth(i),box=await row.boundingBox();near(box.x,native.compactApps.left,`row${i} x`);near(box.y,57+i*64,`row${i} y`);near(box.height,52,`row${i} height`);
   const icon=row.locator('.native-app-tile');if(await icon.count()){const b=await icon.boundingBox();near(b.width,52,`row${i} icon`);near((await row.locator('.native-app-name').boundingBox()).x,154,`row${i} label`)}else near(box.width,52,`row${i} letter`);

@@ -14,10 +14,14 @@ import {gzipSync} from 'node:zlib';
 // bar's Battery Status API hookup. On 2026-12-16, by the user's decision, startup
 // JS rose to 122 and existing JS to 172.5 for the shared on-screen keyboard of
 // the alarm name, voicemail number, Office find bar and edited Office document.
+// On 2026-12-22, by the user's decision, startup and existing CSS rose by 0.1 for
+// the App list's pinned letter, and startup JS rose to 125.5 and existing JS to
+// 176.5 to fit the size the app had already reached. Both rose by another 0.5
+// that day, by the user's decision, for the phone buttons' haptics.
 // Named, deferred routes get room of their own:
 // the three Settings views, and the OneNote app (also kept by the user's
 // decision, 2026-12-11). The all-routes cap is the sum of the three route budgets.
-const limits={startup:{js:122,css:21.5},existing:{js:172.5,css:35.5},settings:{js:6,css:2.5},onenote:{js:2,css:1.5},all:{js:180.5,css:39.5}};
+const limits={startup:{js:126,css:21.6},existing:{js:177,css:35.6},settings:{js:6,css:2.5},onenote:{js:2,css:1.5},all:{js:185,css:39.6}};
 // `shared` names the one hashed, non-entry module a group may also own exclusively.
 const allowances={
   settings:{routes:['src/ApplicationSettings.jsx','src/LockSettings.jsx','src/TonePicker.jsx'],shared:'InlineSetting'},

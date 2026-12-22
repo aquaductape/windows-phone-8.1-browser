@@ -30,7 +30,7 @@ export function attachSettingsSwitches(root){
   const button=event.target.closest('.setting-switch');
   if(!button||event.button||event.isPrimary===false||drag)return;
   finish();
-  blockClick=null;
+  blockClick=false;
   const checked=button.getAttribute('aria-checked')==='true',bounds=button.getBoundingClientRect();
   const travel=button.offsetWidth-button.firstElementChild.offsetWidth;
   drag={button,id:event.pointerId,start:event.clientX,position:checked?travel:0,checked,travel,scale:bounds.width/button.offsetWidth,threshold:20*bounds.width/89,active:false,points:[]};
@@ -60,7 +60,7 @@ export function attachSettingsSwitches(root){
   drag=null;
   if(button.hasPointerCapture(id))button.releasePointerCapture(id);
   if(event.type!=='pointerup'){finish();clear(button);return}
-  blockClick=button;
+  blockClick=true;
   const next=active?(checked?position>travel*2/3:position>=travel/3):!checked;
   if(active){
    settling={...state,next,at:event.timeStamp+35};schedule();
@@ -68,8 +68,9 @@ export function attachSettingsSwitches(root){
  }
  function click(event){
   if(!event.detail)return;
-  if(blockClick?.contains(event.target)){event.preventDefault();event.stopImmediatePropagation()}
-  blockClick=null;
+  // Toggling can replace the switch, and a touch click then lands on the new element.
+  if(blockClick&&event.target.closest('.setting-switch')){event.preventDefault();event.stopImmediatePropagation()}
+  blockClick=false;
  }
  root.addEventListener('pointerdown',down,true);root.addEventListener('pointermove',move,true);
  root.addEventListener('click',click,true);

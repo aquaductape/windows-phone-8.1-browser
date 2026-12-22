@@ -36,7 +36,7 @@ export const appLaunchBlack=name=>name==='calculator'?90.2988:116.6667;
 export function playAppListLaunch(label,options={}){
  const root=options.root||document.querySelector('.page-apps');
  const sequence=[0,appLaunchDuration,{rows:appLaunchSample},1000];
- const cancel=playNativeSequence(sequence,()=>'.native-app-column>[data-list-item],.native-app-search-button,.native-app-search-input',{
+ const cancel=playNativeSequence(sequence,()=>'.native-app-column [data-list-item],.native-app-search-button,.native-app-search-input',{
   ...options,root,
   prepare(planes,{screen,scale}){
    for(const plane of planes){
@@ -73,7 +73,7 @@ export const appListEntryDuration=166.7+13.9*16;
 
 export function playAppListEntry(options={}){
  const root=options.root||document.querySelector('.page-apps');
- const entry=playNativeSequence([0,appListEntryDuration,{rows:appListEntrySample},1000],()=>'.native-app-column>[data-list-item],.native-app-search-button,.native-app-search-input',{
+ const entry=playNativeSequence([0,appListEntryDuration,{rows:appListEntrySample},1000],()=>'.native-app-column [data-list-item],.native-app-search-button,.native-app-search-input',{
   ...options,root,
   prepare(planes,{screen,scale}){
    for(const plane of planes)plane.slot=plane.element.hasAttribute('data-list-item')?Math.max(0,Math.min(10,Math.round(((plane.box.top-screen.top)/scale-57)/74))):0;

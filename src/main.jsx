@@ -635,12 +635,29 @@ function App(){
       <ActionCenter onReady={api=>{actionCenterApi=api}} onOpenChange={setQuick} toggles={toggles()} toggle={toggle} onSettings={event=>{if(!pendingSettings)open('settings',undefined,false,{startedAt:event?.timeStamp})}} onQuickSetting={key=>key==='wifi'?open('wifi-settings'):key==='camera'?open('camera'):toggle(key)}/>
       <Show when={recents()}><TaskSwitcher tasks={recentTasks()} onClose={closeTask} onSelect={resumeTask}/></Show>
     </div>
-    <nav class="hardware" aria-label="Physical phone buttons">
+    <nav class="hardware" aria-label="Physical phone buttons" onPointerDown={buttonHaptic} ref={switchHaptics}>
       <button aria-label="Back" title="Back · hold for recent apps" onPointerDown={()=>{held=false;longPress=setTimeout(()=>{held=true;showRecents()},580)}} onPointerUp={()=>clearTimeout(longPress)} onPointerLeave={()=>clearTimeout(longPress)} onPointerCancel={()=>clearTimeout(longPress)} onClick={event=>{if(!held)back(event)}}><img class="hardware-glyph" src="/native/hardware-back.svg" alt=""/></button>
       <button aria-label="Start" title="Start" onClick={start}><img class="hardware-glyph" src="/native/hardware-start.svg" alt=""/></button>
       <button aria-label="Search" title="Bing search" onClick={()=>launch('search')}><img class="hardware-glyph" src="/native/hardware-search.svg" alt=""/></button>
     </nav>
   </main>;
+}
+// The phone's own shell buzzes when Back, Start or Search is pressed (SYSTEM\TOUCH\BUTTONS
+// Vibrate/Duration, 0-200 ms). Each maker sets the length, so 30 ms is our choice. Browsers
+// without vibration, and presses before the page's first activation, stay silent.
+function buttonHaptic(event){
+  if(event.target.closest('button')&&navigator.userActivation?.hasBeenActive)navigator.vibrate?.(30);
+}
+// iPhones lack navigator.vibrate, but Safari ticks when a finger toggles a native switch. A clear
+// label over each button forwards the tap to a hidden one (technique: github.com/tijnjh/ios-haptics).
+// The tick comes on release. The switch's own click must not reach the button a second time.
+function switchHaptics(nav){
+  if(navigator.vibrate||!('switch' in HTMLInputElement.prototype))return;
+  for(const button of nav.children){
+    button.style.position='relative';
+    button.innerHTML+='<label aria-hidden="true" style="position:absolute;inset:0"><input type="checkbox" switch style="position:absolute;visibility:hidden">';
+  }
+  nav.addEventListener('click',event=>{if(event.target.type==='checkbox')event.stopPropagation()},true);
 }
 render(()=><App/>,document.getElementById('root'));
 
