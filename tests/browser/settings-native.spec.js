@@ -39,7 +39,7 @@ test('Settings pivots preserve each list and release a horizontal swipe without 
  await boot(page,'/?inspect=settings');
  const list=page.locator('.settings-native-list'), scroll=page.locator('.native-settings-scroll');
  await expect(list.getByRole('button',{name:'cellular+SIM Fake GSM Network'})).toBeAttached();
- await expect(list.locator('button').last()).toHaveText('navigation baralways dark');
+ await expect(list.locator('button').last()).toHaveText('browsersettings for browser recreation');
  await page.mouse.move(408,410);await page.mouse.down();await page.mouse.move(62,410,{steps:14});await page.mouse.up();
  await expect(list.locator('button').first()).toHaveText('Cortana');
  await expect(list.locator('button')).toHaveCount(11);

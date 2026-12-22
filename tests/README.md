@@ -18,11 +18,11 @@ Each Playwright invocation starts and stops its own Vite server. The default use
 
 | Scope | JavaScript, KiB gzip | CSS, KiB gzip |
 | --- | ---: | ---: |
-| Cold Start | 126 | 21.6 |
-| Existing routes and everything outside the named deferred routes | 177 | 35.6 |
+| Cold Start | 127.5 | 21.9 |
+| Existing routes and everything outside the named deferred routes | 178.5 | 35.9 |
 | Three deferred Settings views combined | 6 | 2.5 |
 | Deferred OneNote app | 2 | 1.5 |
-| All routes combined | 185 | 39.6 |
+| All routes combined | 186.5 | 39.9 |
 
 The checker charges only the manifest entries for `ApplicationSettings.jsx`, `LockSettings.jsx`, `TonePicker.jsx`, and their exclusively shared `InlineSetting` control to the Settings allowance, and only the `OneNote.jsx` entry to the OneNote allowance. Startup files, assets shared with other apps, unrecognized chunks and files outside the manifest stay in the existing group. Non-code assets are counted in each group's other bytes; no group excludes them from the reported build size.
 

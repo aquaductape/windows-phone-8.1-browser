@@ -16,7 +16,9 @@ export const systemRows = [
   ['USB','not connected'],['date+time','(UTC-08:00) Pacific Time (US & Canada)'],['keyboard','English'],
   ['language','English (United States)'],['region','United States, English (United States)'],
   ['feedback','disabled'],['speech','English (United States)'],['ease of access','text size, high contrast, and more'],
-  ['phone update','get software updates'],['about','Windows Phone','settings-about'],['navigation bar','always dark']
+  ['phone update','get software updates'],['about','Windows Phone','settings-about'],['navigation bar','always dark'],
+  // Not a phone setting: the page this recreation runs in.
+  ['browser','settings for browser recreation','browser-settings']
 ];
 
 export const applicationRows = ['Cortana','Internet Explorer','maps','messaging','Office','people','phone','photos+camera','search','store','wallet'];
