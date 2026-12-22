@@ -271,10 +271,9 @@ export default function Calendar(props){
   function panToField(){
     const field=activeField,board=root?.querySelector('.calendar-keyboard');if(!field?.isConnected||!board)return;
     field.scrollIntoView({block:'nearest'});
-    const rect=field.getBoundingClientRect(),origin=root.closest('.display').getBoundingClientRect().top;
-    // Native 1f179c51/ba0e47ba (today) clear the keyboard by 15px; cac15f5c (another day) pulls a single-line field to 12px from the top.
-    const single=field.tagName==='INPUT'&&draft().date!==key(today);
-    setPanned(Math.max(0,single?(rect.top-origin)/scale()-12:(rect.bottom-board.getBoundingClientRect().top+15*scale())/scale()));
+    // Clear the keyboard by 15px and move no further (native 1f179c51/ba0e47ba). On another day the phone pulls the field to
+    // 12px from the top (cac15f5c), which hides it under the status bar, so that is deliberately not reproduced.
+    setPanned(Math.max(0,(field.getBoundingClientRect().bottom-board.getBoundingClientRect().top)/scale()+15));
   }
   function commit(from,to,text){if(!activeField?.isConnected)return;activeField.setRangeText(text,from,to,'end');activeField.dispatchEvent(new Event('input',{bubbles:true}));setFieldValue(activeField.value);setCaret(activeField.selectionStart)}
   function edit(key){if(!activeField)return;if(key==='Enter')return closeKeyboard();let a=activeField.selectionStart,b=activeField.selectionEnd;if(key==='Backspace'&&a===b)a=Math.max(0,a-(Array.from(activeField.value.slice(0,a)).at(-1)?.length||0));commit(a,b,key==='Backspace'?'':key==='Space'?' ':key)}

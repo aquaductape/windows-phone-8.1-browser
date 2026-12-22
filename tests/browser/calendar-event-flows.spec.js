@@ -12,11 +12,11 @@ test('tapping outside the text fields hides the keyboard (native ba0e47ba contac
   await page.mouse.click(350,288);
   await expect(page.getByRole('region',{name:'On-screen keyboard'})).toHaveCount(0);
   await expect(page.getByLabel('Location')).not.toBeFocused();
-  // Focus pans the page, header included, when the date is not today (native cac15f5c f716) ...
+  // Another day must not pull the field under the status bar: Subject already clears the keyboard, so the page stays put.
   await button(page,'Date').click();await page.getByRole('button',{name:'Day',exact:true}).focus();await page.keyboard.press('ArrowDown');await button(page,'done').click();
   await page.getByLabel('Subject').click();await page.waitForTimeout(500);
-  expect((await page.getByLabel('Subject').boundingBox()).y).toBeCloseTo(12,0);
-  await expect(page.locator('.calendar-form-page h1')).not.toBeInViewport();
+  expect((await page.getByLabel('Subject').boundingBox()).y).toBeCloseTo(148,0);
+  await expect(page.locator('.calendar-form-page h1')).toBeInViewport();
 });
 
 test('a saved timed event moves the week to its day and lists time, title and length',async({page})=>{
