@@ -1,4 +1,5 @@
 import {test,expect,boot,navigationButton} from './phone.js';
+import {readScreenshot} from './png-ink.js';
 
 // The tray battery follows the Battery Status API with the original UIXMobileAssets480x800 SYSTRAY.BATTERY glyphs:
 // battery-0..11 unplugged (11 = full), battery-c1..c10 charging, and the emulator's full-on-power glyph ("battery").
@@ -36,6 +37,20 @@ test('without the Battery Status API the tray keeps the full-on-power glyph and 
  await expect(page.locator('.status-right img[data-id=battery]')).toHaveAttribute('src','/native/icons/battery.svg');
  await page.getByRole('button',{name:'Open action center',exact:true}).click();
  await expect(page.locator('.ac-percentage')).toHaveText('100%');
+});
+
+test('the navigation bar icons sit where a Lumia 735 draws them, with buttons reaching the screen edges',async({page})=>{
+ await boot(page);
+ // Its 720 px wide screenshot, scaled to 480: ink centres at x102, 241 and 380.
+ const image=readScreenshot(await page.screenshot()),centres=[];
+ for(const [from,to] of [[0,160],[160,320],[320,480]]){
+  let left=to,right=from;
+  for(let y=804;y<850;y++)for(let x=from;x<to;x++)if(image.pixels[(y*image.width+x)*image.channels]>90){left=Math.min(left,x);right=Math.max(right,x)}
+  centres.push((left+right+1)/2);
+ }
+ [102,241,380].forEach((x,i)=>expect(Math.abs(centres[i]-x),`${centres}`).toBeLessThanOrEqual(1));
+ const at=x=>page.evaluate(x=>document.elementFromPoint(x,826).closest('button')?.getAttribute('aria-label'),x);
+ expect([await at(2),await at(240),await at(477)]).toEqual(['Back','Start','Search']);
 });
 
 test('the navigation bar buttons draw vector glyphs',async({page})=>{
