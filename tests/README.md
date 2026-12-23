@@ -10,6 +10,8 @@ Install dependencies with `npm ci` and Chromium with `npx playwright install chr
 | `npm run test:browser -- tests/browser/app-context.spec.js` | One browser spec |
 | `npm run test:mcp` | The emulator connector, after installing its dependencies with `npm ci --prefix tools/windows-phone-mcp`. Live emulator tests are opt-in. |
 
+Browser tests open a 480×853 page: the emulator's 480×800 display above the 53 px navigation bar. Emulator replays use an 884 px tall page, where the runner stretches the bar to 84 px so recorded Back and Start presses land on its buttons.
+
 Each Playwright invocation starts and stops its own Vite server. The default uses port 5187 with failure screenshots and traces in `test-results/` and an HTML report in `playwright-report/`. Set a distinct `WINDOWS_PHONE_TEST_PORT` for each concurrent run to isolate servers and output directories. In PowerShell, use `npm.cmd` and `npx.cmd` if script execution is restricted.
 
 ## Download budgets

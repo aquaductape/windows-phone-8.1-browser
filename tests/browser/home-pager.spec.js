@@ -65,7 +65,7 @@ for (const interruption of ['resize', 'reduced motion']) {
     await boot(page);
     await dragTowardApps(page);
     await page.mouse.up();
-    if (interruption === 'resize') await page.setViewportSize({width: 420, height: 884});
+    if (interruption === 'resize') await page.setViewportSize({width: 420, height: 853});
     else await page.emulateMedia({reducedMotion: 'reduce'});
 
     await expect(pane(page, 'apps')).toHaveAttribute('aria-hidden', 'false');

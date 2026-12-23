@@ -66,7 +66,7 @@
 @font-face{font-family:'Segoe WP';src:url('/fonts/segoe-wp-semibold.woff2') format('woff2');font-weight:600 900;font-display:swap}
 @font-face{font-family:'Segoe WP Semilight';src:url('/fonts/segoe-wp-semilight.woff2') format('woff2');font-weight:350;font-display:swap}
 :root{font-family:'Segoe WP','Segoe UI',sans-serif}
-.navigation-bar-glyph{width:var(--navigation-bar-glyph,11.25cqw);height:var(--navigation-bar-glyph,11.25cqw);object-fit:contain}
+.navigation-bar-glyph{width:var(--navigation-bar-row);height:var(--navigation-bar-row);object-fit:contain}
 .account-app-icon{width:24cqw;height:24cqw;object-fit:contain}
 .native-recipient{display:flex;align-items:center;gap:1.6cqw;height:13.333333cqw;border-bottom:1px solid #fff;margin-top:0;font-size:5cqw}
 .native-recipient .text-input{background:#000;color:#fff;padding:0;height:10cqw;font-size:5cqw}

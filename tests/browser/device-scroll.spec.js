@@ -2,21 +2,21 @@ import {test, expect, boot, topEdgeWheel} from './phone.js';
 
 for (const width of [393, 480, 1280]) {
   test(`desktop spring operates at ${width}px and the navigation bar stays at the viewport bottom`, async ({page}) => {
-    await page.setViewportSize({width, height: 884});
+    await page.setViewportSize({width, height: 853});
     await boot(page);
     const pull = await topEdgeWheel(page);
     expect(pull.prevented).toBe(true);
     expect(Number.parseFloat(pull.translate.split(' ')[1])).toBeGreaterThan(0);
     await expect(page.locator('.home-pane-start>.scroll-surface')).toHaveCSS('translate', 'none');
     const bar = await page.getByRole('navigation', {name: 'Navigation bar'}).boundingBox();
-    expect(bar.y + bar.height).toBeCloseTo(884, 0);
+    expect(bar.y + bar.height).toBeCloseTo(853, 0);
   });
 }
 
 test('short viewports give space back to the display while keeping the navigation bar buttons tappable',async({page})=>{
   await boot(page);
   const bar=page.getByRole('navigation',{name:'Navigation bar'});
-  for(const [width,height,row] of [[480,680,84],[480,679,60],[393,640,49.125],[844,390,44],[480,680,84]]){
+  for(const [width,height,row] of [[480,853,53],[480,500,45],[393,640,44],[844,390,44],[480,853,53]]){
     await page.setViewportSize({width,height});
     const bounds=await bar.boundingBox();
     expect(bounds.height).toBeCloseTo(row,1);
@@ -25,7 +25,7 @@ test('short viewports give space back to the display while keeping the navigatio
     for(const button of await bar.getByRole('button').all()){
       const target=await button.boundingBox(),icon=await button.locator('img').boundingBox();
       expect(target.height).toBeGreaterThanOrEqual(44);
-      expect(icon.width).toBeCloseTo(row*54/84,1);
+      expect(icon.width).toBeCloseTo(row,1);
       expect(icon.y+icon.height/2).toBeCloseTo(target.y+target.height/2,1);
       await expect(button).toBeInViewport({ratio:1});
     }

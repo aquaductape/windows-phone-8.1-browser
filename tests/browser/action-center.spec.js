@@ -136,7 +136,7 @@ test('releasing a short pull restores the underlying screen continuously',async(
 });
 
 test('a touch can claim the edge above a full-screen, scrollable app',async({browser,baseURL})=>{
- const context=await browser.newContext({baseURL,viewport:{width:480,height:884},hasTouch:true,isMobile:true});
+ const context=await browser.newContext({baseURL,viewport:{width:480,height:853},hasTouch:true,isMobile:true});
  try{
   const page=await context.newPage();
   await boot(page);await launch(page,'Office','.native-office');

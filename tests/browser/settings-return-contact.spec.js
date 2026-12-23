@@ -23,7 +23,7 @@ test('the first touch after flinging Applications opens photos+camera exactly on
  await expect(photos).toBeVisible();await expect(root.getByRole('button',{name:'system',exact:true})).toBeVisible();
 });
 
-for(const height of [884,1254])test(`Settings rows still tilt after two Back returns at viewport height ${height}`,async({page},info)=>{
+for(const height of [853,1223])test(`Settings rows still tilt after two Back returns at viewport height ${height}`,async({page},info)=>{
  await page.setViewportSize({width:480,height});
  await boot(page);await page.getByRole('button',{name:'Open action center'}).click();
  await page.getByRole('button',{name:'ALL SETTINGS'}).click();

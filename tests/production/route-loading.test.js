@@ -14,7 +14,7 @@ test('cold Start defers app and Settings code and styles; opening each route fet
   const browser=await chromium.launch();
   const server=await preview({configFile:false,logLevel:'silent',build:{outDir:dist},preview:{host:'127.0.0.1',port:0,strictPort:true}});
   try{
-    const page=await browser.newPage({baseURL:'http://127.0.0.1:'+server.httpServer.address().port,viewport:{width:480,height:884}});
+    const page=await browser.newPage({baseURL:'http://127.0.0.1:'+server.httpServer.address().port,viewport:{width:480,height:853}});
     const requests=[],errors=[];
     page.on('request',r=>requests.push(new URL(r.url()).pathname));
     page.on('pageerror',e=>errors.push(e.message));

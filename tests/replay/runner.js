@@ -79,6 +79,9 @@ export async function replayRecording(page,fixture,{outputDir,nativeDir,setup,si
   },{capture:true,passive:true});
  });
  await page.goto('/');
+ // Recorded Back and Start presses land on the emulator skin's buttons, in a taller area than the phone's own bar.
+ // Give the bar everything below the native 800 px display: 84 px in the 884 px replay viewport.
+ await page.evaluate(()=>document.documentElement.style.setProperty('--navigation-bar-row',`${innerHeight-800}px`));
  await page.evaluate(()=>document.fonts.ready);
  await page.locator('.native-start-phone').waitFor();
  const reconstructedSetup=setup?await setup(page,fixture):null;

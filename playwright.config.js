@@ -18,7 +18,8 @@ export default defineConfig({
   use: {
     ...devices['Desktop Chrome'],
     baseURL,
-    viewport: {width: 480, height: 884},
+    // The emulator's 480x800 display above the 53 px navigation bar.
+    viewport: {width: 480, height: 853},
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure'
   },

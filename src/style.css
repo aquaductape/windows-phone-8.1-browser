@@ -18,7 +18,7 @@
 .phone,.navigation-bar{-webkit-user-select:none;user-select:none}
 .phone :is(input,textarea,[contenteditable="true"]){-webkit-user-select:text;user-select:text}
 .phone img{-webkit-user-drag:none}
-:root{color:#fff;background:#101010;color-scheme:dark;font-synthesis:none;font-weight:400;--navigation-bar:84px;overscroll-behavior-x:none}
+:root{color:#fff;background:#101010;color-scheme:dark;font-synthesis:none;font-weight:400;--navigation-bar-row:clamp(44px,min(11.041667vw,9dvh),53px);--navigation-bar:calc(var(--navigation-bar-row) + env(safe-area-inset-bottom,0px));overscroll-behavior-x:none}
 *{box-sizing:border-box}body{margin:0;overscroll-behavior-x:none}button,input{font:inherit}button{color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #fff;outline-offset:-3px}input:focus-visible{outline:none}button:disabled{cursor:default}.icon{display:block;width:1em;height:1em;flex:none}p,h1,h2,h3{margin:0}button:active{opacity:.75}
 .phone{container-type:inline-size;position:relative;width:min(100%,480px);margin:0 auto;height:calc(100dvh - var(--navigation-bar));background:#000;overflow:hidden}.display{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden}.content{min-height:0;flex:1;display:flex;flex-direction:column;position:relative}.status-bar{background:#000;z-index:4;width:100%}.status-left,.status-right{display:flex;gap:3cqw}.status-left .icon{font-size:5.6cqw}.status-left .icon+.icon{font-size:4.2cqw}.status-right{gap:4.5cqw}.status-right .icon{font-size:7cqw}
 .scrollbox{flex:1;min-height:0;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y}.scrollbox::-webkit-scrollbar{display:none}.scroll-surface{min-height:100%;display:flex;flex-direction:column}.page{flex:1;min-width:0;transform-origin:0 50%;backface-visibility:hidden}.forward{animation:turnstile-in 350ms linear(0,.192,.349,.478,.583,.67,.741,.799,.846,.885,.916,.942,.964,.981,.995,1) both}.backward{animation:turnstile-back 350ms linear(0,.192,.349,.478,.583,.67,.741,.799,.846,.885,.916,.942,.964,.981,.995,1) both}
@@ -42,14 +42,7 @@
 
 
 @media(min-width:700px){.phone{border-inline:1px solid #252525}.navigation-bar{border-inline:1px solid #252525}}
-@media(max-width:480px){:root{--navigation-bar:calc(17.5vw + env(safe-area-inset-bottom,0px))}body{background:#000}}
-@media (height < 680px){
-  :root{
-    --navigation-bar-row:clamp(44px,min(12.5vw,9dvh),60px);
-    --navigation-bar:calc(var(--navigation-bar-row) + env(safe-area-inset-bottom,0px));
-    --navigation-bar-glyph:calc(var(--navigation-bar-row) * 9 / 14);
-  }
-}
+@media(max-width:480px){body{background:#000}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 

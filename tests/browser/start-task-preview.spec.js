@@ -44,7 +44,7 @@ test('a scrolled WVGA Start card freezes the actual People and Photos faces at t
 });
 
 test('a tall themed viewport keeps its palette, live tile phase, and visible app-list arrow in its Start card',async({page})=>{
-  await page.setViewportSize({width:480,height:1278});await boot(page);
+  await page.setViewportSize({width:480,height:1247});await boot(page);
   await page.getByRole('button',{name:'Open action center'}).click();await page.getByRole('button',{name:'ALL SETTINGS',exact:true}).click();
   await page.locator('.settings-native-list>button').filter({hasText:'start+theme'}).click();
   const field=label=>page.locator('.setting-field').filter({has:page.getByText(label,{exact:true})}).getByRole('button');

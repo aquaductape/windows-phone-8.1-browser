@@ -162,7 +162,7 @@ const clickAnimation=(locator,target,read)=>locator.evaluate(async(el,{target,re
   :a.effect.getKeyframes().map(k=>+(+k.opacity).toFixed(2));
 },{target,read});
 
-for(const height of [1173,1257])test(`a tall browser display keeps every Month row in place when a day opens (Sun 13 on 480x${height})`,async({page})=>{
+for(const height of [1142,1226])test(`a tall browser display keeps every Month row in place when a day opens (Sun 13 on 480x${height})`,async({page})=>{
  await page.setViewportSize({width:480,height});
  await open(page,new Date(2026,11,12,13,0),five);await view(page,'month');
  const rows=page.locator('.calendar-month-row');
@@ -172,7 +172,7 @@ for(const height of [1173,1257])test(`a tall browser display keeps every Month r
  expect(tall.slice(0,3)).toEqual([198,267,336]);
  // The open day's list follows the rows in the DOM; the last week must keep its bottom line (native collapsed grid, y543).
  expect(await rows.last().locator('button').first().evaluate(b=>getComputedStyle(b).borderBottomWidth)).toBe('1px');
- await page.setViewportSize({width:480,height:884});await page.waitForTimeout(500);
+ await page.setViewportSize({width:480,height:853});await page.waitForTimeout(500);
  expect((await tops(rows))[0],'the 800 px display needs the one-week scroll').toBe(129);
 });
 
