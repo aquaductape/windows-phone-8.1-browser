@@ -3,7 +3,8 @@ import {homePanAxis} from './home-gesture.js'
 import {contains} from './contact-tilt.js'
 import {themeOvershootPose,themeOvershootDuration,themeOvershootLimit,themePanLag,themeCoastRate,themeCoastDuration} from './theme-scroll-motion.js'
 import {createEdgeWheel,wheelAxis} from './trackpad.js'
-// Native rubber-banding stays in charge on Android and iOS.
+import {attachTouchEdge} from './touch-edge.js'
+// Android and iOS keep their own scrolling; touch-edge.js adds the stretch at its ends.
 const desktopMotion = '(prefers-reduced-motion: no-preference)'
 const nativeScrollOwners=new WeakSet()
 export const mobileDevice = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -13,7 +14,7 @@ const atEdge = (node, down) => down
   : node.scrollTop <= 1
 
 export function attachSpring(scroller, {nativeStart = false,momentum = false,touchPan = false,coast} = {}) {
-  if (mobileDevice || !scroller) return () => {}
+  if (!scroller) return () => {}
   if(nativeStart||momentum)nativeScrollOwners.add(scroller)
   const desktop = matchMedia(desktopMotion), edgeWheel = createEdgeWheel()
   let surface, originalTranslate, originalScale, originalOrigin, frame, drag,revision=0,coasting=false
@@ -301,7 +302,21 @@ export function attachSpring(scroller, {nativeStart = false,momentum = false,tou
     onBlur();reset();return false
   }
 
+  let detachEdge
+  function bindTouch(enabled) {
+    detachEdge?.()
+    detachEdge = enabled ? attachTouchEdge(scroller, {
+      offset: () => offset,
+      grab() { pullDistance = offset; releaseAt = Infinity; releaseOffset = undefined },
+      drag(delta) { if (canManipulate()) moveBy(delta) },
+      release() { releaseAt = performance.now() + (nativeStart ? 56 : 0); releaseOffset = undefined },
+      bounce(pixels) { if (canManipulate()) pull(pixels, false, 32) }
+    }) : undefined
+    if (!enabled) reset()
+  }
+
   function bind(enabled) {
+    if (mobileDevice) return bindTouch(enabled)
     if(touchPan)scroller.style.touchAction=enabled?'none':''
     const method = enabled ? 'addEventListener' : 'removeEventListener'
     scroller[method]('wheel', onWheel, { passive: false })

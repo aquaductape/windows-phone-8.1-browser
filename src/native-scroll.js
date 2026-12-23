@@ -1,4 +1,5 @@
 import {mobileDevice} from './spring.js';
+import {attachTouchEdge} from './touch-edge.js';
 import {homePanAxis} from './home-gesture.js';
 import {trackMovement,releaseVelocity} from './release-velocity.js';
 import {createEdgeWheel,wheelAxis} from './trackpad.js';
@@ -7,7 +8,7 @@ import {createEdgeWheel,wheelAxis} from './trackpad.js';
 const returnTail=[1,.90116,.6065,.39123,.24468,.11525,0];
 const tail=t=>{const f=Math.max(0,Math.min(6,t*.03)),i=Math.floor(f);return returnTail[i]+((returnTail[i+1]??0)-returnTail[i])*(f-i)};
 
-/** Mouse manipulation only; Android/iOS/iPadOS keep their native scrolling. */
+/** Mouse manipulation; Android/iOS/iPadOS keep their native scrolling and only stretch at its ends. */
 export function attachNativeScroll(scroller,options={}){
  const content=options.content||scroller.firstElementChild,edgeWheel=createEdgeWheel();
  let offset=0,scaleY=1,frame,drag,clickUntil=0,wheelTimer;
@@ -135,8 +136,10 @@ export function attachNativeScroll(scroller,options={}){
  const blur=()=>{if(drag)cancel({pointerId:drag.id})};
  // A drag can leave a panorama's small scrolling region before clearing its dead zone.
  const moveTarget=options.panorama?window:scroller, capture=!!options.panorama;
+ const detachEdge=mobileDevice&&!reduced.matches&&attachTouchEdge(scroller,{offset:()=>offset,grab:stop,release:spring,
+  drag(delta){stop();moveBy(delta)},bounce(pixels){stop();wheelPull(pixels);wheelTimer=setTimeout(spring,32)}});
  if(!mobileDevice){scroller.addEventListener('pointerdown',down);moveTarget.addEventListener('pointermove',move,{capture,passive:false});window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',cancel,true);window.addEventListener('blur',blur);scroller.addEventListener('lostpointercapture',cancel);scroller.addEventListener('wheel',wheel,{passive:false});scroller.addEventListener('click',click,true)}
- const detach=()=>{if(drag){const id=drag.id;drag=null;if(scroller.hasPointerCapture(id))scroller.releasePointerCapture(id);options.onDrag?.(false)}edgeWheel.reset();stop();scroller.removeEventListener('pointerdown',down);moveTarget.removeEventListener('pointermove',move,capture);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',cancel,true);window.removeEventListener('blur',blur);scroller.removeEventListener('lostpointercapture',cancel);scroller.removeEventListener('wheel',wheel);scroller.removeEventListener('click',click,true);content.style.transform='';content.style.transformOrigin=''};
+ const detach=()=>{if(detachEdge)detachEdge();if(drag){const id=drag.id;drag=null;if(scroller.hasPointerCapture(id))scroller.releasePointerCapture(id);options.onDrag?.(false)}edgeWheel.reset();stop();scroller.removeEventListener('pointerdown',down);moveTarget.removeEventListener('pointermove',move,capture);window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',cancel,true);window.removeEventListener('blur',blur);scroller.removeEventListener('lostpointercapture',cancel);scroller.removeEventListener('wheel',wheel);scroller.removeEventListener('click',click,true);content.style.transform='';content.style.transformOrigin=''};
  detach.stop=stop;
  detach.inspect=pose=>{stop();scroller.scrollTop=pose.scroll||0;offset=pose.offset||0;paint();if(pose.scale!==undefined){scaleY=pose.scale;content.style.transform=`translateY(${offset}px) scaleY(${scaleY})`}};
  return detach;
