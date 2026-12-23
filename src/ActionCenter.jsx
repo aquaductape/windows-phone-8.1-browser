@@ -8,7 +8,11 @@ import {attachControlContact} from './control-contact.js';
 import {attachWheelSwipe} from './trackpad.js';
 import {prefersReducedMotion as reduced} from './motion-math.js';
 import {actionCenterDuration,actionCenterTail,actionCenterBodyOffset,actionCenterBackgroundOpacity,actionCenterBackgroundScale,actionCenterClosingBodyOffset,actionCenterClosingOpacity,actionCenterClosingEmpty} from './action-center-model.js';
+import {mobileDevice} from './spring.js';
+import {cancelContact} from './touch-edge.js';
 import './action-center.css';
+// A real phone keeps its own top edge for its own tray, so a finger may also start lower, over anything it would not drag.
+const reach=96,draggable='.native-task-switcher,.looping-columns,.crop-stage,.native-start[data-presented=true]';
 
 
 
@@ -19,7 +23,7 @@ export default function ActionCenter(props){
  let panel,body,handle,backdrop,empty,display,frame,gesture,wheelSwipe,height=0,maximum=800,scale=1,intended=0,suppressUntil=0,observer,settingsMotion=()=>{};
  let trackingFrame,tracking=[];
  const ratio=()=>scale;
- function stop(){cancelAnimationFrame(frame);frame=undefined;cancelAnimationFrame(trackingFrame);trackingFrame=undefined;tracking=[];settingsMotion();settingsMotion=()=>{}}
+ function stop(){cancelAnimationFrame(frame);cancelAnimationFrame(trackingFrame);frame=trackingFrame=undefined;tracking=[];settingsMotion();settingsMotion=()=>{}}
  function shown(next){
   if(visible()===next)return;
   setVisible(next);props.onOpenChange?.(next);
@@ -31,15 +35,15 @@ export default function ActionCenter(props){
   body.style.transform=`translateY(${(closing?actionCenterClosingBodyOffset(closingElapsed):actionCenterBodyOffset(height))*ratio()}px)`;
   backdrop.style.height=`${(closing?Math.max(0,(maximum-25)*(1-closingElapsed/actionCenterDuration(false))):height)*ratio()}px`;
   const [emptyOpacity,emptyScale]=closing?actionCenterClosingEmpty(closingElapsed):[1,1];
-  empty.style.opacity=String(emptyOpacity);empty.style.transform=`scaleY(${emptyScale})`;
+  empty.style.opacity=emptyOpacity;empty.style.transform=`scaleY(${emptyScale})`;
   handle.classList.toggle('ac-handle-held',dragging);
   display.classList.toggle('ac-active',height>0||closing&&closingElapsed<250);
-  display.style.setProperty('--ac-underlying-opacity',String(closing?actionCenterClosingOpacity(closingElapsed):actionCenterBackgroundOpacity(nativeHeight)));
-  display.style.setProperty('--ac-underlying-scale',String(closing?1:actionCenterBackgroundScale(nativeHeight)));
+  display.style.setProperty('--ac-underlying-opacity',closing?actionCenterClosingOpacity(closingElapsed):actionCenterBackgroundOpacity(nativeHeight));
+  display.style.setProperty('--ac-underlying-scale',closing?1:actionCenterBackgroundScale(nativeHeight));
  }
  function finish(target){
   paint(target);intended=target;
-  if(!target){shown(false);display.classList.remove('ac-active')}
+  if(!target)shown(false);
  }
  function present(at,position,rest){
   tracking.push({at,position,rest});
@@ -75,8 +79,7 @@ export default function ActionCenter(props){
   frame=requestAnimationFrame(tick);
  }
  function releaseContact(){
-  const contact=gesture;
-  gesture=null;
+  const contact=gesture;gesture=null;
   if(contact&&display.hasPointerCapture(contact.id))display.releasePointerCapture(contact.id);
   return contact;
  }
@@ -93,8 +96,15 @@ export default function ActionCenter(props){
   suppressUntil=0;
   const y=(event.clientY-display.getBoundingClientRect().top)/ratio();
   const fromHandle=!!event.target.closest('.ac-handle');
-  if(visible()&&!fromHandle||!visible()&&y>32)return;
-  gesture={id:event.pointerId,y:event.clientY,x:event.clientX,fromHandle,lastY:event.clientY,lastTime:event.timeStamp,velocity:0,active:false};
+  const low=!visible()&&y>32;
+  if(visible()&&!fromHandle||low&&(!mobileDevice||event.pointerType!=='touch'||y>reach||event.target.closest(draggable)))return;
+  gesture={id:event.pointerId,y:event.clientY,x:event.clientX,fromHandle,low:low&&y,target:event.target,time:event.timeStamp,lastY:event.clientY,velocity:0,active:false};
+ }
+ // Keeps the browser from scrolling the page under a pull that started below the status bar.
+ function hold(event){
+  if(!gesture?.low)return;
+  const {clientX,clientY}=event.touches[0];
+  if(gesture.active||clientY-gesture.y>Math.abs(clientX-gesture.x)&&event.timeStamp-gesture.time<400){event.preventDefault();event.stopPropagation()}
  }
  function move(event){
   if(gesture?.id!==event.pointerId)return;
@@ -109,12 +119,19 @@ export default function ActionCenter(props){
   if(!gesture.active){
    if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){gesture=null;return}
    if(Math.abs(dy)<8||Math.abs(dy)<Math.abs(dx)||!gesture.fromHandle&&dy<0)return;
+   if(gesture.low){
+    if(event.timeStamp-gesture.time>400)return;
+    // What was under the finger lets go, as it does when a list starts scrolling.
+    gesture.id=null;
+    cancelContact(gesture.target,event.pointerId);
+    gesture.id=event.pointerId;
+   }
    gesture.from=height;
    // A sparse first edge packet starts the pull near the recognition point.
-   gesture.slop=gesture.fromHandle?(height>=maximum-.1?-25:0):Math.max(0,dy-17);
+   gesture.slop=gesture.fromHandle?(height>=maximum-.1?-25:0):Math.max(0,dy-17)-gesture.low;
    stop();gesture.active=true;shown(true);display.setPointerCapture(event.pointerId);
   }
-  const elapsed=Math.max(1,event.timeStamp-gesture.lastTime);
+  const elapsed=Math.max(1,event.timeStamp-(gesture.lastTime||gesture.time));
   if(event.clientY!==gesture.lastY){
    gesture.velocity=(event.clientY-gesture.lastY)/ratio()/elapsed;
    gesture.lastY=event.clientY;gesture.lastTime=event.timeStamp;
@@ -127,7 +144,7 @@ export default function ActionCenter(props){
  }
  function up(event){
   if(gesture?.id!==event.pointerId)return;
-  const drag=gesture;releaseContact();
+  const drag=releaseContact();
   if(!drag.active)return;
   event.preventDefault();event.stopImmediatePropagation();suppressUntil=performance.now()+350;
   const velocity=event.timeStamp-drag.lastTime<90?drag.velocity:0;
@@ -135,7 +152,7 @@ export default function ActionCenter(props){
   // A handle dragged out of this band returns to the adjacent endpoint.
   const compact=Math.min(284,maximum);
   const releaseY=(drag.lastY-display.getBoundingClientRect().top)/ratio();
-  const position=drag.position;
+  const {position}=drag;
   let target;
   if(drag.fromHandle)target=position<compact*.75?0:position>Math.max(compact,maximum/2)?maximum:compact;
   else if(releaseY>=compact-25&&releaseY<=compact)target=compact;
@@ -155,7 +172,6 @@ export default function ActionCenter(props){
   const cancel=()=>{motion();settingsMotion=()=>{};if(visible())finish(maximum)};
   settingsMotion=cancel;return Object.assign(cancel,{duration:motion.duration,entryEpoch:motion.entryEpoch,finished:motion.finished});
  }
- function settings(event){props.onSettings?.(event)}
  function quickSetting(key){if(props.onQuickSetting){if(key==='wifi'||key==='camera')close(true);props.onQuickSetting(key)}else props.toggle?.(key)}
  onSettled(()=>{
   display=panel.closest('.display');scale=display.closest('.phone').clientWidth/480;maximum=display.clientHeight/ratio();paint(0);
@@ -181,13 +197,15 @@ export default function ActionCenter(props){
    },
    onCancel(){animate(wheelStart)}
   });
-  display.addEventListener('pointerdown',down,true);
-  display.addEventListener('pointermove',move,{capture:true,passive:false});
-  window.addEventListener('pointerup',up,true);
-  window.addEventListener('pointercancel',cancel,true);
-  window.addEventListener('blur',cancel);
-  display.addEventListener('lostpointercapture',cancel);
-  display.addEventListener('click',click,true);
+  const listeners=new AbortController(),{signal}=listeners,early={capture:true,passive:false,signal};
+  display.addEventListener('pointerdown',down,early);
+  display.addEventListener('pointermove',move,early);
+  display.addEventListener('touchmove',hold,early);
+  display.addEventListener('click',click,early);
+  display.addEventListener('lostpointercapture',cancel,{signal});
+  window.addEventListener('pointerup',up,early);
+  window.addEventListener('pointercancel',cancel,early);
+  window.addEventListener('blur',cancel,{signal});
   observer=new ResizeObserver(()=>{
    const fullyOpen=height>=maximum-.1;scale=display.closest('.phone').clientWidth/480;maximum=display.clientHeight/ratio();
    if(fullyOpen){stop();finish(maximum)}else paint(height);
@@ -198,9 +216,7 @@ export default function ActionCenter(props){
    stop();releaseContact();wheelSwipe?.();detachContact();observer.disconnect();props.onReady?.(null);
    display.classList.remove('ac-active');
    display.style.removeProperty('--ac-underlying-opacity');display.style.removeProperty('--ac-underlying-scale');
-   display.removeEventListener('pointerdown',down,true);display.removeEventListener('pointermove',move,true);
-   window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',cancel,true);
-   window.removeEventListener('blur',cancel);display.removeEventListener('lostpointercapture',cancel);display.removeEventListener('click',click,true);
+   listeners.abort();
   };
  });
  return <><button class="ac-edge" aria-label="Open action center" inert={visible()} onClick={open}/><section class="native-action-center" data-state={visible()?'open':'closed'} ref={el=>{panel=el}} role="dialog" aria-label="Action center" aria-modal="true" aria-hidden={visible()?'false':'true'} inert={!visible()}>
@@ -211,7 +227,7 @@ export default function ActionCenter(props){
   </header>
   <div class="ac-content-clip"><div class="ac-body" ref={el=>{body=el}}>
    <div class="ac-quick-grid">{quickSlots().map(key=><button class={{'is-on':!!props.toggles?.[key]}} aria-label={quickActions[key]} aria-pressed={String(!!props.toggles?.[key])} onClick={()=>quickSetting(key)}><Icon name={key}/><span>{key==='bluetooth'&&props.toggles?.bluetooth?'NOT\nCONNECTED':key==='airplane'?'AIRPLANE\nMODE':quickActions[key].toUpperCase()}</span></button>)}</div>
-   <button class="ac-all-settings" onClick={settings}><Icon name="settings"/><span>ALL SETTINGS</span></button>
+   <button class="ac-all-settings" onClick={event=>props.onSettings?.(event)}><Icon name="settings"/><span>ALL SETTINGS</span></button>
    <p class="ac-empty" ref={el=>{empty=el}}>No notifications</p>
   </div></div>
   <button class="ac-handle" aria-label="Close action center" onClick={()=>close()} ref={el=>{handle=el}}><i/></button>

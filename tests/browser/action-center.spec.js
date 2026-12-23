@@ -197,3 +197,10 @@ test('a held handle shows the full accent bar and keeps the grip translucent ove
  for(const [actual,expected,label] of [[at(100,790),[62,101,255],'held bar'],[at(240,787),[197,209,255],'held grip']])for(let i=0;i<3;i++)expect(Math.abs(actual[i]-expected[i]),`${label}: ${actual}`).toBeLessThanOrEqual(2);
  await page.mouse.up();
 });
+
+test('a mouse pull that starts below the status bar leaves the tray closed',async({page})=>{
+ await boot(page);
+ await page.mouse.move(240,60);await page.mouse.down();await page.mouse.move(240,400,{steps:10});
+ await expect(page.locator('.native-action-center')).toHaveAttribute('data-state','closed');
+ await page.mouse.up();
+});

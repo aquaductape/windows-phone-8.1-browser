@@ -2,6 +2,8 @@ const scrollable=node=>node.scrollHeight-node.clientHeight>1;
 const atEdge=(node,down)=>down?node.scrollHeight-node.clientHeight-node.scrollTop<=1:node.scrollTop<=1;
 const scrolls=node=>/^(auto|scroll|overlay)$/.test(getComputedStyle(node).overflowY)&&scrollable(node);
 
+export const cancelContact=(target,pointerId)=>target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerId,pointerType:'touch',isPrimary:true}));
+
 /**
  * Windows Phone's stretch at the ends of a list, for phones. The browser keeps scrolling and gliding; this only takes
  * over once a finger pulls past an end, or a glide runs into one.
@@ -41,7 +43,7 @@ export function attachTouchEdge(scroller,{offset,grab,drag,release,bounce}){
     if(!touch.pulled){
       touch.pulled=true;
       // The browser tells a pressed control when scrolling takes its finger away; so must this.
-      if(pointer)touch.target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerId:pointer,pointerType:'touch',isPrimary:true}));
+      if(pointer)cancelContact(touch.target,pointer);
     }
     drag(delta);
   }
