@@ -1,6 +1,8 @@
 import {createSignal} from 'solid-js';
 
 export const [background,setBackground]=createSignal('dark');
+export const navigationBars=['always dark','match background','match accent color'];
+export const [navigationBar,setNavigationBar]=createSignal(0);
 export const [lockTimeout,setTimeoutChoice]=createSignal('never');
 
 export const quickActions={airplane:'airplane mode',bluetooth:'Bluetooth',camera:'camera',sharing:'Internet sharing',location:'location',project:'project my screen',quiet:'quiet hours',rotation:'rotation lock',vpn:'VPN',wifi:'Wi-Fi'};

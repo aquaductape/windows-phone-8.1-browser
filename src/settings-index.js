@@ -1,4 +1,5 @@
 import {batteryPercent} from './battery.js';
+import {navigationBar,navigationBars} from './phone-preferences.js';
 import {attachWheelSwipe} from './trackpad.js';
 import {flicked,releaseVelocity,trackMovement} from './release-velocity.js';
 
@@ -16,7 +17,7 @@ export const systemRows = [
   ['USB','not connected'],['date+time','(UTC-08:00) Pacific Time (US & Canada)'],['keyboard','English'],
   ['language','English (United States)'],['region','United States, English (United States)'],
   ['feedback','disabled'],['speech','English (United States)'],['ease of access','text size, high contrast, and more'],
-  ['phone update','get software updates'],['about','Windows Phone','settings-about'],['navigation bar','always dark'],
+  ['phone update','get software updates'],['about','Windows Phone','settings-about'],['navigation bar',()=>navigationBars[navigationBar()],'navigation-settings'],
   // Not a phone setting: the page this recreation runs in.
   ['browser','settings for browser recreation','browser-settings']
 ];

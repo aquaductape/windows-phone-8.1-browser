@@ -46,7 +46,10 @@
 .people-radio button{display:flex;width:100%;align-items:center;gap:2.083333cqw;height:15cqw;font-size:4.583333cqw}
 .people-radio i{display:grid;place-items:center;width:6.666667cqw;height:6.666667cqw;border:.625cqw solid;border-radius:50%}
 .people-radio [aria-checked=true] i:after{content:'';width:2.916667cqw;height:2.916667cqw;border-radius:50%;background:currentColor}
-.people-radio button:active i{background:var(--accent)}
+.native-setting-navigation-settings .native-settings-heading h1{font-family:'Segoe WP Semilight','Segoe WP',sans-serif;letter-spacing:0;translate:-.833333cqw -1.458333cqw}
+.native-setting-navigation-settings .people-radio{margin-top:.833333cqw}.native-setting-navigation-settings .people-radio>label{margin:0 0 -.625cqw -.416667cqw}
+.native-setting-navigation-settings .people-radio button{width:fit-content;gap:2.291667cqw;font-size:4.666667cqw}
+.people-radio button[data-contact-inside] i{background:var(--accent)}
 .native-setting-phonesettings .native-settings-body>.setting-field:first-child{margin-top:1.041667cqw}
 .native-setting-phonesettings .setting-field>span{font-size:7.5cqw;font-weight:300}
 .phone-mailbox{width:100%;height:10cqw;margin:1.666667cqw 0 9.583333cqw;padding:0 2cqw;background:transparent;border:3px solid;color:inherit}

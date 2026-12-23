@@ -19,9 +19,9 @@ export function sortKey(person) {
 export const sortName=sortKey;
 
 const [location,setLocation] = createSignal(false), [saveSearch,setSaveSearch] = createSignal(false);
+export const radioGroup=(title,items,value,select)=><div class="setting-field people-radio" role="radiogroup" aria-label={title}>
+  <label>{title}</label>{items.map((item,i)=><button data-list-item role="radio" aria-checked={String(value()===i)} onClick={()=>select(i)}><i/>{item}</button>)}</div>;
 export default function PeopleSettings(props) {
-  const radioGroup=(title,items,value,select)=><div class="setting-field people-radio" role="radiogroup" aria-label={title}>
-    <label>{title}</label>{items.map((item,i)=><button data-list-item role="radio" aria-checked={value()===i} onClick={()=>select(i)}><i/>{item}</button>)}</div>;
   return <>
     <div class="settings-native-list">{[['add contacts','set up accounts and social apps','addcontacts'],['filter contact list',"pick which accounts you'll see",'filtercontacts'],['import from SIM','copy contacts from your SIM']].map(([name,help,route])=><button data-list-item onClick={()=>route?props.onOpen(route):props.onNotice({title:name,body:'No contacts are available on this SIM.'})}><b>{name}</b><small>{help}</small></button>)}</div>
     {radioGroup('Sort list by',['First name','Last name'],sortBy,setSortBy)}

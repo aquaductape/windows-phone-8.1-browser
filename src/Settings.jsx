@@ -1,12 +1,12 @@
 import {createSignal,For,lazy,Loading,onSettled,Show,untrack} from 'solid-js';
 import Icon from './Icon.jsx';
 import {MessageSettings} from './Messaging.jsx';
-import PeopleSettings,{PhoneSettings} from './PeopleSettings.jsx';
+import PeopleSettings,{PhoneSettings,radioGroup} from './PeopleSettings.jsx';
 import {attachSpring} from './spring.js';
 import {attachNativeScroll} from './native-scroll.js';
 import {moreTiles,setMoreTiles} from './start-density.js';
 import {startBackground,setStartBackground} from './start-background.js';
-import {background,setBackground,quickActions,quickSlots,assignQuickSlot,lockTimeout} from './phone-preferences.js';
+import {background,setBackground,quickActions,quickSlots,assignQuickSlot,lockTimeout,navigationBar,navigationBars,setNavigationBar} from './phone-preferences.js';
 import {createTransitionScope} from './transition-scope.js';
 import {playSettingsPalette} from './settings-palette-motion.js';
 import {attachSettingsSwitches} from './settings-switch-gesture.js';
@@ -17,7 +17,7 @@ import {browserUi,toggleBrowserUi} from './favicon.js';
 import './settings.css';
 
 const TonePicker=lazy(()=>import('./TonePicker.jsx')), ApplicationSettings=lazy(()=>import('./ApplicationSettings.jsx')), LockSettings=lazy(()=>import('./LockSettings.jsx')), ChoosePicture=lazy(()=>import('./ChoosePicture.jsx'));
-export const settingTitles={settings:'system','photo-settings':'photos+camera','search-settings':'search',peoplesettings:'people',phonesettings:'phone','message-settings':'messaging',theme:'start+theme',ringtones:'ringtones+sounds',accounts:'email+accounts',lock:'lock screen',notifications:'notifications+actions',notifyMessages:'Messaging',notifyPhone:'Phone','wifi-settings':'Wi-Fi','airplane-settings':'airplane mode','bluetooth-settings':'Bluetooth','rotation-settings':'screen rotation','settings-about':'about','browser-settings':'browser'};
+export const settingTitles={settings:'system','photo-settings':'photos+camera','search-settings':'search',peoplesettings:'people',phonesettings:'phone','message-settings':'messaging',theme:'start+theme',ringtones:'ringtones+sounds',accounts:'email+accounts',lock:'lock screen',notifications:'notifications+actions',notifyMessages:'Messaging',notifyPhone:'Phone','wifi-settings':'Wi-Fi','airplane-settings':'airplane mode','bluetooth-settings':'Bluetooth','rotation-settings':'screen rotation','settings-about':'about','browser-settings':'browser','navigation-settings':'navigation bar'};
 export const settingViews=Object.keys(settingTitles);
 const colors=[['lime','#a4c400'],['green','#60a917'],['emerald','#008a00'],['teal','#00aba9'],['cyan','#1ba1e2'],['cobalt','#3e65ff'],['indigo','#6a00ff'],['violet','#aa00ff'],['pink','#f472d0'],['magenta','#d80073'],['crimson','#a20025'],['red','#e51400'],['orange','#fa6800'],['amber','#f0a30a'],['yellow','#e3c800'],['brown','#825a2c'],['olive','#6d8764'],['steel','#647687'],['mauve','#76608a'],['taupe','#87794e']];
 const [vibrate,setVibrate]=createSignal(true),[locked,setLocked]=createSignal(true),[ringtone,setRingtone]=createSignal('Pure'),[reminder,setReminder]=createSignal('Windows reminder'),[sound,setSound]=createSignal({keys:true,lock:true,camera:true,alerts:true});
@@ -65,7 +65,7 @@ export default function Settings(props){
   if(view==='settings')pivot=attachSettingsPivot(root,scroller,applications,setApplications);
   const detachSwitches=attachSettingsSwitches(root);
   // The full-width list rows project more deeply than individual fields (1094f659).
-  const detachContact=attachControlContact(root,'.settings-native-list>button,.setting-choice,.setting-color-picker>button,.setting-sounds-manager,.setting-start-photo .outline-button,.setting-check,.setting-quick-status>button,.setting-app-notification',view==='settings'?1.2:1,view==='settings');
+  const detachContact=attachControlContact(root,'.settings-native-list>button,.setting-choice,.setting-color-picker>button,.setting-sounds-manager,.setting-start-photo .outline-button,.setting-check,.setting-quick-status>button,.setting-app-notification,.people-radio button',view==='settings'?1.2:1,view==='settings');
   const session=root.closest('.route-session'),content=root.closest('.content');
   const observer=new MutationObserver(()=>{
    if(session?.hidden||session?.dataset.active==='false')setPicking(false);
@@ -110,6 +110,8 @@ export default function Settings(props){
    <Show when={props.view==='notifications'}><div class="setting-field" data-list-item><label>Choose your quick actions</label><div class="setting-quick-status">{quickSlots().map((key,i)=><button aria-label={`Quick action ${quickActions[key]}`} onClick={()=>choose('CHOOSE A QUICK ACTION',Object.keys(quickActions),name=>assignQuickSlot(i,name),'quick',key)}><Icon name={key}/></button>)}</div></div>{check('Show notifications in action center when my phone is locked',locked(),()=>setLocked(!locked()))}<p class="setting-intro setting-notification-intro" data-list-item>Turn notifications on or off for apps and settings, and choose whether to see banners at the top of the screen.</p>{['notifyMessages','notifyPhone'].map((route,i)=><button class="setting-app-notification" data-list-item onClick={()=>props.onOpen(route)}><span><Icon name={i?'phone':'messages'}/></span><div>{settingTitles[route]}<small>{notices(route).enabled?'On: '+[notices(route).banners&&'Banners',notices(route).sound!=='none'&&'Sounds',notices(route).vibrate&&'Vibrations'].filter(Boolean).join(', '):'Off'}</small></div></button>)}</Show>
    <Show when={['wifi-settings','bluetooth-settings','airplane-settings','rotation-settings'].includes(props.view)}>{toggle(props.view==='wifi-settings'?'Wi-Fi networking':title(),props.toggles[network()],()=>props.onToggle(network()))}<Show when={props.view==='wifi-settings'}><p class="setting-caption setting-wifi-help" data-list-item>Keeping Wi-Fi on can help save cellular data and battery. You can choose when you want it to turn back on.</p>{choice('Turn Wi-Fi back on',"in 1 hour",()=>choose('TURN WI-FI BACK ON',['in 1 hour','in 4 hours','in 1 day','manually'],()=>{}))}<button class="outline-button setting-wifi-button" data-list-item onClick={()=>props.onNotice({title:'Wi-Fi Sense',body:'A Microsoft account is required to use Wi-Fi Sense.'})}>Wi-Fi Sense</button><button class="outline-button setting-wifi-button" data-list-item onClick={()=>props.onNotice({title:'manage',body:'No known Wi-Fi networks.'})}>manage</button></Show></Show>
    <Show when={notificationPage()}>{toggle('Show in action center',notices().enabled,()=>changeNotice('enabled',!notices().enabled))}<fieldset disabled={!notices().enabled}>{check('Show notification banners',notices().banners,()=>changeNotice('banners',!notices().banners))}{choice('Notification sound',notices().sound,()=>choose('NOTIFICATION SOUND',['default','none',ringtone()],value=>changeNotice('sound',value)))}{check('Vibrate',notices().vibrate,()=>changeNotice('vibrate',!notices().vibrate))}<p class="setting-caption">When the Vibrate check box is selected, your phone will vibrate if your ringtones+sounds settings allow it</p></fieldset></Show>
+   {/* The emulator has no on-screen buttons to colour, and its dot returns to the first choice whenever the page reopens (92610721); phones apply the choice. */}
+   <Show when={props.view==='navigation-settings'}>{radioGroup('Navigation bar',navigationBars,navigationBar,setNavigationBar)}</Show>
    <Show when={props.view==='browser-settings'}>{toggle('Fullscreen',fullscreen(),()=>{if(fullscreen())document.exitFullscreen();else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});else props.onNotice({title:'Can’t go fullscreen',body:'This browser doesn’t let web pages fill the screen.'})})}{toggle('Favicon using accent color',browserUi().icon,()=>toggleBrowserUi('icon'))}{toggle('Browser UI using accent color',browserUi().bars,()=>toggleBrowserUi('bars'))}</Show>
    <Show when={props.view==='settings-about'}><div class="setting-intro"><p>Phone information</p><p>Windows Phone 8.1</p><p>OS version: 8.10.14219.341</p></div></Show>
   </div></div>
