@@ -53,15 +53,20 @@ test('the composer field and text keyboard travel together in both directions',a
  await expect(draft).toHaveValue('Fidelity test');
 });
 
-test('Back closes an untouched composer while Start and Back preserve an intentionally dismissed keyboard',async({page})=>{
+test('Back closes an untouched composer after its keyboard while Start and Back preserve an intentionally dismissed keyboard',async({page})=>{
  const draft=await compose(page,'/?demo=sample');
  await expect(page.getByRole('textbox',{name:'Recipient',exact:true})).toBeFocused();
+ // 88d3d46a: the first Back only closes the keyboard, the second leaves.
+ const keyboard=page.getByRole('region',{name:'On-screen keyboard'});
+ await expect(keyboard).toBeVisible();
+ await navigationButton(page,'Back').click();
+ await expect(keyboard).toHaveCount(0);await settled(page);await page.waitForTimeout(500);
+ await expect(page.locator('.page-compose')).toBeVisible();
  await navigationButton(page,'Back').click();
  await expect(page.locator('.page-messages')).toBeVisible();
  await page.getByRole('button',{name:'new',exact:true}).click();
  await draft.fill('Keep this draft');
  await navigationButton(page,'Back').click();
- const keyboard=page.getByRole('region',{name:'On-screen keyboard'});
  await expect(keyboard).toHaveCount(0);
  await navigationButton(page,'Start').click();
  await expect(page.locator('.home-session')).toBeVisible();

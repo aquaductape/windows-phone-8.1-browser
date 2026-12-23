@@ -363,7 +363,7 @@ function App(){
     if(actionCenterApi?.back())return;
     if(recents())return setRecents(false);
     if(menu())return setMenu(false);
-    if(keyboard()&&!(appName()==='compose'&&keyboardMode()==='recipient'&&!recipient()&&!draft()))return closeKeyboard();
+    if(keyboard())return closeKeyboard();
     if(appName()==='start'&&startApi?.back())return;
     if(appName()==='apps'&&appListApi?.back())return;
     if(['people','familyroom'].includes(appName())&&peopleBacks.get(appName())?.())return;
