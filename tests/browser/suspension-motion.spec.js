@@ -1,16 +1,16 @@
-import {test,expect,boot,launch,drag,hardware,settled} from './phone.js';
+import {test,expect,boot,launch,drag,navigationButton,settled} from './phone.js';
 
 test('suspending People during its panorama settle preserves a finite canonical pane and heading',async({page})=>{
  await boot(page);
  await launch(page,'People','.people-hub');
  const original=await page.locator('.people-hub').elementHandle();
  await drag(page,{x:400,y:410},{x:110,y:410});
- // Hardware input intentionally interrupts the app's800ms internal settle.
- await hardware(page,'Start').click();
+ // Navigation bar input intentionally interrupts the app's800ms internal settle.
+ await navigationButton(page,'Start').click();
  await expect(page.locator('.home-session')).toBeVisible();
  await settled(page);
  await expect(page.locator('.people-hub')).toBeHidden();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.people-hub')).toBeVisible();
  await settled(page);
  expect(await page.locator('.people-hub').evaluate((node,old)=>node===old,original)).toBe(true);

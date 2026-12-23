@@ -1,21 +1,21 @@
 import {test, expect, boot, topEdgeWheel} from './phone.js';
 
 for (const width of [393, 480, 1280]) {
-  test(`desktop spring operates at ${width}px and hardware stays at the viewport bottom`, async ({page}) => {
+  test(`desktop spring operates at ${width}px and the navigation bar stays at the viewport bottom`, async ({page}) => {
     await page.setViewportSize({width, height: 884});
     await boot(page);
     const pull = await topEdgeWheel(page);
     expect(pull.prevented).toBe(true);
     expect(Number.parseFloat(pull.translate.split(' ')[1])).toBeGreaterThan(0);
     await expect(page.locator('.home-pane-start>.scroll-surface')).toHaveCSS('translate', 'none');
-    const hardware = await page.getByRole('navigation', {name: 'Physical phone buttons'}).boundingBox();
-    expect(hardware.y + hardware.height).toBeCloseTo(884, 0);
+    const bar = await page.getByRole('navigation', {name: 'Navigation bar'}).boundingBox();
+    expect(bar.y + bar.height).toBeCloseTo(884, 0);
   });
 }
 
-test('short viewports give space back to the display while keeping the hardware buttons tappable',async({page})=>{
+test('short viewports give space back to the display while keeping the navigation bar buttons tappable',async({page})=>{
   await boot(page);
-  const bar=page.getByRole('navigation',{name:'Physical phone buttons'});
+  const bar=page.getByRole('navigation',{name:'Navigation bar'});
   for(const [width,height,row] of [[480,680,84],[480,679,60],[393,640,49.125],[844,390,44],[480,680,84]]){
     await page.setViewportSize({width,height});
     const bounds=await bar.boundingBox();

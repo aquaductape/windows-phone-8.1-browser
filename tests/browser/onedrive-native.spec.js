@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 
 // Original dispatch offsets/positions: e7cfbf38 request-21 and 4112ff68 request-7.
@@ -10,7 +10,7 @@ test('OneDrive pivots under held contact, retries from blank space on release, a
  await photos.getByRole('button',{name:'albums',exact:true}).click();
  await photos.getByRole('button',{name:'OneDrive',exact:true}).click();
  await expect(page.locator('.drive-splash')).toHaveText('OneDrive');
- const prompt=page.getByRole('alertdialog',{name:'Microsoft account required'}),back=hardware(page,'Back');
+ const prompt=page.getByRole('alertdialog',{name:'Microsoft account required'}),back=navigationButton(page,'Back');
  await prompt.getByRole('button',{name:'cancel',exact:true}).click();await expect(prompt).toBeVisible();await back.click();
  await expect(drive).not.toHaveAttribute('data-returning','true');await expect(drive).toHaveAttribute('data-pane','files');
  // Sample the two transforms within the original contact, not just the final label.

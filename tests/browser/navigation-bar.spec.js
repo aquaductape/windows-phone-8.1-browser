@@ -1,15 +1,16 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 
-const bar=page=>page.locator('.hardware'),glyph=page=>page.locator('.hardware-glyph').first();
+const bar=page=>page.locator('.navigation-bar'),glyph=page=>page.locator('.navigation-bar-glyph').first();
 const choice=(page,name)=>page.getByRole('radio',{name,exact:true});
-async function back(page){await hardware(page,'Back').click();await settled(page);await page.waitForTimeout(500)}
+async function back(page){await navigationButton(page,'Back').click();await settled(page);await page.waitForTimeout(500)}
 
 test('the navigation bar setting recolours the phone buttons and keeps its choice',async({page},info)=>{
  await boot(page);await page.getByRole('button',{name:'All apps',exact:true}).click();
  await page.locator('.native-app-column').getByRole('button',{name:'Settings',exact:true}).click();await settled(page);await page.waitForTimeout(700);
  const row=page.locator('.settings-native-list button').filter({hasText:'navigation bar'});
  await expect(row).toHaveText('navigation baralways dark');
- await expect(bar(page)).toHaveCSS('background-color','rgb(31, 31, 31)');
+ await expect(bar(page)).toHaveCSS('background-color','rgb(0, 0, 0)');await expect(bar(page)).toHaveCSS('box-shadow',/rgb\(31, 31, 31\).*inset/);
+ await expect(glyph(page)).toHaveCSS('opacity','1');
  await row.scrollIntoViewIfNeeded();await row.click();await settled(page);await page.waitForTimeout(900);
  await expect(choice(page,'always dark')).toHaveAttribute('aria-checked','true');
  // The emulator's page: choices every 72 px with their centres at y 254, 326 and 398.
@@ -32,7 +33,7 @@ test('the navigation bar setting recolours the phone buttons and keeps its choic
  await choice(page,'match accent color').click();
  await expect(choice(page,'match accent color')).toHaveAttribute('aria-checked','true');
  await expect(choice(page,'always dark')).toHaveAttribute('aria-checked','false');
- await expect(bar(page)).toHaveCSS('background-color','rgb(62, 101, 255)');
+ await expect(bar(page)).toHaveCSS('background-color','rgb(62, 101, 255)');await expect(bar(page)).toHaveCSS('box-shadow','none');
  await page.screenshot({path:info.outputPath('accent.png')});
  await back(page);await expect(row).toHaveText('navigation barmatch accent color');
  await row.click();await settled(page);await page.waitForTimeout(700);

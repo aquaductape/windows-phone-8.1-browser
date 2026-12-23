@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 
 test.use({hasTouch:true,isMobile:true});
 
@@ -9,7 +9,7 @@ test('holding a phone button never opens the browser menu, and holding Back list
  await expect(page.locator('.settings-native-list')).toBeVisible();await settled(page);
  const client=await page.context().newCDPSession(page);
  for(const name of ['Search','Start','Back']){
-  const button=hardware(page,name),box=await button.boundingBox();
+  const button=navigationButton(page,name),box=await button.boundingBox();
   // iPhones send no contextmenu event; Safari's own preview and text selection are turned off in CSS.
   await expect(button.locator('img')).toHaveCSS('user-select','none');
   await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});

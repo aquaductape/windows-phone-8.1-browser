@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware,settled} from './phone.js';
+import {test,expect,boot,launch,navigationButton,settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 // Native WVGA recordings 9e307d97f1454b3aa7b3e7e0305c743d (Welcome scroll, list),
@@ -58,7 +58,7 @@ test('the OneNote tile opens Quick Notes instead of the old account notice',asyn
  const bar=await page.locator('.onenote-bar').boundingBox(),box=await page.locator('.display').boundingBox();
  near(bar.y-box.y,608,1,'expanded bar top');
  expectBoxes(await display(page,testInfo,'expanded'),[['commands',[150,600,330,672],[174,620,306,668]],['select pages',[0,715,480,775],[25,727,192,759]]],'expanded');
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.getByRole('button',{name:'select pages'})).toHaveCount(0);
  await expect(page.locator('.native-onenote')).toBeVisible();
 });
@@ -93,8 +93,8 @@ const notes={
 for(const [title,check] of Object.entries(notes))test(`"${title}" matches the native note and Back returns to Quick Notes, then Start`,async({page},testInfo)=>{
  await boot(page);await launch(page,'OneNote','.native-onenote');await quickNotes(page);
  await open(page,title);await check(page,testInfo);
- await hardware(page,'Back').click();await quickNotes(page);
- await hardware(page,'Back').click();await settled(page);
+ await navigationButton(page,'Back').click();await quickNotes(page);
+ await navigationButton(page,'Back').click();await settled(page);
  await expect(page.locator('.native-onenote')).toHaveCount(0);
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
 });

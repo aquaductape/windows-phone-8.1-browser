@@ -1,4 +1,4 @@
-import {test,expect,boot,apps,hardware} from './phone.js';
+import {test,expect,boot,apps,navigationButton} from './phone.js';
 
 async function holdApp(page,name){
  const row=page.locator('.native-app-column').getByRole('button',{name,exact:true});
@@ -12,13 +12,13 @@ test('holding an app opens its context menu and Back dismisses it before the app
  await boot(page);await apps(page);
  await holdApp(page,'Calendar');
  await expect(page.getByRole('menuitem',{name:'pin to start',exact:true})).toBeDisabled();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.getByRole('dialog',{name:'Calendar options',exact:true})).toHaveCount(0);
  await expect(page.locator('.home-pane-apps')).toHaveAttribute('aria-hidden','false');
  await expect(page.locator('.home-pane-apps')).toHaveJSProperty('inert',false);
  await page.locator('.native-app-column').getByRole('button',{name:'Calculator',exact:true}).click({button:'right'});
  await expect(page.getByRole('dialog',{name:'Calculator options',exact:true})).toBeVisible();
- await hardware(page,'Start').click();
+ await navigationButton(page,'Start').click();
  await expect(page.locator('.native-app-context')).toHaveCount(0);
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
 });

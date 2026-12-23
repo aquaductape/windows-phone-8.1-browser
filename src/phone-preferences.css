@@ -5,5 +5,6 @@
 /* Start owns its scroll viewport; the shell must not clip it below the tray. */
 .content:has(.home-session:not([hidden]))>.scrollbox{overflow:visible}
 .home-pager,.home-pane{background:var(--shell-bg,#000)}
-.hardware[data-bar='1']{background:var(--shell-bg)}.hardware[data-bar='2']{background:var(--accent)}
-.hardware[data-bar] .hardware-glyph{opacity:.85}.hardware[data-bar='1'] .hardware-glyph{filter:var(--shell-icon-filter)}.hardware[data-bar] button:active .hardware-glyph{opacity:1}
+/* A Lumia 735's own screenshots: always dark is black, under a hairline in the app bar's grey. */
+.navigation-bar[data-bar='1']{background:var(--shell-bg)}.phone[data-theme=light] .navigation-bar[data-bar='1']{box-shadow:none}.navigation-bar[data-bar='2']{background:var(--accent);box-shadow:none}
+.navigation-bar[data-bar='1'] .navigation-bar-glyph{filter:var(--shell-icon-filter)}

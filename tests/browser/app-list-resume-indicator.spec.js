@@ -1,10 +1,10 @@
-import {test,expect,boot,hardware,apps,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,apps,launch,settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 test('Calculator Back restores the original AppList scroll indicator through both recorded rest checkpoints',async({page})=>{
  await page.clock.install();await boot(page);await apps(page);await launch(page,'Calculator','.utility-calculator');
  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
- await hardware(page,'Back').click();await page.clock.runFor(750);
+ await navigationButton(page,'Back').click();await page.clock.runFor(750);
  const indicator=page.locator('.native-app-scroll-indicator');
  //828 f2566(+748.32ms)/f2608(+1040.02ms),965 f2339(+749.65ms):
  //original native gray102 rectangle x475,y32,width3,height195.
@@ -17,7 +17,7 @@ test('Calculator Back restores the original AppList scroll indicator through bot
   for(let y=32;y<227;y++)for(let x=475;x<478;x++){const p=(y*image.width+x)*image.channels;if(image.pixels[p]===102&&image.pixels[p+1]===102&&image.pixels[p+2]===102)matched++}
   expect(matched).toBe(585);
  }
- await hardware(page,'Start').click();await page.clock.runFor(1200);await settled(page);
+ await navigationButton(page,'Start').click();await page.clock.runFor(1200);await settled(page);
  await expect(indicator).toHaveCSS('opacity','0');
  await page.clock.runFor(1500);await expect(indicator).toHaveCSS('opacity','0');
 });

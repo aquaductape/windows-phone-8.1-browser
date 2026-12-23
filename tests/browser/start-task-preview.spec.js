@@ -1,10 +1,10 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 const native=readScreenshot(readFileSync(new URL('../fixtures/shell-controls/start-photo-card.png',import.meta.url)));
 async function longBack(page){
-  const box=await hardware(page,'Back').boundingBox();
+  const box=await navigationButton(page,'Back').boundingBox();
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
   await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
   await expect.poll(()=>page.locator('.task-stage').evaluate(el=>el.getAnimations().length)).toBe(0);
@@ -50,7 +50,7 @@ test('a tall themed viewport keeps its palette, live tile phase, and visible app
   const field=label=>page.locator('.setting-field').filter({has:page.getByText(label,{exact:true})}).getByRole('button');
   await field('Background').click();await page.getByRole('button',{name:'light',exact:true}).click();
   await field('Accent color').click();await page.getByRole('button',{name:'crimson',exact:true}).click();await expect(page.getByRole('dialog',{name:'ACCENTS'})).toBeHidden();
-  await hardware(page,'Start').click();await expect(page.locator('.home-session')).toBeVisible();await settled(page);
+  await navigationButton(page,'Start').click();await expect(page.locator('.home-session')).toBeVisible();await settled(page);
   const source=page.locator('main > .display > .content .home-pane-start .native-start'),arrow=await source.locator('.native-all-apps').boundingBox();
   const card=await longBack(page),preview=await card.locator('.task-preview').boundingBox(),copy=await card.locator('.native-all-apps').boundingBox();
   const img=await screenshot(page);

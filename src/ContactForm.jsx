@@ -8,7 +8,7 @@ import {contactById,emailKinds,emailLabel,emailsOf,fullName,numbersOf,phoneKinds
 import {today} from './demo-date.js';
 import './contact-form.css';
 
-// NEW / EDIT MICROSOFT ACCOUNT CONTACT and its pages. Pages stack inside this route; hardware Back closes the keyboard,
+// NEW / EDIT MICROSOFT ACCOUNT CONTACT and its pages. Pages stack inside this route; the Back button closes the keyboard,
 // then the top page, then leaves the form.
 const TonePicker=lazy(()=>import('./TonePicker.jsx')),DatePicker=lazy(()=>import('./LoopingPicker.jsx')),ChoosePicture=lazy(()=>import('./ChoosePicture.jsx'));
 const nameFields=[['first','First name','name','words'],['last','Last name','name','words'],['company','Company','name','none'],['middle','Middle name','name','words'],['nick','Nickname','name','words'],['title','Title','text','words'],['suffix','Suffix','name','words']];

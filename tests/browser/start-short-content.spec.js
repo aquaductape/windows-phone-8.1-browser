@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 
 const source=JSON.parse(readFileSync(new URL('../replay/fixtures/ba3f24e38cee4f8ea1fbb983f4a9a233.json',import.meta.url)));
@@ -22,7 +22,7 @@ test('a Home drag landing on the visible-overflow outer wrapper cannot spring th
 test('compact Start that fits the glass remains stationary through both original native vertical contacts',async({page},info)=>{
  await boot(page,'/?inspect=settings&view=theme');
  await page.getByRole('switch',{name:'Show more Tiles',exact:true}).click();
- await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Start').click();await settled(page);
  expect(await page.locator('.home-pane-start').evaluate(el=>el.scrollHeight<=el.clientHeight)).toBe(true);
  await page.evaluate(()=>{
   window.shortStartSamples=[];let frame;

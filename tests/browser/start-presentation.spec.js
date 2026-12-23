@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/native-start-presentation.json',import.meta.url)));
 async function controlledHold(page){
  await page.addInitScript(()=>{for(const type of ['pointerdown','pointermove','pointerup'])window.addEventListener(type,event=>Object.defineProperty(event,'timeStamp',{value:performance.now()}),true)});
@@ -34,7 +34,7 @@ test('Back during the presentation lead cancels both controls and delayed entry'
 });
 test('navigation during the presentation lead cannot commit stale Start visuals',async({page})=>{
  await controlledHold(page);await page.clock.runFor(1001);await normalPresentation(page);
- await hardware(page,'Search').dispatchEvent('click');await page.mouse.up();await page.clock.runFor(900);
+ await navigationButton(page,'Search').dispatchEvent('click');await page.mouse.up();await page.clock.runFor(900);
  await expect(page.locator('.home-session')).toBeHidden();await normalPresentation(page);
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');
 });

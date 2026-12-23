@@ -1,4 +1,4 @@
-import {test,expect,boot,apps,launch,hardware} from './phone.js';
+import {test,expect,boot,apps,launch,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 test('ba2368ef Calculator keys keep their contents during the hold and commit on release',async({page})=>{
@@ -26,5 +26,5 @@ test('ba2368ef Calculator keys keep their contents during the hold and commit on
   await expect(pending).toHaveText(expression);await expect(memory).toHaveText(flag);
   last=[display,expression,flag];
  }
- await hardware(page,'Back').click();await expect(page.locator('.home-pane-apps')).toHaveAttribute('aria-hidden','false');
+ await navigationButton(page,'Back').click();await expect(page.locator('.home-pane-apps')).toHaveAttribute('aria-hidden','false');
 });

@@ -1,4 +1,4 @@
-import {test,expect,boot,apps,launch,hardware} from './phone.js';
+import {test,expect,boot,apps,launch,navigationButton} from './phone.js';
 
 const rounded=async el=>Object.values(await el.boundingBox()).map(Math.round);
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
@@ -24,7 +24,7 @@ test('Alarms retains native field feedback while held; its time wheel can commit
   await touch('touchStart',194,440,t);
   for(let i=1;i<=8;i++)await touch('touchMove',194,440-i*150/8,t+i*.04);
   await touch('touchEnd',0,0,t+.32);await expect(minute).toHaveText('02');
-  await hardware(page,'Back').click();await expect(time).toHaveText('7:00 AM');
+  await navigationButton(page,'Back').click();await expect(time).toHaveText('7:00 AM');
   await time.click();await button(page,'Minute').focus();await page.keyboard.press('ArrowDown');await button(page,'done').click();
   await expect(time).toHaveText('7:01 AM');
 });
@@ -91,7 +91,7 @@ test('add raises the new page over the unchanged one while the app bar swaps; Ba
   await page.clock.runFor(400);
   await expect(page.locator('.native-alarms')).not.toHaveAttribute('data-motion');await expect(page.locator('.alarm-ghost-page,.alarm-ghost-bar')).toHaveCount(0);
   expect(await page.locator('.native-alarms>header>p').evaluate(node=>Math.round(node.getBoundingClientRect().top))).toBeLessThan(64);expect(await barTop()).toBe(728);
-  await hardware(page,'Back').click();await page.clock.runFor(60);
+  await navigationButton(page,'Back').click();await page.clock.runFor(60);
   // The new page is the ghost now and the list sits beneath it.
   await expect(page.locator('.alarm-ghost-page')).toContainText('new');await expect(page.getByText('No saved alarms')).toHaveCount(1);
   await page.clock.runFor(450);
@@ -102,7 +102,7 @@ test('add raises the new page over the unchanged one while the app bar swaps; Ba
 test('Back from Alarms turns the page out at once, stays black, then brings the list in bottom-first',async({page})=>{
   await boot(page);await apps(page);await launch(page,'Alarms','.native-alarms');
   await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await page.clock.runFor(100);
   // alarms-back 5c6cd5c6: the page is edge-on 104 ms after its first move.
   expect(await page.locator('.native-alarms>header').evaluate(node=>node.style.transform)).toMatch(/^matrix3d/);

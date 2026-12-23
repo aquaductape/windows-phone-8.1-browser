@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,settled,hardware} from './phone.js';
+import {test,expect,boot,settled,navigationButton} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/native-phone-suspend.json',import.meta.url)));
 async function phone(page){await boot(page);await page.getByRole('button',{name:'Phone',exact:true}).click();await expect(page.locator('.native-phone')).toBeVisible();await settled(page)}
@@ -34,12 +34,12 @@ test('frozen Phone suspension matches independent native body, bar, command fade
  await info.attach('native-Phone-suspend-rasters',{body:JSON.stringify(results,null,2),contentType:'application/json'});
 });
 
-test('actual hardware Start keeps the native Phone hold, independent bar exit and empty interval',async({page})=>{
+test('the actual Start button keeps the native Phone hold, independent bar exit and empty interval',async({page})=>{
  await phone(page);await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
  // Chromium's test clock advances in whole milliseconds. Keep the rest-pose
  // assertion inside the native old-frame interval ending at 95.6301 ms.
  const heldMs=Math.floor(source.onsetInterval[0]);
- await hardware(page,'Start').dispatchEvent('click');await page.clock.runFor(heldMs);
+ await navigationButton(page,'Start').dispatchEvent('click');await page.clock.runFor(heldMs);
  expect((await page.locator('.native-phone>footer').boundingBox()).y).toBe(728);
  // Real60Hz delivery can retain the prior raster at the144Hz source sample.
  // Frozen cases above verify its exact pose; this actual-go check allows one
@@ -53,7 +53,7 @@ test('actual hardware Start keeps the native Phone hold, independent bar exit an
 
 test('new navigation cancels Phone suspension without leaving a clipped or transformed cached app',async({page})=>{
  await phone(page);await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
- await hardware(page,'Start').dispatchEvent('click');await page.clock.runFor(130);await hardware(page,'Search').dispatchEvent('click');await page.clock.runFor(1500);
+ await navigationButton(page,'Start').dispatchEvent('click');await page.clock.runFor(130);await navigationButton(page,'Search').dispatchEvent('click');await page.clock.runFor(1500);
  await expect(page.locator('.home-session')).toBeHidden();
  expect(await page.locator('.native-phone>footer').evaluate(el=>el.style.overflow)).toBe('');
  expect(await page.locator('.native-phone>header,.native-phone-empty,.native-phone>footer,.native-phone>footer>div').evaluateAll(es=>es.every(el=>!el.style.transform&&!el.style.opacity))).toBe(true);

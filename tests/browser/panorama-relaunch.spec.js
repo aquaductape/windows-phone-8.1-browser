@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch,apps,settled,drag} from './phone.js';
+import {test,expect,boot,navigationButton,launch,apps,settled,drag} from './phone.js';
 
 // Native WVGA emulator (2026-12-10): leaving People or Office on a later section and reopening it
 // from its Start tile or the App list shows the same section with the panorama title back at its
@@ -17,12 +17,12 @@ const officeHeader=page=>page.locator('.route-session[data-active=true] .office-
 const officePane=page=>page.locator('.route-session[data-active=true] .office-pane[aria-hidden=false]');
 
 async function leaveForStart(page){
-  await hardware(page,'Start').click();
+  await navigationButton(page,'Start').click();
   await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
   await settled(page);
 }
 async function recentsCard(page,name){
-  const box=await hardware(page,'Back').boundingBox();
+  const box=await navigationButton(page,'Back').boundingBox();
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
   await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
   await expect.poll(()=>page.locator('.task-stage').evaluate(el=>el.getAnimations().length)).toBe(0);
@@ -104,10 +104,10 @@ test('People launched from the App list also starts its title cycle over',async(
   expect(await peopleTitle(page)).toBe(0);
 });
 
-test('hardware Back and Recents resume People with the exact previous title offset',async({page})=>{
+test('the Back button and Recents resume People with the exact previous title offset',async({page})=>{
   await boot(page);await peopleOnRooms(page);
   await leaveForStart(page);
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(page.locator('.route-session[data-active=true] .people-hub')).toBeVisible();await settled(page);
   await expect(peoplePane(page)).toHaveAttribute('aria-label','ROOMS');
   expect(await peopleTitle(page)).toBeCloseTo(-93,0);
@@ -179,7 +179,7 @@ test('a re-based Office header animates both swipes continuously and Back or Rec
   await drag(page,{x:420,y:500},{x:60,y:500});
   await expect.poll(()=>officeHeader(page)).toBe(-75);
   await leaveForStart(page);
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(page.locator('.route-session[data-active=true] .native-office')).toBeVisible();await settled(page);
   expect(await officeHeader(page)).toBe(-75);
   await leaveForStart(page);

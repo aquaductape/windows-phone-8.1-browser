@@ -1,7 +1,7 @@
-import {test,expect,boot,apps,launch,hardware,settled} from './phone.js';
+import {test,expect,boot,apps,launch,navigationButton,settled} from './phone.js';
 
 // The alarm name, voicemail number, Office find bar and edited Office document take the page's own keyboard:
-// inputmode="none" keeps the device keyboard closed, and hardware Back closes the page keyboard before anything else.
+// inputmode="none" keeps the device keyboard closed, and the Back button closes the page keyboard before anything else.
 const key=(page,name)=>page.locator(`.soft-keyboard [data-key="${name}"]`);
 const box=async locator=>(await locator.boundingBox());
 // The page pans until the field ends 15 px above the keyboard (Calendar's native clearance).
@@ -36,7 +36,7 @@ test('the alarm name opens the plain keyboard, pans clear of it and takes touch,
   await expect.poll(async()=>Math.round((await box(name)).y)).toBe(551);
   // Back closes only the keyboard; a press on another field closes it and operates that field.
   await name.click();await expect(keyboard).toBeVisible();
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(keyboard).toHaveCount(0);await expect(page.locator('.native-alarms')).toHaveAttribute('data-view','edit');
   await name.click();await expect(keyboard).toBeVisible();
   await page.getByRole('button',{name:'Sound',exact:true}).click();
@@ -55,7 +55,7 @@ test('the voicemail number opens the phone keypad at the foot of Settings and Ba
   await field.evaluate(el=>el.setSelectionRange(el.value.length,el.value.length));
   await key(page,'Backspace').click();await key(page,'7').click();
   await expect(field).toHaveValue('+1 (425) 444-9997');
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(keypad).toHaveCount(0);
   await expect(page.locator('.native-settings')).not.toHaveAttribute('data-keyboard-pan');
   await expect(page.locator('.native-setting-phonesettings')).toBeVisible();
@@ -74,9 +74,9 @@ test('Office edits the Sample document and finds in it with its own keyboard',as
   await expect(paper.locator('h1').first()).toHaveText('Hi Lorem Ipsum Dolor');
   await key(page,'Backspace').click();await key(page,'Enter').click();
   await expect(paper.locator('h1').first()).toHaveText('Hi');
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(keyboard).toHaveCount(0);await expect(paper).toHaveAttribute('contenteditable','true');
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(paper).toHaveAttribute('contenteditable','false');
   // The find bar rises above the plain keyboard, and Enter finds and closes both.
   await page.getByRole('button',{name:'find',exact:true}).click();

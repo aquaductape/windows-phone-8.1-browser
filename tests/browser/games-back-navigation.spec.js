@@ -1,11 +1,11 @@
-import {test,expect,boot,settled,hardware} from './phone.js';
+import {test,expect,boot,settled,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 async function games(page){await boot(page);await page.getByRole('button',{name:'Games',exact:true}).click();await expect(page.locator('.native-games')).toBeVisible();await settled(page)}
 
 test('actual Games Back preserves the native positive exit, empty hold and separate incoming clock',async({page})=>{
  await games(page);await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
- await hardware(page,'Back').dispatchEvent('click');await page.clock.runFor(70);
+ await navigationButton(page,'Back').dispatchEvent('click');await page.clock.runFor(70);
  const header=page.locator('.native-games>h1');
  expect(await header.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m41)).toBe(0);
  await page.clock.runFor(65);expect(await header.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m14)).toBeGreaterThan(0);
@@ -20,9 +20,9 @@ test('actual Games Back preserves the native positive exit, empty hold and separ
  await expect(page.locator('.home-pane-apps')).toHaveAttribute('aria-hidden','true');
 });
 
-test('new hardware navigation cancels Games exit and restores its cached DOM without temporary layers',async({page})=>{
+test('new navigation cancels Games exit and restores its cached DOM without temporary layers',async({page})=>{
  await games(page);await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
- await hardware(page,'Back').dispatchEvent('click');await page.clock.runFor(140);await hardware(page,'Search').dispatchEvent('click');await page.clock.runFor(1500);
+ await navigationButton(page,'Back').dispatchEvent('click');await page.clock.runFor(140);await navigationButton(page,'Search').dispatchEvent('click');await page.clock.runFor(1500);
  await expect(page.locator('.home-session')).toBeHidden();await expect(page.locator('[data-games-exit-tray],[data-games-exit-background]')).toHaveCount(0);
  await expect(page.locator('.native-games')).toHaveCount(1);
  expect(await page.locator('.native-games').evaluateAll(es=>es.every(el=>!el.style.background&&!el.inert))).toBe(true);

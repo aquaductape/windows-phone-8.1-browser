@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 import {installCalendarClock,contact,advance} from './calendar-clock.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/measurements/navigation-calendar-audit/week-source-lines.json',import.meta.url)));
@@ -71,7 +71,7 @@ test('Week preserves native open, relocation and physical Back holds and origina
  await rightBorders(page,[198,266,333,401,468],5407);
  await contact(page,days(page).nth(4));await advance(page,432.3401);
  await rightBorders(page,[198,266,333,401,663],5760);
- await contact(page,hardware(page,'Back'));
+ await contact(page,navigationButton(page,'Back'));
  await advance(page,88.6184);await sourcePose(page,'close',6027);
  await expect(page.locator('.calendar-expanded-events')).toHaveCount(1);
  await expect(page.locator('.calendar-expanded-events')).toHaveAttribute('aria-hidden','true');
@@ -93,13 +93,13 @@ test('Week interruption snapshots current poses, cancels retiring text, and redu
  // Back during an unfinished expansion must cancel that request and close
  // from its current geometry; no callback may restore the retired selection.
  await contact(page,days(page).nth(6));await advance(page,97.96);
- const beforeBack=await rows(page);await contact(page,hardware(page,'Back'));await advance(page,88.6184);
+ const beforeBack=await rows(page);await contact(page,navigationButton(page,'Back'));await advance(page,88.6184);
  expect(await rows(page)).toEqual(beforeBack);
  await advance(page,423.0038);expect(await rows(page)).toEqual([198,330.5,463,595.5]);
  await expect(page.locator('.calendar-expanded-events')).toHaveCount(0);
  await page.emulateMedia({reducedMotion:'reduce'});
  await contact(page,days(page).nth(2));expect(await rows(page)).toEqual([198,265.5,595,662.5]);
- await contact(page,hardware(page,'Back'));expect(await rows(page)).toEqual([198,330.5,463,595.5]);
+ await contact(page,navigationButton(page,'Back'));expect(await rows(page)).toEqual([198,330.5,463,595.5]);
  await expect(page.locator('.calendar-expanded-events')).toHaveCount(0);
  expect(await page.evaluate(()=>window.calendarClock.pending())).toBe(0);
 });

@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 
 // Native recording 2d5b9dd6ada24820b7f114d8be8b7c71 ("people tiles"): no People cell flips for 30 s after
 // the last touch (the last flip, 46.5-47.1 s, completed normally), hovering is not input, and the first
@@ -123,7 +123,7 @@ test('every kind of shell input resumes idle tiles',async({page})=>{
  await startPage(page);
  const idle=async()=>{await page.clock.runFor(31000);await expect(grid(page)).toHaveAttribute('data-live-idle','true')};
  await idle();
- await hardware(page,'Start').click();await expect(grid(page)).not.toHaveAttribute('data-live-idle','true');
+ await navigationButton(page,'Start').click();await expect(grid(page)).not.toHaveAttribute('data-live-idle','true');
  await idle();
  await page.keyboard.press('Shift');await expect(grid(page)).not.toHaveAttribute('data-live-idle','true');
  await idle();
@@ -140,7 +140,7 @@ test('the task switcher still pauses live tiles, with or without the idle stop',
  await page.clock.runFor(31000);await expect(grid(page)).toHaveAttribute('data-live-idle','true');
  await expect.poll(async()=>(await snapshot(page,tracked)).every(cell=>cell.rested)).toBe(true);
  // Hold Back: the press wakes the tiles, and the switcher then owns the pause.
- const box=await hardware(page,'Back').boundingBox();
+ const box=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(grid(page)).not.toHaveAttribute('data-live-idle','true');
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();

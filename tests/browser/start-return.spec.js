@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/native-start-return.json',import.meta.url)));
 
 test('production incoming feather retains independent native colored corners in both return directions',async({page},info)=>{
@@ -21,7 +21,7 @@ for(const light of [false,true])test(`physical Start from ${light?'Light':'Dark'
  await page.clock.install();await boot(page,'/?inspect=settings&view=theme');await page.clock.runFor(1300);
  if(light)await page.evaluate(async()=>{const{setBackground}=await import('/src/phone-preferences.js');setBackground('light')});
  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
- await hardware(page,'Start').dispatchEvent('click');await page.clock.runFor(light?745.0647:744.0638);
+ await navigationButton(page,'Start').dispatchEvent('click');await page.clock.runFor(light?745.0647:744.0638);
  const expected={phone:light?[26,56,210,211]:[25,56,211,211],browser:[357,56,99,99]};
  for(const[name,bounds]of Object.entries(expected)){
   const box=await page.locator(`.native-start-${name}`).boundingBox();for(const[i,key]of ['x','y','width','height'].entries())expect(Math.abs(box[key]-bounds[i]),`${name} ${key} at native~744ms`).toBeLessThanOrEqual(2);

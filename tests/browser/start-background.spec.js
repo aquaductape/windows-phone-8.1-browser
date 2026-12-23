@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 // Chromium supplies a synthetic webcam for the camera test.
@@ -33,7 +33,7 @@ async function setBackground(page,index=2){
  await expect(page.locator('.phone')).toHaveAttribute('data-photo','');
  await expect(page.locator('.pf')).toHaveCount(0);
 }
-const start=async page=>{await hardware(page,'Start').click();await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');await settled(page)};
+const start=async page=>{await navigationButton(page,'Start').click();await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');await settled(page)};
 // The photo as Start sees it, sampled where the 480x960 layer is `shift` px up from the display corner (dimmed by `factor`).
 const photo=(page,points,shift,factor)=>page.evaluate(async({points,shift,factor})=>{
  const source=getComputedStyle(document.querySelector('.phone')).getPropertyValue('--start-photo').trim().slice(4,-1),image=new Image();
@@ -76,7 +76,7 @@ test('choose photo opens the picker on albums with Backgrounds after Camera Roll
  await expect(thumbs(page).first()).toHaveCSS('border-top-color','rgb(62, 101, 255)');
  await expect(thumbs(page).first().locator('img')).toHaveAttribute('src','/media/backgrounds/concrete.webp');
  await expect(choose(page).locator(':scope > .pf-bar')).toBeHidden();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(hub(page).getByRole('button',{name:'Backgrounds'})).toBeVisible();
  await expect(choose(page).locator(':scope > .pf-bar')).toBeVisible();
 });
@@ -129,23 +129,23 @@ test('a picked background opens the 1:2 crop page: frame x94..386, y73..655, out
 
 test('Back from the crop page returns to the Backgrounds album, then the albums, then start+theme',async({page})=>{
  await theme(page);await pick(page,5);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.pf.crop')).toHaveCount(0);
  await expect(hub(page).getByRole('heading',{name:'backgrounds'})).toBeVisible();
  await expect(thumbs(page)).toHaveCount(16);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(hub(page).getByRole('button',{name:'Backgrounds'})).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.pf')).toHaveCount(0);
  await expect(page.locator('.native-setting-theme')).toBeVisible();
  await expect(page.locator('.phone')).not.toHaveAttribute('data-photo','');
  // The next Back leaves Settings instead of reopening anything.
- await hardware(page,'Back').click();await expect(page.locator('.native-setting-theme')).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(page.locator('.native-setting-theme')).toHaveCount(0);
 });
 
 test('leaving Settings with the picker open closes it',async({page})=>{
  await theme(page);await pick(page);
- await hardware(page,'Start').click();
+ await navigationButton(page,'Start').click();
  await expect(page.locator('.pf')).toHaveCount(0);
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
 });
@@ -262,10 +262,10 @@ test('Start edit mode keeps the photo in accent tiles and colored tiles unchange
  const editing=await screen(page);
  // The grid is scaled to .9: its accent tiles are still windows onto the photo (never the accent color), the green Music tile is not.
  for(const [x,y] of [[200,100],[100,520],[330,545]])expect(pixel(editing,x,y).join(),`edit mode ${x},${y}`).not.toBe('62,101,255');
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');
  await page.waitForTimeout(800);
- const back=await hardware(page,'Back').boundingBox();
+ const back=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(back.x+back.width/2,back.y+back.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  await expect(page.locator('.task-image .phone[data-photo]:has(.native-start)')).toHaveCount(1);
@@ -277,7 +277,7 @@ test('the camera command in the Start picker photographs, saves to Camera Roll a
  await choose(page).locator('.pf-bar').getByRole('button',{name:'camera'}).click();
  const cam=page.locator('.pf.cam');await expect(cam.locator('video.cam-feed')).toBeVisible();
  await expect.poll(()=>cam.locator('video.cam-feed').evaluate(v=>v.videoWidth)).toBeGreaterThan(0);
- await hardware(page,'Back').click();await expect(hub(page)).toBeVisible();
+ await navigationButton(page,'Back').click();await expect(hub(page)).toBeVisible();
  await choose(page).locator('.pf-bar').getByRole('button',{name:'camera'}).click();
  await expect(cam.getByRole('button',{name:'take photo'})).toBeEnabled();
  await cam.getByRole('button',{name:'take photo'}).click();await cam.getByRole('button',{name:'accept',exact:true}).click();
@@ -285,7 +285,7 @@ test('the camera command in the Start picker photographs, saves to Camera Roll a
  expect(await box(crop.locator('.crop-frame'))).toEqual([94,73,292,582]);
  // The 3:4 still fills the frame height (436 px wide), and Back returns to the picker, where the shot is the Camera Roll cover.
  await expect.poll(()=>box(crop.locator('.crop-frame img')).then(b=>b[3])).toBe(582);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(crop).toHaveCount(0);
  await expect(hub(page).getByRole('button',{name:'Camera Roll'}).locator('img')).toHaveAttribute('src',/^blob:/);
 });

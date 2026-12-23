@@ -11,7 +11,7 @@ export const phoneSuspendSequence=[0,phoneSuspendTiming.entry,{
  commands:rows.map(([time,,bar,y,alpha])=>translated(time,y-bar,alpha))
 },1000];
 
-/** Hardware Start suspends Phone with a shared body and independent app bar. */
+/** The Start button suspends Phone with a shared body and independent app bar. */
 export function playPhoneSuspendExit(root=document,options={}){
  const footer=root.querySelector('.native-phone>footer'),overflow=footer?.style.overflow;
  if(footer)footer.style.overflow='hidden';

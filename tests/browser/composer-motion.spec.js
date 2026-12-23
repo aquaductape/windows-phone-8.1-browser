@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware,settled} from './phone.js';
+import {test,expect,boot,launch,navigationButton,settled} from './phone.js';
 
 async function compose(page,suffix='/') {
  await boot(page,suffix);
@@ -56,16 +56,16 @@ test('the composer field and text keyboard travel together in both directions',a
 test('Back closes an untouched composer while Start and Back preserve an intentionally dismissed keyboard',async({page})=>{
  const draft=await compose(page,'/?demo=sample');
  await expect(page.getByRole('textbox',{name:'Recipient',exact:true})).toBeFocused();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.page-messages')).toBeVisible();
  await page.getByRole('button',{name:'new',exact:true}).click();
  await draft.fill('Keep this draft');
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  const keyboard=page.getByRole('region',{name:'On-screen keyboard'});
  await expect(keyboard).toHaveCount(0);
- await hardware(page,'Start').click();
+ await navigationButton(page,'Start').click();
  await expect(page.locator('.home-session')).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(draft).toHaveValue('Keep this draft');
  await settled(page);
  await expect(keyboard).toHaveCount(0);

@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 import {installCalendarClock,contact,advance} from './calendar-clock.js';
 import {readScreenshot} from './png-ink.js';
 import {monthStart,monthDuration} from '../../src/calendar-grid.js';
@@ -141,7 +141,7 @@ test('NEW EVENT from Year arrives ~330 ms after +, and Cancel/Back drop the page
  const appeared=Date.now()-t0;expect(appeared).toBeGreaterThan(300);expect(appeared).toBeLessThan(900);
  await page.waitForTimeout(800);
  // Back: the page is still there 150 ms later (commands swap), drops, and Year is back by ~350 ms.
- const t1=Date.now();await hardware(page,'Back').click();
+ const t1=Date.now();await navigationButton(page,'Back').click();
  await page.waitForTimeout(150);
  await expect(form).toBeVisible();
  await expect(page.locator('.calendar-year-grid')).toBeVisible({timeout:2000});
@@ -226,7 +226,7 @@ test('details and NEW EVENT name today and tomorrow (native 2026-12-12: "Today" 
   await page.locator('.calendar-month-events .calendar-event-row').click();
   await expect(page.locator('.calendar-details')).toBeVisible({timeout:3000});
   expect(await when.evaluate(el=>el.innerText)).toBe(text);
-  await hardware(page,'Back').click();await expect(page.locator('.calendar-details')).toHaveCount(0,{timeout:3000});
+  await navigationButton(page,'Back').click();await expect(page.locator('.calendar-details')).toHaveCount(0,{timeout:3000});
  }
  // Sun 13 is still selected: the new event's Date field reads "tomorrow".
  await page.getByRole('button',{name:'New event'}).click();
@@ -243,7 +243,7 @@ test('details from Month fade the old commands first and release the row tilt as
  await expect(page.locator('.calendar-details')).toBeVisible({timeout:3000});
  await page.waitForTimeout(800);
  // Back: the page drops and the view returns after ~250 ms (not instantly), with the commands fading first.
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await page.waitForTimeout(100);
  await expect(page.locator('.calendar-details')).toBeVisible();
  await expect(page.locator('.calendar-details')).toHaveCount(0,{timeout:1500});

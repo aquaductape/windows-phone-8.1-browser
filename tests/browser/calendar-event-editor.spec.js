@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 
 // Geometry comes from native recordings 1f179c51 (calendar2), ba0e47ba (calendar3) and cac15f5c (calendar4).
 const near=(box,[x,y,w,h],slack=2)=>{for(const [i,v] of [box.x,box.y,box.width,box.height].entries())if(v!==undefined&&[x,y,w,h][i]!==null)expect(Math.abs(v-[x,y,w,h][i]),`${['x','y','w','h'][i]} ${v} vs ${[x,y,w,h][i]}`).toBeLessThanOrEqual(slack)};
@@ -50,7 +50,7 @@ test('a time makes the event timed: Time, How long, a 15 minute reminder and bus
   await expect(page.getByRole('button',{name:'Calendar',exact:true})).toContainText('Calendar - Microsoft account');
 });
 
-test('CHOOSE AN ITEM lists open for Reminder, How long and Occurs, and hardware Back returns to the form',async({page})=>{
+test('CHOOSE AN ITEM lists open for Reminder, How long and Occurs, and the Back button returns to the form',async({page})=>{
   await newEvent(page);await page.getByText('more details').click();
   await button(page,'Reminder').click();
   await expect(page.getByText('CHOOSE AN ITEM')).toBeVisible();
@@ -59,7 +59,7 @@ test('CHOOSE AN ITEM lists open for Reminder, How long and Occurs, and hardware 
   const tops=(await options.evaluateAll(els=>els.map(e=>e.getBoundingClientRect().top)));
   expect(tops.slice(1).map((y,i)=>Math.round(y-tops[i]))).toEqual(Array(10).fill(70));
   await expect(page.getByRole('option',{name:'4 hours'})).toHaveCSS('color','rgb(62, 101, 255)');
-  await hardware(page,'Back').click();await expect(page.getByText('CHOOSE AN ITEM')).toHaveCount(0);await expect(button(page,'Reminder')).toHaveText('4 hours');
+  await navigationButton(page,'Back').click();await expect(page.getByText('CHOOSE AN ITEM')).toHaveCount(0);await expect(button(page,'Reminder')).toHaveText('4 hours');
   await button(page,'Reminder').click();await page.getByRole('option',{name:'15 minutes'}).click();await expect(button(page,'Reminder')).toHaveText('15 minutes');
   await button(page,'How long').click();
   await expect(page.getByRole('option')).toHaveText(['0 minutes','30 minutes','1 hour','90 minutes','2 hours','all day','custom']);
@@ -122,7 +122,7 @@ test('saving puts the event in its week; its details can be edited and deleted',
   await button(page,'Reminder').click();await page.getByRole('option',{name:'15 minutes'}).click();
   await button(page,'Save event').click();
   await expect(page.locator('.calendar-details-row').filter({hasText:'Reminder:'})).toContainText('15 minutes');
-  await hardware(page,'Back').click();await expect(page.getByText('EVENT DETAILS')).toHaveCount(0);
+  await navigationButton(page,'Back').click();await expect(page.getByText('EVENT DETAILS')).toHaveCount(0);
   await expect(page.locator('.calendar-week-day.calendar-today')).toContainText('1 event');
   await page.getByRole('button',{name:/Dentist/}).click();
   await button(page,'Delete event').click();

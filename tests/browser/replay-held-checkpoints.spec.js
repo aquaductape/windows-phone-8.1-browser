@@ -58,9 +58,9 @@ test('hardware-area holds and post-release frames retain separate images and the
  // The explicit Back mapping belongs to this synthetic surface. It does not
  // identify an unreviewed native skin interaction by its coordinates alone.
  await page.route('**/',route=>route.fulfill({contentType:'text/html',body:`<!doctype html>
-  <style>body,h1{margin:0}.display{width:480px;height:800px;background:#333}.hardware{position:absolute;left:20px;top:820px}.hardware button{width:80px;height:44px}</style>
+  <style>body,h1{margin:0}.display{width:480px;height:800px;background:#333}.navigation-bar{position:absolute;left:20px;top:820px}.navigation-bar button{width:80px;height:44px}</style>
   <main class="phone native-start-phone"><div class="home-pane-start"><div class="display"><h1>Idle</h1></div></div>
-   <nav class="hardware"><button aria-label="Back">Back</button></nav>
+   <nav class="navigation-bar"><button aria-label="Back">Back</button></nav>
   </main>
   <script>
    const button=document.querySelector('button'),display=document.querySelector('.display'),title=document.querySelector('h1');

@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,launch,settled} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 
 // Native evidence: scratchpad phone-journey 04-35 and 50-55 (the NEW/EDIT MICROSOFT ACCOUNT CONTACT form and its pages on the
@@ -10,7 +10,7 @@ const rect=async(page,locator)=>{
 };
 const keyboard=page=>page.locator('.soft-keyboard');
 const key=(page,name)=>keyboard(page).locator(`[data-key="${name}"]`);
-const back=page=>hardware(page,'Back').click();
+const back=page=>navigationButton(page,'Back').click();
 // The page on top owns the bar; pages below it stay mounted but inert.
 const bar=(page,name)=>page.locator('.cf-page:not([inert]) .cf-bar').getByRole('button',{name,exact:true});
 async function openForm(page){

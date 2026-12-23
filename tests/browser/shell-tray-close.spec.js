@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test, expect, boot, hardware, launch} from './phone.js';
+import {test, expect, boot, navigationButton, launch} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 const fixture = name => readScreenshot(readFileSync(new URL(`../fixtures/shell-controls/${name}.png`, import.meta.url)));
@@ -44,7 +44,7 @@ test('signal and battery match the recorded pixels in both trays, including when
 test('Recents shows the system tray over a fullscreen app and the native close mark during a held press', async ({page}) => {
   await boot(page);
   await launch(page, 'Music', '.native-music');
-  const back = await hardware(page, 'Back').boundingBox();
+  const back = await navigationButton(page, 'Back').boundingBox();
   await page.mouse.move(back.x + back.width / 2, back.y + back.height / 2);
   await page.mouse.down();
   const recents = page.getByRole('region', {name: 'Recent apps'});

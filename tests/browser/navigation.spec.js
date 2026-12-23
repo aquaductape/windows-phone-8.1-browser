@@ -1,4 +1,4 @@
-import {test, expect, boot, settled, hardware, launch, apps, drag} from './phone.js';
+import {test, expect, boot, settled, navigationButton, launch, apps, drag} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 test('Back dismisses the soft keyboard before leaving a composer, and preserves its draft', async ({page}) => {
@@ -10,12 +10,12 @@ test('Back dismisses the soft keyboard before leaving a composer, and preserves 
   const draft = page.getByRole('textbox', {name: 'type a text message', exact: true});
   await draft.fill('This draft must survive Back');
   await expect(page.getByRole('region', {name: 'On-screen keyboard'})).toBeVisible();
-  await hardware(page, 'Back').click();
+  await navigationButton(page, 'Back').click();
   await expect(page.getByRole('region', {name: 'On-screen keyboard'})).toHaveCount(0);
   await expect(draft).toHaveValue('This draft must survive Back');
   await page.getByRole('button', {name: 'Choose recipient', exact: true}).click();
   await expect(page.locator('.page-pick-contact')).toBeVisible();
-  await hardware(page, 'Back').click();
+  await navigationButton(page, 'Back').click();
   await expect(page.locator('.page-compose')).toBeVisible();
   await expect(draft).toHaveValue('This draft must survive Back');
   await expect(page.getByRole('textbox', {name: 'Recipient', exact: true})).toHaveValue('Alex Johnson');
@@ -24,7 +24,7 @@ test('Back dismisses the soft keyboard before leaving a composer, and preserves 
 test('Start supersedes an app launch and no stale route or account alert returns', async ({page}) => {
   await boot(page);
   await page.getByRole('button', {name: 'Store', exact: true}).click();
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden', 'false');
   // Negative assertion spans the superseded exit, splash, and account-alert deadlines.
   await page.waitForTimeout(2200);
@@ -37,10 +37,10 @@ test('Back closes a network alert before the app, then returns to Start', async 
   await boot(page);
   await page.getByRole('button', {name: 'Store', exact: true}).click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
-  await hardware(page, 'Back').click();
+  await navigationButton(page, 'Back').click();
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   await expect(page.locator('.page-store')).toBeVisible();
-  await hardware(page, 'Back').click();
+  await navigationButton(page, 'Back').click();
   await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden', 'false');
 });
 
@@ -58,7 +58,7 @@ test('alphabet jump keeps Search fixed, aligns S at native y33, and Start remove
   expect(marker.y).toBeCloseTo(33, 0);
   expect(search.y).toBeCloseTo(56, 0);
   await page.getByRole('button', {name: 'Jump to S', exact: true}).click();
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await expect(grid).toHaveCount(0);
   await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden', 'false');
   await page.waitForTimeout(800);
@@ -119,10 +119,10 @@ test('soft keys edit an app search, fields remain selectable, and Emoji is inert
   await expect(field).toHaveValue('Q');
   await expect(page.getByRole('button', {name: 'Emoji', exact: true})).toBeDisabled();
   await expect(field).toHaveCSS('user-select', 'text');
-  await hardware(page, 'Back').click();
+  await navigationButton(page, 'Back').click();
   await expect(page.getByRole('region', {name: 'On-screen keyboard'})).toHaveCount(0);
   await expect(field).toHaveValue('Q');
-  await hardware(page, 'Back').click();
+  await navigationButton(page, 'Back').click();
   await expect(field).toHaveCount(0);
   await expect(page.getByRole('button', {name: 'Search apps', exact: true})).toBeVisible();
 });

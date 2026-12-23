@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 
 test('Photos keeps an empty library while Start cycles its sample photos; Camera Roll tilts and Back returns to Albums',async({page})=>{
  await boot(page);
@@ -21,7 +21,7 @@ test('Photos keeps an empty library while Start cycles its sample photos; Camera
  await expect(tile).toHaveAttribute('data-control-contact','');await expect(tile).not.toHaveCSS('transform','none');
  await touch('touchEnd');await expect(hub.getByRole('heading',{name:'camera roll'})).toBeVisible();
  await expect(hub.locator('header p')).toBeHidden();
- await hardware(page,'Back').click();await expect(tile).toBeVisible();await expect(hub.locator('.photo-tabs button').first()).toHaveText('albums');
+ await navigationButton(page,'Back').click();await expect(tile).toBeVisible();await expect(hub.locator('.photo-tabs button').first()).toHaveText('albums');
  await hub.getByRole('button',{name:'favorites',exact:true}).click();
  await expect(hub.getByRole('button',{name:'learn more'})).toBeVisible();
  await hub.getByRole('button',{name:'learn more'}).click();
@@ -30,8 +30,8 @@ test('Photos keeps an empty library while Start cycles its sample photos; Camera
  await setup.getByRole('button',{name:'custom',exact:true}).click();
  await setup.getByRole('button',{name:'Data Sense savings'}).click();
  await expect(setup.getByRole('button',{name:'automatic'})).toHaveAttribute('aria-pressed','true');
- // Native hardware Back from this expanded picker returns to the first-run question.
- await hardware(page,'Back').click();await expect(setup.getByRole('button',{name:'recommended'})).toBeVisible();
+ // The native Back button from this expanded picker returns to the first-run question.
+ await navigationButton(page,'Back').click();await expect(setup.getByRole('button',{name:'recommended'})).toBeVisible();
 });
 
 test('a held Photos swipe moves its current body and title separately, and a second swipe advances the pending destination',async({page})=>{
@@ -63,9 +63,9 @@ test('OneDrive opens its account prompt from the Photos album and Cancel keeps t
  await expect(prompt).toBeVisible();await prompt.getByRole('button',{name:'cancel',exact:true}).click();
  await expect(page.locator('.route-session[data-active=true] .drive-files')).toBeVisible();
  // e7cfbf38: after a cold launch one more automatic sign-in request follows Cancel.
- await expect(prompt).toBeVisible();await hardware(page,'Back').click();
+ await expect(prompt).toBeVisible();await navigationButton(page,'Back').click();
  await expect(page.getByRole('button',{name:/The folder can't be displayed/})).toBeEnabled();
- await hardware(page,'Back').click();await expect(hub.locator('.photo-tabs button').first()).toHaveText('albums');
+ await navigationButton(page,'Back').click();await expect(hub.locator('.photo-tabs button').first()).toHaveText('albums');
 });
 
 test('IE keeps custom first-run choices after reload without changing host browser preferences',async({page})=>{

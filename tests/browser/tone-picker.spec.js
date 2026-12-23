@@ -1,4 +1,4 @@
-import {test,expect,boot,apps,hardware,settled} from './phone.js';
+import {test,expect,boot,apps,navigationButton,settled} from './phone.js';
 
 async function openSounds(page){
  await boot(page);await apps(page);await page.getByRole('button',{name:'Settings',exact:true}).click();
@@ -10,7 +10,7 @@ test('f0f85e54: both sound fields tilt on hold, and Back closes each picker with
  const audioRequests=[];page.on('request',r=>{if(/\/native\/(?:alarms|alerts)\//.test(r.url()))audioRequests.push(r.url())});
  const root=await openSounds(page),cdp=await page.context().newCDPSession(page);
  const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]});
- const dialog=root.getByRole('dialog',{name:'CHOOSE AN ITEM'}),back=hardware(page,'Back');
+ const dialog=root.getByRole('dialog',{name:'CHOOSE AN ITEM'}),back=navigationButton(page,'Back');
  for(const [name,x,y,mx,my,wait] of [['Pure',45,366,51,365,350],['Windows reminder',42,569,47,570,420]]){
   const field=root.getByRole('button',{name,exact:true});
   await touch('touchStart',x,y);await page.waitForTimeout(wait);
@@ -52,7 +52,7 @@ test('selecting a sound updates its field and Settings summary; previews toggle 
  await expect.poll(()=>button(root,'manage app sounds').boundingBox().then(r=>r&&Math.round(r.y))).toBe(645);
  const alerts=root.getByRole('checkbox',{name:'System alerts'});await expect(alerts).toBeChecked();await alerts.click();await expect(alerts).not.toBeChecked();
  await button(root,'manage app sounds').click();await expect(page.locator('.native-setting-notifications')).toBeVisible();
- await hardware(page,'Back').click();await expect(button(root,'manage app sounds')).toBeInViewport();await expect(alerts).not.toBeChecked();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();await expect(button(root,'manage app sounds')).toBeInViewport();await expect(alerts).not.toBeChecked();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.settings-native-list>button').filter({hasText:'ringtones+sounds'})).toContainText('Silk');
 });

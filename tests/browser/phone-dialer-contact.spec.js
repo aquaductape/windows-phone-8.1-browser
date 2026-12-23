@@ -1,4 +1,4 @@
-import {test, expect, boot, hardware, launch, settled} from './phone.js';
+import {test, expect, boot, navigationButton, launch, settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 async function hold(page, x, y) {
@@ -38,7 +38,7 @@ test('81b895a9 switches Phone pivots on release, highlights the keypad command a
   await page.mouse.up();await expect(number).toHaveText('4');
   await page.getByRole('button',{name:'Delete number'}).click();await expect(number).toBeEmpty();
   await key.focus();await key.press('Enter');await expect(number).toHaveText('4');
-  await hardware(page,'Back').click();await expect(heading).toBeVisible();await expect(heading).toHaveText('speed dial');await settled(page);
+  await navigationButton(page,'Back').click();await expect(heading).toBeVisible();await expect(heading).toHaveText('speed dial');await settled(page);
   const more=page.locator('.native-phone-more');
   await more.click();await expect(more).toHaveAttribute('aria-expanded','true');
   const footer=page.locator('.native-phone footer'), options=page.locator('.phone-options');
@@ -54,7 +54,7 @@ test('speed dial uses its saved contact number after an unrelated keypad entry',
   await boot(page,'/?demo=sample');await launch(page,'Phone','.native-phone');
   const button=name=>page.getByRole('button',{name,exact:true});
   await button('keypad').click();await button('Dial 9').click();
-  await hardware(page,'Back').click();await button('speed dial').click();await button('add').click();
+  await navigationButton(page,'Back').click();await button('speed dial').click();await button('add').click();
   await expect(page.getByText('ADD TO SPEED DIAL',{exact:true})).toBeVisible();
   // One saved number is added directly; the row keeps the contact's name and the number's kind.
   await page.getByRole('button',{name:/Alex Morgan/}).click();await expect(page.locator('.native-phone')).toBeVisible();await settled(page);

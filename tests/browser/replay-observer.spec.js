@@ -1,4 +1,4 @@
-import {test,expect,hardware} from './phone.js';
+import {test,expect,navigationButton} from './phone.js';
 import {replayRecording} from '../replay/runner.js';
 
 test('the replay observer sees an actual Action Center release and excludes documented setup contacts',async({page},info)=>{
@@ -10,7 +10,7 @@ test('the replay observer sees an actual Action Center release and excludes docu
   async setup(page){
    await page.getByRole('button',{name:'Open action center',exact:true}).click();
    await expect(page.getByRole('dialog',{name:'Action center',exact:true})).toBeVisible();
-   await hardware(page,'Back').click();
+   await navigationButton(page,'Back').click();
    await expect(page.getByRole('dialog',{name:'Action center',exact:true})).toBeHidden();
    return{description:'Open and close Action Center with real setup clicks, then discard their observed contacts.'};
   }});

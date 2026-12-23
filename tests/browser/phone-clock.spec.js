@@ -1,4 +1,4 @@
-import {test,expect,boot,apps,hardware,launch,settled} from './phone.js';
+import {test,expect,boot,apps,navigationButton,launch,settled} from './phone.js';
 
 test.use({timezoneId:'America/Los_Angeles',reducedMotion:'reduce'});
 const tray=page=>page.locator('.display>.status-bar time');
@@ -9,14 +9,14 @@ test('all native app trays show the same local system time across navigation',as
  await apps(page);await expect(tray(page)).toHaveText('2:07');
  await page.getByRole('button',{name:'Jump to A',exact:true}).click();
  await expect(page.locator('.native-jump-time time')).toHaveText('2:07');
- await hardware(page,'Back').click();await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Back').click();await navigationButton(page,'Start').click();await settled(page);
  await launch(page,'Office','.native-office');await expect(page.locator('.office-time time')).toHaveText('2:07');
  await page.getByRole('button',{name:'Open action center',exact:true}).click();
  await expect(page.locator('.ac-tray time')).toHaveText('2:07');
- await hardware(page,'Back').click();await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Back').click();await navigationButton(page,'Start').click();await settled(page);
  await launch(page,'Music','.native-music');await page.getByRole('button',{name:'songs',exact:true}).click();
  await expect(page.locator('.music-detail-tray time')).toHaveText('2:07');
- await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Start').click();await settled(page);
  await launch(page,'Games','.native-games');await expect(page.locator('.games-tray time')).toHaveText('2:07');
 });
 
@@ -27,7 +27,7 @@ test('minute rollover updates both the live tray and an already-open alphabet ov
  await expect(tray(page)).toHaveText('12:59');await expect(page.locator('.native-jump-time time')).toHaveText('12:59');
  await page.clock.fastForward(await page.evaluate(()=>60000-Date.now()%60000)+1);
  await expect(tray(page)).toHaveText('1:00');await expect(page.locator('.native-jump-time time')).toHaveText('1:00');
- await hardware(page,'Back').click();await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Back').click();await navigationButton(page,'Start').click();await settled(page);
  await launch(page,'Calendar','.native-calendar');await expect(tray(page)).toHaveText('1:00');
  await page.getByRole('button',{name:'Open action center',exact:true}).click();await expect(page.locator('.ac-tray time')).toHaveText('1:00');
 });

@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 async function open(page){await boot(page);await launch(page,'Calendar','.native-calendar')}

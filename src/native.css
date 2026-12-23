@@ -66,7 +66,7 @@
 @font-face{font-family:'Segoe WP';src:url('/fonts/segoe-wp-semibold.woff2') format('woff2');font-weight:600 900;font-display:swap}
 @font-face{font-family:'Segoe WP Semilight';src:url('/fonts/segoe-wp-semilight.woff2') format('woff2');font-weight:350;font-display:swap}
 :root{font-family:'Segoe WP','Segoe UI',sans-serif}
-.hardware-glyph{width:var(--hardware-glyph,11.25cqw);height:var(--hardware-glyph,11.25cqw);object-fit:contain}
+.navigation-bar-glyph{width:var(--navigation-bar-glyph,11.25cqw);height:var(--navigation-bar-glyph,11.25cqw);object-fit:contain}
 .account-app-icon{width:24cqw;height:24cqw;object-fit:contain}
 .native-recipient{display:flex;align-items:center;gap:1.6cqw;height:13.333333cqw;border-bottom:1px solid #fff;margin-top:0;font-size:5cqw}
 .native-recipient .text-input{background:#000;color:#fff;padding:0;height:10cqw;font-size:5cqw}
@@ -76,10 +76,10 @@
 .message-compose .text-input{box-sizing:border-box;resize:none;border:0;width:69cqw;min-height:10cqw;max-height:30cqw;height:10cqw;padding:1.3cqw 1.7cqw;line-height:6.25cqw;font-size:5cqw;font-weight:400;border-radius:0;overflow-y:auto;background:#fff;color:#000}
 .message-compose:after{content:'';position:absolute;right:7.5cqw;bottom:2.5cqw;border-left:3cqw solid transparent;border-top:2.5cqw solid #fff}
 .page-compose{padding-bottom:0}
-.phone,.hardware{border:0}
+.phone,.navigation-bar{border:0}
 .scroll-surface{position:relative}
 
-.hardware-glyph{opacity:.48}.hardware button:active .hardware-glyph{opacity:1}
+
 .app-command:disabled{opacity:.35;cursor:default}
 .message-compose:not(:focus-within) .text-input{background:#bfbfbf}
 .message-compose:not(:focus-within):after{border-top-color:#bfbfbf}

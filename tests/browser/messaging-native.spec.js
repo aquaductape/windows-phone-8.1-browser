@@ -1,9 +1,9 @@
-import {test,expect,boot,launch,hardware,settled} from './phone.js';
+import {test,expect,boot,launch,navigationButton,settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 
 async function messaging(page){await boot(page);await launch(page,'Messaging','.page-messages');}
-const back=page=>hardware(page,'Back').click();
+const back=page=>navigationButton(page,'Back').click();
 const btn=(page,name)=>page.getByRole('button',{name,exact:true});
 const path=(x,y,dx=4)=>[[0,x,y],[160,x,y],[235,x+dx,y+1],[440,x+dx,y+1],[490,x,y],[560,x,y],[561,x,y]];
 

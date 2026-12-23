@@ -26,8 +26,8 @@ export async function settled(page) {
   });
 }
 
-export function hardware(page, name) {
-  return page.getByRole('navigation', {name: 'Physical phone buttons'}).getByRole('button', {name, exact: true});
+export function navigationButton(page, name) {
+  return page.getByRole('navigation', {name: 'Navigation bar'}).getByRole('button', {name, exact: true});
 }
 
 export async function launch(page, name, selector) {

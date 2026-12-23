@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch} from './phone.js';
+import {test,expect,boot,navigationButton,launch} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 test('a fresh tap on All Settings 125 ms after the drawer drag opens Settings',async({page})=>{
@@ -45,7 +45,7 @@ test('pulling tracks the handle and clipped native body, then Back restores Star
  await page.mouse.move(240,620,{steps:12});await page.mouse.up();
  await expect.poll(async()=> (await panel.boundingBox()).height).toBeCloseTo(800,0);
  await expect(page.locator('.content')).toHaveAttribute('inert','');
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(panel).toBeHidden();
  await expect(page.locator('.content')).not.toHaveAttribute('inert','');
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
@@ -74,11 +74,11 @@ test('top-edge pull also works over an app that owns its full-screen tray',async
  const panel=page.getByRole('dialog',{name:'Action center',exact:true});
  await page.getByRole('button',{name:'Open action center',exact:true}).click();
  await expect(panel).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(panel).toBeHidden();
  await pull(page);
  await expect(panel).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(panel).toBeHidden();
  await expect(page.locator('.native-office')).toBeVisible();
 });
@@ -89,7 +89,7 @@ test('All settings closes the panel and Back returns to the underlying app',asyn
  await page.getByRole('button',{name:'ALL SETTINGS',exact:true}).click();
  await expect(page.getByRole('dialog',{name:'Action center',exact:true})).toBeHidden();
  await expect(page.locator('.page-settings')).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.page-messages')).toBeVisible();
 });
 

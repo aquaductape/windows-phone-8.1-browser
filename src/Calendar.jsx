@@ -311,7 +311,7 @@ export default function Calendar(props){
     barTimer=setTimeout(()=>{if(!editor())return;setBarEditor(true);onSettled(()=>{if(editor())runTimeline(commands,editorOpen.commands,slideY,editorOpen.swapAt)})},editorOpen.swapAt);
   }
   function cancelEditor(){closeKeyboard();clearTimeout(timer);clearTimeout(barTimer);stop('editor');stopKeyframes(bar);stopKeyframes(commands);setEditorClosing(false);setEditor(false);setBarEditor(false);setEditorReady(false);setPicker(null);onSettled(()=>{if(view()==='week')paintWeekPose(weekCurrent||weekGridPose(expanded()));headingPaint(0)})}
-  // Cancel and hardware Back (native Year, e2af9269): commands fade and swap, the page drops accelerating, then the view returns.
+  // Cancel and the Back button (native Year, e2af9269): commands fade and swap, the page drops accelerating, then the view returns.
   function closeEditor(){
     if(editorClosing())return;
     if(reduced()||!editorReady()||!form||picker())return cancelEditor();

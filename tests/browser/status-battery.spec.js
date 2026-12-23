@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 
 // The tray battery follows the Battery Status API with the original UIXMobileAssets480x800 SYSTRAY.BATTERY glyphs:
 // battery-0..11 unplugged (11 = full), battery-c1..c10 charging, and the emulator's full-on-power glyph ("battery").
@@ -38,11 +38,11 @@ test('without the Battery Status API the tray keeps the full-on-power glyph and 
  await expect(page.locator('.ac-percentage')).toHaveText('100%');
 });
 
-test('the hardware buttons draw vector glyphs',async({page})=>{
+test('the navigation bar buttons draw vector glyphs',async({page})=>{
  await boot(page);
  for(const [name,file] of [['Back','back'],['Start','start'],['Search','search']]){
-  const glyph=hardware(page,name).locator('img');
-  await expect(glyph).toHaveAttribute('src',`/native/hardware-${file}.svg`);
+  const glyph=navigationButton(page,name).locator('img');
+  await expect(glyph).toHaveAttribute('src',`/native/navigation-${file}.svg`);
   expect(await glyph.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
  }
 });

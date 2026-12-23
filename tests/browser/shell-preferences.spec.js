@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,apps,hardware,settled} from './phone.js';
+import {test,expect,boot,apps,navigationButton,settled} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 const native=JSON.parse(readFileSync(new URL('../fixtures/native-shell-preferences.json',import.meta.url)));
@@ -15,11 +15,11 @@ test.use({reducedMotion:'reduce'});
 test('Light background survives leaving Settings and colors Start, Apps and shell glyphs',async({page})=>{
  await boot(page);await theme(page);
  await page.locator('.setting-choice').first().click();await page.getByRole('dialog',{name:'BACKGROUND',exact:true}).getByRole('button',{name:'light',exact:true}).click();
- await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Start').click();await settled(page);
  await expect(page.locator('.phone')).toHaveAttribute('data-theme','light');
  await expect(page.locator('.native-start')).toHaveCSS('background-color','rgb(255, 255, 255)');
  await expect(page.locator('.native-start-phone')).toHaveCSS('background-color','rgb(62, 101, 255)');
- await expect(page.locator('.hardware')).toHaveCSS('background-color','rgb(31, 31, 31)');
+ await expect(page.locator('.navigation-bar')).toHaveCSS('background-color','rgb(0, 0, 0)');
  await expect(page.locator('.display>.status-bar')).toHaveCSS('color','rgb(102, 102, 102)');
  const image=readScreenshot(await page.locator('.display').screenshot());
  expect(rgb(image,240,150)).toEqual(native.lightStart.background);
@@ -32,7 +32,7 @@ test('Light background survives leaving Settings and colors Start, Apps and shel
 
 test('compact Apps retain native52px icons,64px pitch and32px label ink; Off restores normal metrics',async({page},info)=>{
  await boot(page);await theme(page);await page.getByRole('switch',{name:'Show more Tiles',exact:true}).click();
- await hardware(page,'Start').click();await settled(page);await apps(page);
+ await navigationButton(page,'Start').click();await settled(page);await apps(page);
  await expect(page.locator('.native-apps')).toHaveAttribute('data-more-tiles','true');
  const rows=page.locator('.native-app-column button');
  for(let i=0;i<11;i++){
@@ -48,8 +48,8 @@ test('compact Apps retain native52px icons,64px pitch and32px label ink; Off res
   for(const key of ['left','top','right','bottom'])near(icon[key],row.icon[key],`${row.name} icon ${key}`,2);
  }
  await info.attach('compact-apps-native-ink',{body:JSON.stringify(measurements,null,2),contentType:'application/json'});
- await hardware(page,'Start').click();await settled(page);await theme(page);
- await page.getByRole('switch',{name:'Show more Tiles',exact:true}).click();await hardware(page,'Start').click();await settled(page);await apps(page);
+ await navigationButton(page,'Start').click();await settled(page);await theme(page);
+ await page.getByRole('switch',{name:'Show more Tiles',exact:true}).click();await navigationButton(page,'Start').click();await settled(page);await apps(page);
  await expect(page.locator('.native-apps')).toHaveAttribute('data-more-tiles','false');
  for(let i=0;i<3;i++){const b=await rows.nth(i).boundingBox();near(b.x,86,`normal row${i} x`,.1);near(b.y,57+i*74,`normal row${i} y`,.1);near(b.height,62,`normal row${i} height`,.1)}
  near((await page.locator('.native-app-item .native-app-name').first().boundingBox()).x,165,'normal label x',.1);

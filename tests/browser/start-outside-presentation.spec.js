@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 
 const source=JSON.parse(readFileSync(new URL('../fixtures/measurements/start-customization/outside-dismiss-profile.json',import.meta.url)));
 async function editor(page){
@@ -30,7 +30,7 @@ test('outside controls persist through the last native old frame and disappear a
 for(const mode of ['Back','navigation','density'])test(`${mode} cancels a pending outside cut without a stale outside exit`,async({page})=>{
  await editor(page);await blank(page);await page.clock.runFor(20);
  if(mode==='Back')await page.keyboard.press('Escape');
- if(mode==='navigation')await hardware(page,'Search').dispatchEvent('click');
+ if(mode==='navigation')await navigationButton(page,'Search').dispatchEvent('click');
  if(mode==='density')await page.evaluate(async()=>{const{setMoreTiles}=await import('/src/start-density.js');setMoreTiles(true)});
  await page.clock.runFor(900);
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');await expect(page.locator('.native-start')).toHaveAttribute('data-presented','false');

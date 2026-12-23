@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {performance} from 'node:perf_hooks';
-import {test,expect,boot,settled,hardware} from './phone.js';
+import {test,expect,boot,settled,navigationButton} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
@@ -113,7 +113,7 @@ test('background selection contracts before committing the new theme at the nati
 test('Back closes Settings detail controls as independent native columns',async({page})=>{
  await boot(page);await page.getByRole('button',{name:'Open action center',exact:true}).click();await page.getByRole('button',{name:'ALL SETTINGS',exact:true}).click();await settled(page);
  await page.locator('.settings-native-list>button').filter({hasText:'ringtones+sounds'}).click();await expect(page.locator('.native-setting-ringtones')).toBeVisible();await page.waitForTimeout(500);
- await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await hardware(page,'Back').click();await page.clock.runFor(110);
+ await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await navigationButton(page,'Back').click();await page.clock.runFor(110);
  const header=page.locator('.native-setting-ringtones [data-list-header]'),field=page.locator('.native-setting-ringtones [data-list-item]').first();
  await expect(header).toHaveAttribute('style',/matrix3d/);await expect(field).toHaveAttribute('style',/matrix3d/);
  expect(await header.evaluate(el=>el.style.transform)).not.toBe(await field.evaluate(el=>el.style.transform));
@@ -130,8 +130,8 @@ test('Settings forward navigation preserves the native column departure, black i
  await page.clock.runFor(300);await expect(page.locator('.native-setting-theme')).toHaveCSS('opacity','1');
 });
 
-test('hardware Start cancels an in-flight Settings forward navigation',async({page})=>{
+test('the Start button cancels an in-flight Settings forward navigation',async({page})=>{
  await boot(page);await page.getByRole('button',{name:'Open action center',exact:true}).click();await page.getByRole('button',{name:'ALL SETTINGS',exact:true}).click();await settled(page);await page.waitForTimeout(550);
- await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await page.locator('.settings-native-list>button').filter({hasText:'start+theme'}).click();await page.clock.runFor(350);await hardware(page,'Start').click();await page.clock.runFor(1400);
+ await page.clock.install();await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));await page.locator('.settings-native-list>button').filter({hasText:'start+theme'}).click();await page.clock.runFor(350);await navigationButton(page,'Start').click();await page.clock.runFor(1400);
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');await expect(page.locator('.native-setting-theme')).toHaveCount(0);await expect(page.locator('.content')).not.toHaveAttribute('inert');
 });

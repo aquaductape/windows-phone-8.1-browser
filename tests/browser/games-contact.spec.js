@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch} from './phone.js';
+import {test,expect,boot,navigationButton,launch} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 import {readFileSync} from 'node:fs';
@@ -32,7 +32,7 @@ test('f46b7fb8 holds the Games store tile and Social row, and horizontal manipul
  await expectStoreBounds(page,[34,385,91,444]);
  await expect(page.getByRole('alertdialog')).toHaveCount(0);await page.mouse.up();
  let dialog=page.getByRole('alertdialog');await expect(dialog).toContainText("Can't connect");
- await hardware(page,'Back').click();await expect(dialog).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(dialog).toHaveCount(0);
  await hold(page,46,411,53,413);await page.mouse.move(365,407,{steps:12});await page.mouse.up();
  const join=page.locator('.games-join');
  await expect(hub).toHaveAttribute('data-social','true');await expect.poll(async()=>Math.round((await join.boundingBox()).x)).toBe(24);

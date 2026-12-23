@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,launch,settled} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 // Native evidence: scratchpad journey 36-40 and 55-56 (the contact card and People list of the emulator), recording
@@ -116,13 +116,13 @@ test('the call, text, email, map and edit rows act like the native card',async({
   await openProfile(page);
   await button(page,'edit').click();
   await expect(page.locator('.page-editcontact')).toBeVisible();await settled(page);
-  await hardware(page,'Back').click();await expect(page.locator('.contact-profile')).toBeVisible();await settled(page);
+  await navigationButton(page,'Back').click();await expect(page.locator('.contact-profile')).toBeVisible();await settled(page);
   await page.locator('.cp-action',{hasText:'send email'}).first().click();
   await expect(page.getByRole('alertdialog',{name:'Microsoft account'})).toBeVisible();
-  await hardware(page,'Back').click();await expect(page.getByRole('alertdialog')).toBeHidden();
+  await navigationButton(page,'Back').click();await expect(page.getByRole('alertdialog')).toBeHidden();
   await page.locator('.cp-action',{hasText:'map work address'}).click();
   await expect(page.getByRole('alertdialog',{name:"Can't connect"})).toBeVisible();
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await page.locator('.cp-action',{hasText:'call work'}).click();
   const call=page.locator('.route-session[data-active="true"] .call-screen');
   await expect(call.getByRole('heading')).toHaveText('Designer Avery Brooks Jr.');
@@ -172,7 +172,7 @@ test('the ROOMS plus opens the native ADD NEW page and Back returns to ROOMS',as
   const image=await shot(page);
   near(bandTops(image,[20,300,40,75],white),[55]);
   near(bandTops(image,[20,300,100,300],a=>a>150),[128,166,215,253],2);
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(add).toBeHidden();
   await expect(page.locator('.route-session[data-active=true] .people-pane[aria-hidden=false]')).toHaveAttribute('aria-label','ROOMS');
 });
@@ -183,6 +183,6 @@ test('the CONTACTS menu lists settings and add an account and Back closes it',as
   const menu=page.locator('.people-bottom-bar .more-options button');
   await expect(menu).toHaveText(['settings','add an account']);
   await expect.poll(()=>rect(page,page.locator('.people-bottom-bar'))).toEqual([0,472,480,328]);
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(menu).toHaveCount(0);await expect(page.locator('.people-hub')).toBeVisible();
 });

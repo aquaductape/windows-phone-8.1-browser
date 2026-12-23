@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 test('the first touch after flinging Applications opens photos+camera exactly once',async({page})=>{
@@ -19,7 +19,7 @@ test('the first touch after flinging Applications opens photos+camera exactly on
  expect(await page.evaluate(()=>document.elementFromPoint(85,397)?.closest('button')?.textContent)).toBe('photos+camera');
  await touch('touchStart',85,397);await page.waitForTimeout(90);await touch('touchEnd');
  await expect(page.locator('.route-session[data-active=true] .native-setting-photo-settings')).toBeVisible();
- await settled(page);await hardware(page,'Back').click();
+ await settled(page);await navigationButton(page,'Back').click();
  await expect(photos).toBeVisible();await expect(root.getByRole('button',{name:'system',exact:true})).toBeVisible();
 });
 
@@ -69,6 +69,6 @@ for(const height of [884,1254])test(`Settings rows still tilt after two Back ret
   const offsets=await page.evaluate(()=>window.releasedRowTrace);
   expect(offsets?.length).toBeGreaterThan(0);expect(Math.max(...offsets)).toBeLessThan(1);
   await expect(page.locator('.route-session[data-active="true"] .native-setting-'+route)).toBeVisible();
-  await settled(page);await hardware(page,'Back').click();
+  await settled(page);await navigationButton(page,'Back').click();
  }
 });

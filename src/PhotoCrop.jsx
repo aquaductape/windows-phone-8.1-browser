@@ -16,7 +16,7 @@ import './photo-crop.css';
  *   portrait          Start background: the frame is 292x582 (x94, y73) and the page shows only the signal bars above it (until saved);
  *                     onDone gets a 480x960 JPEG data: URL. Dimming outside the frame is x0.39, x0.064 once saved.
  *   onDone(url)       ✓ was pressed: url is a square JPEG data: URL (at most 640 px, 384 px for typical photos).
- *   onCancel()        hardware Back was pressed (through registerBack's function) or the picture could not be loaded or
+ *   onCancel()        the Back button was pressed (through registerBack's function) or the picture could not be loaded or
  *                     exported. The page has no cancel button: native Back leaves it.
  *   active, overlay   as for Camera (see Camera.jsx).
  *   registerBack(fn)  fn() -> true when Back was used: ignored while the crop is saved, otherwise onCancel is called (when given);

@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 
 const activePane=page=>page.locator('.route-session[data-active=true] .people-pane[aria-hidden=false]');
@@ -35,7 +35,7 @@ test('Family Room tilts, hands a long excursion to the panorama, and recovers on
  await expect(activePane(page)).toHaveAttribute('aria-label','ROOMS');
  await replayPointerPath(page,hold(44,219,7,1));await expect(page.locator('.family-room-view')).toBeVisible();
  // c1fc01fa: the original tap barely clears the invite tile's top edge.
- // Missing this press makes hardware Back exit Room instead of dismissing the prompt.
+ // Missing this press makes the Back button exit Room instead of dismissing the prompt.
  await settled(page);
  await expect.poll(()=>page.evaluate(()=>document.elementFromPoint(31,377)?.closest('button')?.textContent)).toBe('invite someone');
  await replayPointerPath(page,hold(31,377,7,1));
@@ -48,7 +48,7 @@ test('Family Room tilts, hands a long excursion to the panorama, and recovers on
   ...Array.from(el.querySelectorAll('button'),button=>[button.getBoundingClientRect().x,button.getBoundingClientRect().y,button.offsetWidth].map(Math.round)),
   Math.round(el.getBoundingClientRect().bottom),getComputedStyle(el.parentElement).backgroundColor
  ])).toEqual([[24,262,204],[252,262,204],334,'rgb(0, 0, 0)']);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(prompt).toBeHidden();
  await expect(page.locator('.family-room-view')).toBeVisible();
  // The six next-page gestures revisit the intro and Chat.
@@ -56,6 +56,6 @@ test('Family Room tilts, hands a long excursion to the panorama, and recovers on
   await page.mouse.move(398,478);await page.mouse.down();await page.mouse.move(55,478,{steps:32});await page.mouse.up();
   await expect(activePane(page)).toHaveAttribute('aria-label',name);
  }
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.family-room-view')).toBeHidden();
 });

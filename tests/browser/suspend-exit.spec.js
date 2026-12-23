@@ -21,7 +21,7 @@ function photoComponent(image,gray){
  return best;
 }
 
-test('hardware Start suspends Theme header and photo as one native page plane',async({page})=>{
+test('the Start button suspends Theme header and photo as one native page plane',async({page})=>{
  for(const step of [6,10]){
   await boot(page,'/?inspect=settings&view=theme');
   if(step===10)await page.evaluate(async()=>{const{setBackground}=await import('/src/phone-preferences.js');setBackground('light')});

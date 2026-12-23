@@ -24,8 +24,8 @@ export function createFieldKeyboard(options={}){
   }
   function watch(on){if(on!==watching)document[on?'addEventListener':'removeEventListener']('selectionchange',sync);watching=on}
   // Like Calendar, a tap that starts and ends away from the fields closes the keyboard. The keyboard, the app bar and
-  // the phone's buttons keep it: hardware Back closes it through the page's own Back handler.
-  const keeps=target=>target?.closest?.('.soft-keyboard,[data-soft-keyboard],.app-bar,.hardware')||target?.closest?.('label')?.querySelector('[data-soft-keyboard]');
+  // the navigation bar keeps it: the Back button closes it through the page's own Back handler.
+  const keeps=target=>target?.closest?.('.soft-keyboard,[data-soft-keyboard],.app-bar,.navigation-bar')||target?.closest?.('label')?.querySelector('[data-soft-keyboard]');
   const press=event=>{pressedOutside=event.isPrimary&&!keeps(event.target)};
   const tap=event=>{if(pressedOutside&&!keeps(event.target))close();pressedOutside=false};
   function listen(on){

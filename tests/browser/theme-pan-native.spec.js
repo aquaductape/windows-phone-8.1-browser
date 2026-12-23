@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,settled,hardware} from './phone.js';
+import {test,expect,boot,settled,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 import {installThemePanClock,advanceThemePan} from './theme-pan-clock.js';
@@ -43,7 +43,7 @@ test('Theme pending presentation and coast cannot write after physical Start mak
  await boot(page,'/?inspect=settings&view=theme');await settled(page);await installThemePanClock(page);
  await replayPointerPath(page,ba.steps[25].points.map(([x,y,t])=>[t,x,y]));await advanceThemePan(page,25,true);
  const scroll=page.locator('.native-setting-theme .native-settings-scroll'),surface=scroll.locator(':scope>.native-settings-body'),before=await scroll.evaluate(node=>node.scrollTop);
- await hardware(page,'Start').click();await page.waitForTimeout(0);await advanceThemePan(page,900,true);
+ await navigationButton(page,'Start').click();await page.waitForTimeout(0);await advanceThemePan(page,900,true);
  expect(await scroll.evaluate(node=>node.scrollTop)).toBe(before);
  expect(await surface.evaluate(node=>[node.style.translate,node.style.scale,node.style.transformOrigin])).toEqual(['','','']);
 });

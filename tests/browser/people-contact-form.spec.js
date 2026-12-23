@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,launch,settled} from './phone.js';
 import {createContact} from './contact-helpers.js';
 
 test('People opens a fresh contact form and shows a saved contact after Back',async({page})=>{
@@ -6,12 +6,12 @@ test('People opens a fresh contact form and shows a saved contact after Back',as
   const newContact=page.getByRole('button',{name:'new',exact:true});
   await createContact(page,{first:'Sam',last:'Fields',mobile:'555 0123'});
   // Saving shows the new contact's profile; Back returns to the People list, where the contact now appears.
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(page.getByRole('button',{name:/Sam Fields/})).toBeVisible();
   await newContact.click();
   await expect(page.locator('.cf-name>span')).toHaveText('');
   await expect(page.locator('.cf-main .cf-bar').getByRole('button',{name:'Save',exact:true})).toBeDisabled();
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(page.getByRole('button',{name:/Sam Fields/})).toBeVisible();
 });
 
@@ -27,7 +27,7 @@ test('profile calls the selected number and Messaging resolves a saved alternati
     await call.getByRole('button',{name:'end call'}).click();
     await expect(page.locator('.contact-profile')).toBeVisible();await settled(page);
   }
-  await hardware(page,'Start').click();await launch(page,'Messaging','.page-messages');
+  await navigationButton(page,'Start').click();await launch(page,'Messaging','.page-messages');
   await button('new').click();
   await page.getByLabel('Recipient',{exact:true}).fill('(555) 0222');
   await page.getByLabel('type a text message').fill('Alternate number test');
@@ -40,8 +40,8 @@ test('an unknown text recipient cannot match a contact with no phone number',asy
   await boot(page);await launch(page,'People','.people-hub');
   const button=name=>page.getByRole('button',{name,exact:true});
   await createContact(page,{first:'Email',last:'Only',email:'only@example.org'});
-  await hardware(page,'Back').click();await expect(page.locator('.people-hub')).toBeVisible();await settled(page);
-  await hardware(page,'Start').click();await launch(page,'Messaging','.page-messages');
+  await navigationButton(page,'Back').click();await expect(page.locator('.people-hub')).toBeVisible();await settled(page);
+  await navigationButton(page,'Start').click();await launch(page,'Messaging','.page-messages');
   await button('new').click();
   await page.getByLabel('Recipient',{exact:true}).fill('Unknown Recipient');
   const draft=page.getByLabel('type a text message');await draft.fill('Keep this unsent');

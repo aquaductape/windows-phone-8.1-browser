@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/native-start-resize-onset.json',import.meta.url)));
 async function editor(page){
  await page.addInitScript(()=>{for(const type of ['pointerdown','pointermove','pointerup','click'])window.addEventListener(type,event=>Object.defineProperty(event,'timeStamp',{value:performance.now()}),true)});
@@ -26,7 +26,7 @@ for(const cancel of ['unpin','density','navigation'])test(`a pending resize is c
  await editor(page);await page.getByRole('button',{name:'Resize Phone',exact:true}).dispatchEvent('click');
  if(cancel==='unpin')await page.getByRole('button',{name:'Unpin Phone',exact:true}).dispatchEvent('click');
  if(cancel==='density')await page.evaluate(async()=>{const{setMoreTiles}=await import('/src/start-density.js');setMoreTiles(true);setMoreTiles(false)});
- if(cancel==='navigation')await hardware(page,'Search').dispatchEvent('click');
+ if(cancel==='navigation')await navigationButton(page,'Search').dispatchEvent('click');
  await page.clock.runFor(1000);
  if(cancel==='unpin')await expect(page.locator('.native-start-phone')).toHaveCount(0);else await expect(page.locator('.native-start-phone')).toHaveClass(/native-start-size-medium/);
  if(cancel==='density'){

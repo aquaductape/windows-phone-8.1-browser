@@ -1,4 +1,4 @@
-import {test, expect, boot, hardware} from './phone.js';
+import {test, expect, boot, navigationButton} from './phone.js';
 
 const pane = (page, name) => page.locator(`.home-pane-${name}`);
 const offset = page => page.locator('.home-track').evaluate(element => -new DOMMatrix(getComputedStyle(element).transform).m41);
@@ -69,19 +69,19 @@ for (const interruption of ['resize', 'reduced motion']) {
     else await page.emulateMedia({reducedMotion: 'reduce'});
 
     await expect(pane(page, 'apps')).toHaveAttribute('aria-hidden', 'false');
-    await hardware(page, 'Back').click();
+    await navigationButton(page, 'Back').click();
     await expect(pane(page, 'start')).toHaveAttribute('aria-hidden', 'false');
   });
 }
 
-test('hardware Start interrupts a page change before it commits', async ({page}) => {
+test('the Start button interrupts a page change before it commits', async ({page}) => {
   await page.clock.install();
   await boot(page);
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await dragTowardApps(page);
   await page.mouse.up();
   await page.clock.runFor(100);
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await page.clock.runFor(850);
   expect(await offset(page)).toBeCloseTo(0, 0);
   await expect(pane(page, 'start')).toHaveAttribute('aria-hidden', 'false');

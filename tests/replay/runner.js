@@ -96,7 +96,7 @@ export async function replayRecording(page,fixture,{outputDir,nativeDir,setup,si
  for(const step of fixture.steps.filter(s=>s.mapping?.space==='observed_emulator_hardware_pixels')){
   for(const point of [step.points[0],step.points.at(-1)]){
    const position=mapPoint(point,display,fixture.nativeViewport);
-   const hit=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('.hardware button')?.getAttribute('aria-label'),position);
+   const hit=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('.navigation-bar button')?.getAttribute('aria-label'),position);
    if(hit!==step.mapping.button)throw new Error(`Recorded hardware coordinate does not hit ${step.mapping.button}: ${step.id} ${JSON.stringify(position)} hit ${hit}`);
    hardwareVerification.push({stepId:step.id,nativePoint:point,mappedPoint:position,button:hit});
   }

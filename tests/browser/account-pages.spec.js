@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware,settled} from './phone.js';
+import {test,expect,boot,launch,navigationButton,settled} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 // Native WVGA emulator captures (Outlook tile, then Kid's Corner tile, dark theme, 480x800).
@@ -62,13 +62,13 @@ test('account rows tilt under a finger, open a local notice, and Back returns to
  await google.click();
  const alert=page.getByRole('alertdialog');
  await expect(alert.getByRole('heading',{name:"Can't connect"})).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(alert).toHaveCount(0);
  await expect(page.locator('.page-mail')).toBeVisible();
  await page.locator('.page-mail .add-account-list>button').nth(6).click();
  await expect(alert).toBeVisible();
  await alert.getByRole('button',{name:'close'}).click();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.page-mail')).toHaveCount(0);
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
 });
@@ -93,9 +93,7 @@ test("the Kid's Corner tile opens the native intro page with its bottom next but
  const underline=inkBox(image,[0,449,300,456]);
  near(underline[1],450,0,'underline y');near(underline[3]-underline[1],1,0,'underline thickness');near(underline[0],24,1,'underline left');
  const px=(x,y)=>Array.from(image.pixels.subarray((y*image.width+x)*image.channels,(y*image.width+x)*image.channels+3));
- expect(px(5,727)).toEqual([0,0,0]);expect(px(5,728)).toEqual([31,31,31]);expect(px(5,798)).toEqual([31,31,31]);
- // Not native: every app bar ends in a line that sets it apart from the phone buttons.
- expect(px(5,799)).toEqual([61,61,61]);
+ expect(px(5,727)).toEqual([0,0,0]);expect(px(5,728)).toEqual([31,31,31]);expect(px(5,799)).toEqual([31,31,31]);
  const next=await page.getByRole('button',{name:'next',exact:true}).boundingBox();
  near(next.x-box.x,24,.5,'next x');near(next.y-box.y,740,.5,'next y');near(next.width,204,.5,'next width');near(next.height,48,.5,'next height');
  expectInk(image,[40,750,215,780],[104,757,146,772],1,'next label');
@@ -109,9 +107,9 @@ test("Kid's Corner next and Learn more raise local notices and Back leaves the p
  await alert.getByRole('button',{name:'close'}).click();
  await page.getByRole('button',{name:'Learn more',exact:true}).click();
  await expect(alert.getByRole('heading',{name:"Can't connect"})).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(alert).toHaveCount(0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.page-kidcorner')).toHaveCount(0);
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
 });

@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 // Native Calendar week view, 2026-12-11 (recordings 239b26b1 same-row/open/Back, 04fd5a17 same-row slide,
@@ -72,7 +72,7 @@ test('a cross-row move and a Back leave no stale clip on the days that closed',a
  await page.waitForTimeout(550);
  await expect(page.locator('.calendar-expanded-events')).toHaveCount(1);
  for(const name of ['MON','TUE','WED','THU','SAT','SUN'])await expect.poll(()=>clipOf(page,name),{message:name}).toBe('');
- await hardware(page,'Back').click();await page.waitForTimeout(550);
+ await navigationButton(page,'Back').click();await page.waitForTimeout(550);
  await expect(page.locator('.calendar-expanded-events')).toHaveCount(0);
  for(const name of ['MON','TUE','WED','THU','FRI','SAT','SUN'])await expect.poll(()=>clipOf(page,name),{message:name}).toBe('');
 });
@@ -183,7 +183,7 @@ for(const [name,subject] of [['FRI','Asdtghjnbvctgyui'],['SAT','Saturday test']]
   // The row's press ended: it is back at rest under the hidden week view.
   expect(await row.evaluate(e=>getComputedStyle(e).transform)).toBe(rest);
   // Back: the page drops accelerating, then the week returns at once with the same day open.
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   expect(await framesOf(page,'.calendar-details','y',DROP.length)).toEqual(DROP.map(v=>expect.closeTo(v,0)));
   await expect(page.locator('.calendar-details')).toHaveCount(0);
   await expect(page.locator('.calendar-projection')).toHaveCSS('visibility','visible');
@@ -209,7 +209,7 @@ test('Day and Month view event rows open the same details page and Back returns 
  await page.locator('.calendar-day-event').click();
  await expect(page.locator('.calendar-details')).toBeVisible();
  expect((await framesOf(page,'.calendar-details','y',2))[0]).toBeCloseTo(241,0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.calendar-details')).toHaveCount(0);
  await expect(page.locator('.calendar-day-event')).toBeVisible();
  await button(page,'Choose calendar view').click();await button(page,'month').click();await page.waitForTimeout(900);
@@ -217,7 +217,7 @@ test('Day and Month view event rows open the same details page and Back returns 
  await page.locator('.calendar-month-events .calendar-event-row').click();
  await expect(page.locator('.calendar-details')).toBeVisible();
  expect((await framesOf(page,'.calendar-details','y',2))[0]).toBeCloseTo(241,0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.calendar-details')).toHaveCount(0);
  await expect(page.locator('.calendar-month-events .calendar-event-row')).toBeVisible();
 });
@@ -226,7 +226,7 @@ test('Back during the commands swap cancels opening, and reduced motion opens an
  await calendar(page);
  await cell(page,'FRI').click();await page.waitForTimeout(550);
  await activeRows(page).locator('.calendar-event-row').click();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await page.waitForTimeout(700);
  await expect(page.locator('.calendar-details')).toHaveCount(0);
  await expect(button(page,'Today')).toBeVisible();await expect(page.locator('.calendar-week-selected')).toContainText('FRI');
@@ -234,7 +234,7 @@ test('Back during the commands swap cancels opening, and reduced motion opens an
  await activeRows(page).locator('.calendar-event-row').click();
  await expect(page.locator('.calendar-details')).toBeVisible();
  expect(await page.locator('.calendar-details').evaluate(e=>e.getAnimations().length)).toBe(0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.calendar-details')).toHaveCount(0);
  await expect(page.locator('.calendar-week-selected')).toContainText('FRI');
 });

@@ -1,4 +1,4 @@
-import {test,expect,boot,apps,hardware} from './phone.js';
+import {test,expect,boot,apps,navigationButton} from './phone.js';
 
 test('native AppList launch holds the selected Calculator and reaches its black interval before entry',async({page})=>{
  await page.clock.install();await boot(page);await apps(page);
@@ -36,9 +36,9 @@ test('the final ordinary letter keeps its independently measured narrow turning 
  const box=await letter.boundingBox();for(const [key,value]of Object.entries({x:44,y:50,width:55,height:67}))expect(Math.abs(box[key]-value)).toBeLessThan(2);
 });
 
-test('hardware Start cancels both the native launch delay and its pending entry',async({page})=>{
+test('the Start button cancels both the native launch delay and its pending entry',async({page})=>{
  await page.clock.install();await boot(page);await apps(page);await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
- await page.getByRole('button',{name:'Calculator',exact:true}).click();await page.clock.runFor(400);await hardware(page,'Start').click();await page.clock.runFor(1300);
+ await page.getByRole('button',{name:'Calculator',exact:true}).click();await page.clock.runFor(400);await navigationButton(page,'Start').click();await page.clock.runFor(1300);
  await expect(page.locator('.home-session')).toBeVisible();await expect(page.locator('.utility-calculator')).toHaveCount(0);
  await expect(page.locator('.content')).not.toHaveAttribute('inert');
 });

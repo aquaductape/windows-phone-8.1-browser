@@ -1,6 +1,6 @@
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 
-test('Music keeps full-width collection rows, search focus and separate hardware Back levels',async({page})=>{
+test('Music keeps full-width collection rows, search focus and separate Back button levels',async({page})=>{
   await boot(page,'/?empty=1');
   await launch(page,'Music','.native-music');
   const active=page.locator('.music-panel[aria-hidden=false]');
@@ -12,16 +12,16 @@ test('Music keeps full-width collection rows, search focus and separate hardware
   await expect(active.getByRole('button',{name:'artists'})).not.toHaveCSS('transform','none');
   await page.mouse.up();
   await expect(page.locator('.music-filter')).toHaveText('all music');
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   const search=page.locator('.music-native-bar').getByRole('button',{name:'search',exact:true});
   await search.click();
   const field=page.getByRole('textbox',{name:'Search collection'});
   await expect(field).toBeFocused();
   await expect(page.getByRole('region',{name:'On-screen keyboard'})).toBeVisible();
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(field).toBeVisible();
   await expect(field).not.toBeFocused();
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(search).toBeVisible();
 });
 
@@ -51,7 +51,7 @@ test('Music toolbar opens during a handle drag and the store preserves its verti
   const position=await scroller.evaluate(el=>el.scrollTop);
   await active.getByRole('button',{name:'Top music',exact:true}).click();
   await expect(page.locator('.music-detail-header>p')).toHaveText('ALL');
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect.poll(()=>scroller.evaluate(el=>el.scrollTop)).toBe(position);
 });
 
@@ -74,7 +74,7 @@ test('Music toolbar projects the command and overflow row and opens the recorded
   await streaming.click();
   await expect(streaming).not.toBeChecked();
   await expect(page.getByText('Version 2.5.1330.0')).toBeVisible();
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await bar.getByRole('button',{name:'More music options'}).click();
   await expect.poll(()=>bar.evaluate(el=>el.offsetHeight)).toBe(192);
   const search=bar.getByRole('button',{name:'search',exact:true});

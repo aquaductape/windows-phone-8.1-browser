@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 const native=JSON.parse(readFileSync(new URL('../fixtures/measurements/navigation-phone-audit/checkpoint-1240.json',import.meta.url),'utf8'));
@@ -43,7 +43,7 @@ test('Phone actual go selects native entry and its frozen checkpoint matches ori
 test('Start interrupts Phone entry without leaving a transformed retained session',async({page})=>{
  await frozenStart(page);await page.clock.runFor(710);
  await expect(page.locator('.native-phone')).toBeVisible();
- await hardware(page,'Start').click();await page.clock.runFor(1500);
+ await navigationButton(page,'Start').click();await page.clock.runFor(1500);
  await expect(page.locator('.home-session')).toBeVisible();
  await expect(page.locator('.content')).not.toHaveAttribute('inert');
  await expect(page.locator('.native-phone>header')).toHaveCSS('transform','none');

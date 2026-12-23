@@ -22,7 +22,7 @@ export default function CallScreen(props) {
     // The call enters the log as it is dialed; every route identity dials once.
     logCall({id:call.id,contactId:call.contactId,name:call.name||call.number,number:call.number,kind:call.kind});
     const contact=attachControlContact(root,'.call-buttons button:enabled');
-    // Leaving the screen (hardware Back, Start) hangs up.
+    // Leaving the screen (the Back button, Start) hangs up.
     const session=root.closest('.route-session'),hide=new MutationObserver(()=>{if(session.hidden||session.dataset.active==='false')finish()});
     session&&hide.observe(session,{attributes:true,attributeFilter:['hidden','data-active']});
     return()=>{hide.disconnect();contact();clearTimeout(timer)};

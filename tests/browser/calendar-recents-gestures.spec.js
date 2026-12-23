@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,launch,settled} from './phone.js';
 
 test('5ae268da Calendar keeps a short stationary drag and exposes the app bar during a held drag',async({page})=>{
  await page.clock.setFixedTime(new Date(2026,11,10,17));
@@ -35,9 +35,9 @@ test('5ae268da Calendar keeps a short stationary drag and exposes the app bar du
 
 test('5ae268da dragging a recent app downward moves the card with its caption and closes it on release',async({page})=>{
  await boot(page);await launch(page,'Calendar','.native-calendar');
- await hardware(page,'Start').click();await settled(page);
+ await navigationButton(page,'Start').click();await settled(page);
  await launch(page,'Calendar','.native-calendar');
- const back=await hardware(page,'Back').boundingBox();
+ const back=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(back.x+back.width/2,back.y+back.height/2);await page.mouse.down();
  const recents=page.getByRole('region',{name:'Recent apps'});await expect(recents).toBeVisible();await page.mouse.up();
  await expect(recents.getByRole('button',{name:'Return to Start'})).toHaveCount(0);

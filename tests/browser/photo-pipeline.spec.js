@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled,apps} from './phone.js';
+import {test,expect,boot,navigationButton,settled,apps} from './phone.js';
 
 // Chromium supplies a synthetic webcam (a moving green test pattern) and accepts the permission prompt.
 test.use({launchOptions:{args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']}});
@@ -85,7 +85,7 @@ test('the Camera tile opens the webcam viewfinder at the native geometry, and Ba
  await expect(cam.getByRole('button',{name:'More options'})).toBeVisible();
  await expect(page.locator('.status-bar')).toHaveCount(0);
  expect(await liveStreams(page)).toBe(1);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('video.cam-feed')).toHaveCount(0);
  expect(await liveStreams(page)).toBe(0);
  // Back returned to the app list; opening the camera again starts a new stream.
@@ -96,7 +96,7 @@ test('the Camera tile opens the webcam viewfinder at the native geometry, and Ba
 test('opening Recents releases the camera and returning to the Camera card starts it again',async({page})=>{
  await watchStreams(page);await boot(page);await openCamera(page);
  expect(await liveStreams(page)).toBe(1);
- const back=await hardware(page,'Back').boundingBox();
+ const back=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(back.x+back.width/2,back.y+back.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  await expect.poll(()=>liveStreams(page)).toBe(0);
@@ -111,12 +111,12 @@ test('the ••• menu opens photos+camera settings, and Back returns to a liv
  const cam=page.locator(active+'.cam');
  await cam.getByRole('button',{name:'More options'}).click();
  // The first Back closes the menu, the second leaves for Settings only after Settings is chosen.
- await hardware(page,'Back').click();await expect(cam.getByRole('button',{name:'settings'})).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(cam.getByRole('button',{name:'settings'})).toHaveCount(0);
  await cam.getByRole('button',{name:'More options'}).click();
  await cam.getByRole('button',{name:'settings'}).click();
  await expect(page.locator('.application-settings')).toBeVisible();
  await expect.poll(()=>liveStreams(page)).toBe(0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.getByRole('button',{name:'take photo'})).toBeEnabled();
  expect(await liveStreams(page)).toBe(1);
 });
@@ -137,9 +137,9 @@ test('shutter reviews a horizontally mirrored still; retake reopens the camera; 
  await cam.getByRole('button',{name:'retake',exact:true}).click();
  await expect(cam.getByRole('button',{name:'take photo'})).toBeEnabled();
  expect(await openedStreams(page)).toBe(2);expect(await liveStreams(page)).toBe(1);
- // Hardware Back from the review means retake, and a second Back leaves the camera.
+ // The Back button from the review means retake, and a second Back leaves the camera.
  await cam.getByRole('button',{name:'take photo'}).click();await expect(still).toBeVisible();
- await hardware(page,'Back').click();await expect(cam.getByRole('button',{name:'take photo'})).toBeEnabled();
+ await navigationButton(page,'Back').click();await expect(cam.getByRole('button',{name:'take photo'})).toBeEnabled();
  await cam.getByRole('button',{name:'take photo'}).click();
  await cam.getByRole('button',{name:'accept',exact:true}).click();
  await expect(page.locator('video.cam-feed')).toHaveCount(0);
@@ -156,7 +156,7 @@ test('shutter reviews a horizontally mirrored still; retake reopens the camera; 
  // Tapping it shows the picture full size.
  await thumbs(page).first().click();
  await expect(page.locator(active+'.photo-view img')).toHaveAttribute('src',/^blob:/);
- await hardware(page,'Back').click();await expect(thumbs(page)).toHaveCount(1);
+ await navigationButton(page,'Back').click();await expect(thumbs(page)).toHaveCount(1);
  // It is the Camera Roll cover, and no Uploads album appears for it.
  const albums=page.locator(active+'.photo-hub');
  await albums.getByRole('button',{name:'albums',exact:true}).click();
@@ -193,9 +193,9 @@ test('camera permission denied shows a notice and a black viewfinder instead of 
  await expect(notice).toContainText('Camera access is blocked');
  await expect(page.getByRole('button',{name:'take photo'})).toBeDisabled();
  await expect(page.locator('video.cam-feed')).toBeHidden();
- await hardware(page,'Back').click();await expect(notice).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(notice).toHaveCount(0);
  await expect(page.getByRole('button',{name:'take photo'})).toBeVisible();
- await hardware(page,'Back').click();await expect(page.getByRole('button',{name:'take photo'})).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(page.getByRole('button',{name:'take photo'})).toHaveCount(0);
 });
 
 test('a page without mediaDevices (insecure context) or without a camera gets the same native notice',async({page})=>{
@@ -256,12 +256,12 @@ test('dropping image files anywhere adds them to the Uploads album with a thin o
  await hub.getByRole('button',{name:'Camera Roll'}).click();await settled(page);
  await expect(page.locator(active+'.photo-pane[aria-hidden=false]')).toHaveText("Snap some pictures and they'll show up here.");
  await expect(thumbs(page)).toHaveCount(0);
- await hardware(page,'Back').click();await expect(hub.getByRole('button',{name:'Uploads'})).toBeVisible();
+ await navigationButton(page,'Back').click();await expect(hub.getByRole('button',{name:'Uploads'})).toBeVisible();
  await hub.getByRole('button',{name:'Uploads'}).click();await settled(page);
  await expect(page.locator(active+'.photo-hub').getByRole('heading',{name:'uploads'})).toBeVisible();
  await expect(thumbs(page)).toHaveCount(2);
  await expect.poll(()=>box(thumbs(page).first())).toEqual([24,203,99,99]);
- await hardware(page,'Back').click();await expect(hub.getByRole('button',{name:'Uploads'})).toBeVisible();
+ await navigationButton(page,'Back').click();await expect(hub.getByRole('button',{name:'Uploads'})).toBeVisible();
 });
 
 test('dropped photos stay in Uploads after a reload, and ones stored in the Camera Roll by an earlier visit are moved there',async({page})=>{
@@ -289,7 +289,7 @@ test('dropped photos stay in Uploads after a reload, and ones stored in the Came
  await expect(hub.locator('.photo-album')).toHaveText(['Camera Roll','Uploads','OneDrive']);
  await hub.getByRole('button',{name:'Camera Roll'}).click();await settled(page);
  await expect(thumbs(page)).toHaveCount(1);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await hub.getByRole('button',{name:'Uploads'}).click();await settled(page);
  await expect(thumbs(page)).toHaveCount(1);
  // The move was written back: the stored albums are now Uploads for the drop and Camera Roll for the camera shot.
@@ -308,13 +308,13 @@ test('?demo=photos lists the mock pictures in the Photos hub, albums and favorit
  await expect(hub.locator('.photo-album')).toHaveText(['Camera Roll','People','Scenery','OneDrive']);
  await hub.getByRole('button',{name:'People',exact:true}).click();
  await expect(hub.getByRole('heading',{name:'people'})).toBeVisible();await expect(thumbs(page)).toHaveCount(6);
- await hardware(page,'Back').click();await expect(hub.getByRole('button',{name:'Scenery',exact:true})).toBeVisible();
+ await navigationButton(page,'Back').click();await expect(hub.getByRole('button',{name:'Scenery',exact:true})).toBeVisible();
  await hub.getByRole('button',{name:'favorites',exact:true}).click();await expect(thumbs(page)).toHaveCount(3);
  await hub.getByRole('button',{name:'all',exact:true}).click();
  await thumbs(page).first().click();
  await expect(page.locator(active+'.photo-view img')).toHaveAttribute('src','/media/mock/person-amara.webp');
  await expect(page.locator('.app-bar .app-command')).toHaveCount(0);
- await hardware(page,'Back').click();await expect(thumbs(page)).toHaveCount(12);
+ await navigationButton(page,'Back').click();await expect(thumbs(page)).toHaveCount(12);
 });
 
 async function chooser(page,mode='choose and crop'){
@@ -342,10 +342,10 @@ test('CHOOSE PICTURE lists all, albums and favorites like the native chooser and
  await expect(hub.getByRole('heading',{name:'scenery'})).toBeVisible();
  await expect(hub.locator('.photo-pane[aria-hidden=false] .photo-thumbs button')).toHaveCount(6);
  // Back inside the picker leaves the album, then the picker itself.
- await hardware(page,'Back').click();await expect(hub.getByRole('button',{name:'Scenery'})).toBeVisible();
+ await navigationButton(page,'Back').click();await expect(hub.getByRole('button',{name:'Scenery'})).toBeVisible();
  await hub.getByRole('button',{name:'favorites',exact:true}).click();
  await expect(hub.locator('.photo-pane[aria-hidden=false] .photo-thumbs button')).toHaveCount(3);
- await hardware(page,'Back').click();await expect(page.locator('.pf.choose')).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(page.locator('.pf.choose')).toHaveCount(0);
  await expect(page.getByTestId('result')).toHaveCount(0);
 });
 
@@ -364,11 +364,11 @@ test('CHOOSE PICTURE lists dropped photos in an Uploads album with a cover, and 
  await expect(hub.getByRole('heading',{name:'uploads'})).toBeVisible();
  const items=hub.locator('.photo-pane[aria-hidden=false] .photo-thumbs button');
  await expect(items).toHaveCount(1);expect(await box(items.first())).toEqual([24,203,99,99]);
- await hardware(page,'Back').click();await expect(hub.getByRole('button',{name:'Uploads'})).toBeVisible();
+ await navigationButton(page,'Back').click();await expect(hub.getByRole('button',{name:'Uploads'})).toBeVisible();
  await hub.getByRole('button',{name:'Camera Roll'}).click();
  await expect(hub.getByRole('heading',{name:'camera roll'})).toBeVisible();
  await expect(hub.locator('.photo-pane[aria-hidden=false] .photo-thumbs')).toHaveCount(0);
- await hardware(page,'Back').click();await hub.getByRole('button',{name:'Uploads'}).click();
+ await navigationButton(page,'Back').click();await hub.getByRole('button',{name:'Uploads'}).click();
  await items.first().click();await expect(page.getByTestId('result')).toHaveAttribute('src',/^blob:/);
 });
 
@@ -388,7 +388,7 @@ test('choosing a picture opens the crop page (frame 384 at x48, photo scaled to 
  await page.mouse.move(300,520,{steps:6});expect(await box(crop.locator('.crop-frame img'))).toEqual([48,172,384,512]);
  await page.mouse.up();
  // Back returns to the picker, a second pick crops again.
- await hardware(page,'Back').click();await expect(hub).toBeVisible();await expect(crop).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(hub).toBeVisible();await expect(crop).toHaveCount(0);
  await hub.locator('.photo-pane[aria-hidden=false] .photo-thumbs button').first().click();
  // A finger drags the photo too (touch pointer capture), 60 px up from the centred start.
  const cdp=await page.context().newCDPSession(page);
@@ -437,7 +437,7 @@ test('the camera command inside CHOOSE PICTURE photographs, reviews, saves to Ca
  // The camera covers the status tray, like the native viewfinder.
  expect(await box(cam)).toEqual([0,0,480,800]);
  // Back from the viewfinder returns to the picker and stops the camera.
- await hardware(page,'Back').click();await expect(hub).toBeVisible();expect(await liveStreams(page)).toBe(0);
+ await navigationButton(page,'Back').click();await expect(hub).toBeVisible();expect(await liveStreams(page)).toBe(0);
  await page.locator('.pf.choose .pf-bar').getByRole('button',{name:'camera'}).click();
  await expect(cam.getByRole('button',{name:'take photo'})).toBeEnabled();
  await cam.getByRole('button',{name:'take photo'}).click();await cam.getByRole('button',{name:'accept',exact:true}).click();

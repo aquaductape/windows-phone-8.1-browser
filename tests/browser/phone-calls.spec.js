@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,launch,settled} from './phone.js';
 
 // Contacts start empty on the emulator; the contact form is covered by the People specs. These tests add a
 // contact straight to the shared store (the same module instance the app uses) and drive Phone like a user.

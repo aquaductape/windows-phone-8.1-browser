@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,settled,hardware} from './phone.js';
+import {test,expect,boot,settled,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/measurements/theme-resume-audit/independent-quads.json',import.meta.url)));
 const lightBackdrop=JSON.parse(readFileSync(new URL('../fixtures/measurements/theme-resume-audit/light-backdrop.json',import.meta.url)));
@@ -20,13 +20,13 @@ test('global Start departure and whole Theme arrival retain native Phone/photo b
  }
 });
 
-for(const scrolled of [false,true])test(`hardware Back resumes ${scrolled?'scrolled':'top'} Theme with all controls at native rest`,async({page})=>{
+for(const scrolled of [false,true])test(`the Back button resumes ${scrolled?'scrolled':'top'} Theme with all controls at native rest`,async({page})=>{
  await boot(page,'/?inspect=settings&view=theme');
  const session=page.locator('.route-session[data-active="true"]'),scroll=session.locator('.native-settings-scroll');
  if(scrolled)await scroll.evaluate(el=>{el.scrollTop=el.scrollHeight});
  const original=await session.locator('.native-settings').elementHandle();
- await hardware(page,'Start').click();await expect(page.locator('.home-session')).toBeVisible();await settled(page);
- await hardware(page,'Back').click();await expect(session.locator('.native-setting-theme')).toBeVisible();await settled(page);
+ await navigationButton(page,'Start').click();await expect(page.locator('.home-session')).toBeVisible();await settled(page);
+ await navigationButton(page,'Back').click();await expect(session.locator('.native-setting-theme')).toBeVisible();await settled(page);
  expect(await original.evaluate(el=>el===document.querySelector('.route-session[data-active="true"] .native-settings'))).toBe(true);
  expect(await scroll.evaluate(el=>el.scrollTop)).toBe(0);
  const photo=await session.locator('.setting-start-photo').evaluate(el=>({opacity:getComputedStyle(el).opacity,transform:getComputedStyle(el).transform}));
@@ -34,11 +34,11 @@ for(const scrolled of [false,true])test(`hardware Back resumes ${scrolled?'scrol
  await expect(page.locator('.setting-start-photo>div')).toHaveCSS('opacity','1');
 });
 
-for(const interruptedAt of [50,550])test(`hardware Start cancels Theme resume at${interruptedAt}ms without a stale later arrival`,async({page})=>{
+for(const interruptedAt of [50,550])test(`the Start button cancels Theme resume at${interruptedAt}ms without a stale later arrival`,async({page})=>{
  await page.clock.install();await boot(page,'/?inspect=settings&view=theme');
- await hardware(page,'Start').click();await page.clock.runFor(1200);await settled(page);
- await hardware(page,'Back').click();await page.clock.runFor(interruptedAt);
- await hardware(page,'Start').click();await page.clock.runFor(1500);
+ await navigationButton(page,'Start').click();await page.clock.runFor(1200);await settled(page);
+ await navigationButton(page,'Back').click();await page.clock.runFor(interruptedAt);
+ await navigationButton(page,'Start').click();await page.clock.runFor(1500);
  await expect(page.locator('.home-session')).toBeVisible();
  await expect(page.locator('.route-session[data-active="true"] .native-setting-theme')).toHaveCount(0);
  await settled(page);
@@ -49,8 +49,8 @@ test('light Theme resume retains the native white empty hold beneath its station
  await page.locator('.setting-choice').first().click();
  await page.getByRole('dialog',{name:'BACKGROUND',exact:true}).getByRole('button',{name:'light',exact:true}).click();
  await page.clock.runFor(350);
- await hardware(page,'Start').click();await page.clock.runFor(1200);await settled(page);
- await hardware(page,'Back').click();await page.clock.runFor(300);
+ await navigationButton(page,'Start').click();await page.clock.runFor(1200);await settled(page);
+ await navigationButton(page,'Back').click();await page.clock.runFor(300);
  const image=readScreenshot(await page.locator('.display').screenshot()),offset=(400*image.width+240)*image.channels;
  expect([...image.pixels.subarray(offset,offset+3)]).toEqual(lightBackdrop.rgb);
  // Home is hidden after the cut; the incoming white page leaves its right

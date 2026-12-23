@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 // Native generic notice (the system message box). Ink boxes are whiteInk(220) results measured on:
@@ -120,5 +120,5 @@ test('a generic two-line notice follows the 27 px line model that ends the card 
  // f46b7fb8 frame 1254 (Can't set up your account, 2 lines): buttons y208-255, card ends y280.
  const m=await metrics(page);
  expect(m.body.lines).toBe(2);expect(m.buttons).toEqual([[24,208,204,48]]);expect(m.bottom).toBe(280);
- await hardware(page,'Back').click();await expect(page.getByRole('alertdialog')).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(page.getByRole('alertdialog')).toHaveCount(0);
 });

@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 
 test('the recorded Phone tap opens the original Sample document and Back returns to the list',async({page})=>{
   await boot(page,'/?inspect=office&view=phone');
@@ -22,7 +22,7 @@ test('the recorded Phone tap opens the original Sample document and Back returns
   await outline.click();
   await page.locator('.office-reader-tools').getByRole('button',{name:'Mauris Porttitor Varius Mauris'}).click();
   expect(await paper.evaluate(el=>el.scrollTop)).toBeGreaterThan(600);
-  await hardware(page,'Back').click();
+  await navigationButton(page,'Back').click();
   await expect(rows).toHaveCount(4);
   await expect(paper).toHaveCount(0);
 });

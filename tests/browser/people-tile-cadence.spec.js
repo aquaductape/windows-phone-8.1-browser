@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 // Native recording 2d5b9dd6ada24820b7f114d8be8b7c71 ("people tiles"). reference-assets/start-customization/
@@ -155,7 +155,7 @@ test('the Start card in the task switcher freezes a People cell mid-turn with it
  const pose=element=>[...element.querySelectorAll('.native-people-mosaic i')].map(cell=>{const style=getComputedStyle(cell);return [style.rotate,style.backgroundColor]});
  const original=await start.evaluate(pose);
  expect(original.filter(([rotate])=>/^x [\d.]+deg$/.test(rotate)&&Number(rotate.slice(2,-3))%180!==0),'one cell is part way through its turn').toHaveLength(1);
- const box=await hardware(page,'Back').boundingBox();
+ const box=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  await expect.poll(()=>page.locator('.task-stage').evaluate(el=>el.getAnimations().length)).toBe(0);

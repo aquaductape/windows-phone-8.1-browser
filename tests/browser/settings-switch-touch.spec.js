@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 
 test.use({hasTouch:true,isMobile:true});
 
@@ -25,6 +25,6 @@ test('a finger tap toggles Settings switches once, and a drag still sets them',a
   // Lift at rest: Chromium can drop the first tap after a touch fling.
   await page.waitForTimeout(150);await touch('touchMove',to);await touch('touchEnd');await page.waitForTimeout(250);
   await expect(control,`${name} drag`).toHaveAttribute('aria-checked',on?'false':'true');
-  await hardware(page,'Back').tap();await settled(page);
+  await navigationButton(page,'Back').tap();await settled(page);
  }
 });

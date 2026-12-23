@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 const source=JSON.parse(readFileSync(new URL('../fixtures/native-start-selection.json',import.meta.url)));
 const tile=(page,id)=>page.locator(`.native-start-${id}`),selected=(page,id)=>expect(tile(page,id)).toHaveAttribute('aria-pressed','true');
@@ -44,7 +44,7 @@ test('native edit tap keeps old selection through down and release, then stages 
 for(const mode of ['Back','navigation','density'])for(const phase of [25,90])test(`${mode} cancels in-edit selection at${phase}ms without stale controls`,async({page})=>{
  await editor(page);await tapKid(page);await page.clock.runFor(phase);
  if(mode==='Back')await page.keyboard.press('Escape');
- if(mode==='navigation')await hardware(page,'Search').dispatchEvent('click');
+ if(mode==='navigation')await navigationButton(page,'Search').dispatchEvent('click');
  if(mode==='density')await page.evaluate(async()=>{const{setMoreTiles}=await import('/src/start-density.js');setMoreTiles(false)});
  await page.clock.runFor(800);await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');await expect(page.locator('.native-start-edit-control')).toHaveCount(0);await expect(tile(page,'kidcorner')).toHaveAttribute('aria-pressed','false');
  expect(await page.locator('.native-start-grid').evaluate(grid=>grid.getAnimations({subtree:true}).some(a=>Math.abs(a.effect.getTiming().duration-354.2402)<1))).toBe(false);

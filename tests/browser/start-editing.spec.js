@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 
 async function hold(page,name='Phone'){
  const tile=page.locator('.native-start-grid').getByRole('button',{name,exact:true});
@@ -26,14 +26,14 @@ test('holding a tile edits Start; resize persists through Back and an app round 
  await expect(page.locator('.page-phone')).toHaveCount(0);
  await page.getByRole('button',{name:'Resize Phone',exact:true}).click();
  await expect(page.locator('.native-start-phone')).toHaveClass(/native-start-size-small/);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');
  await expect.poll(async()=> (await page.locator('.native-start-phone').boundingBox()).width).toBeCloseTo(99,0);
  await noOverlaps(page);
  await page.getByRole('button',{name:'Phone',exact:true}).click();
  await expect(page.locator('.page-phone')).toBeVisible();
  await settled(page);
- await hardware(page,'Start').click();
+ await navigationButton(page,'Start').click();
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
  await settled(page);
  await expect.poll(async()=> (await page.locator('.native-start-phone').boundingBox()).width).toBeCloseTo(99,0);
@@ -45,7 +45,7 @@ test('growing to a wide tile reflows collisions without overlaps, and unpin remo
  const resize=page.getByRole('button',{name:'Resize Phone',exact:true});
  await resize.click();await resize.click();
  await expect(page.locator('.native-start-phone')).toHaveClass(/native-start-size-wide/);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');
  await expect.poll(async()=> (await page.locator('.native-start-phone').boundingBox()).width).toBeCloseTo(432,0);
  await noOverlaps(page);
@@ -60,7 +60,7 @@ test('growing to a wide tile reflows collisions without overlaps, and unpin remo
  await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
  await expect(messaging).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('.page-messages')).toHaveCount(0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');
  await expect(page.locator('.native-start-tile')).toHaveCount(12);
  await expect(page.locator('.native-start-messages')).toHaveCount(1);
@@ -115,7 +115,7 @@ test('a source-duration hold released before its delayed timer still enters edit
  const events=await page.evaluate(()=>window.__holdEvents);
  expect(Math.abs(events[1].stamp-events[0].stamp-1003)).toBeLessThanOrEqual(.2);
  expect(await page.locator('.native-start-grid').evaluate((grid,id)=>grid.hasPointerCapture(id),events[0].id)).toBe(false);
- await input.detach();await hardware(page,'Back').click();
+ await input.detach();await navigationButton(page,'Back').click();
  await expect(page.locator('.native-start')).toHaveAttribute('data-editing','false');
 });
 

@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,apps,launch,settled} from './phone.js';
+import {test,expect,boot,navigationButton,apps,launch,settled} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 // Native source965606fc… frames981/2160 and0b1b7d… frames2000/2402/2708.
@@ -13,7 +13,7 @@ test('Phone and Calculator retain the recorded empty state, four memory keys and
   const ink=whiteInk(phoneImage,region,threshold);
   for(const [i,key]of ['left','top','right','bottom'].entries())expect(Math.abs(ink[key]-expected[i]),`Phone source981 ${key}`).toBeLessThanOrEqual(2);
  }
- await hardware(page,'Start').click();await apps(page);await launch(page,'Calculator','.utility-calculator');
+ await navigationButton(page,'Start').click();await apps(page);await launch(page,'Calculator','.utility-calculator');
  await expect.poll(()=>page.locator('.page-calculator').evaluate(el=>el.getAnimations().every(a=>a.playState==='finished'))).toBe(true);
  await expect(page.locator('.calculator-memory')).toHaveCount(4);
  const first=await page.locator('.calculator-keys button').first().boundingBox();
@@ -29,20 +29,20 @@ test('Phone and Calculator retain the recorded empty state, four memory keys and
 
 test('recorded Back trace returns from Calculator through App List to suspended Phone directly',async({page})=>{
  await boot(page);await launch(page,'Phone','.native-phone');
- await hardware(page,'Start').click();await apps(page);await launch(page,'Calculator','.utility-calculator');
- await hardware(page,'Back').click();
+ await navigationButton(page,'Start').click();await apps(page);await launch(page,'Calculator','.utility-calculator');
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.home-pane-apps')).toHaveAttribute('aria-hidden','false');await settled(page);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.native-phone')).toBeVisible();await settled(page);
  await expect(page.locator('.home-session')).toBeHidden();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
 });
 
 test('recent apps uses native 54 percent screen previews and closing a suspended card removes its session',async({page})=>{
  await boot(page);await apps(page);await launch(page,'Battery Saver','.utility-battery');
- await hardware(page,'Start').click();await settled(page);
- const back=hardware(page,'Back'),box=await back.boundingBox();
+ await navigationButton(page,'Start').click();await settled(page);
+ const back=navigationButton(page,'Back'),box=await back.boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  await expect.poll(()=>page.locator('.task-stage').evaluate(el=>el.getAnimations().length)).toBe(0);
@@ -58,15 +58,15 @@ test('recent apps uses native 54 percent screen previews and closing a suspended
  await expect(page.getByRole('button',{name:'Return to Battery Saver',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Return to Start',exact:true}).click();
  await expect(page.getByRole('region',{name:'Recent apps'})).toHaveCount(0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
  await expect(page.locator('.utility-battery')).toHaveCount(0);
 });
 
 async function batteryInRecents(page){
  await boot(page);await apps(page);await launch(page,'Battery Saver','.utility-battery');
- await hardware(page,'Start').click();await settled(page);
- const box=await hardware(page,'Back').boundingBox();
+ await navigationButton(page,'Start').click();await settled(page);
+ const box=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  await expect.poll(()=>page.locator('.task-stage').evaluate(el=>el.getAnimations().length)).toBe(0);
@@ -79,16 +79,16 @@ test('selecting a suspended recent app removes its stale resume entry before nor
  await page.getByRole('button',{name:'Return to Battery Saver',exact:true}).click();
  await expect(page.getByRole('region',{name:'Recent apps'})).toHaveCount(0);
  await expect(page.locator('.utility-battery')).toBeVisible();
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
  await expect(page.locator('.home-session')).toBeVisible();await settled(page);
  await expect(page.locator('.utility-battery')).toHaveCount(0);
 });
 
-test('hardware Start supersedes a selected recent app and its pending zoom cannot reopen it',async({page})=>{
+test('the Start button supersedes a selected recent app and its pending zoom cannot reopen it',async({page})=>{
  await batteryInRecents(page);
  await page.getByRole('button',{name:'Return to Battery Saver',exact:true}).click();
- await hardware(page,'Start').click();
+ await navigationButton(page,'Start').click();
  await expect(page.getByRole('region',{name:'Recent apps'})).toHaveCount(0);
  // Negative deadline: the canceled native exit would complete after683ms.
  await page.waitForTimeout(750);
@@ -108,7 +108,7 @@ test('a recent Start preview preserves its actual scroller position inside its i
  await boot(page);await page.mouse.move(200,450);await page.mouse.wheel(0,150);
  const source=page.locator('.home-session .home-pane-start');
  await expect.poll(()=>source.evaluate(el=>el.scrollTop)).toBeGreaterThan(100);
- const scroll=await source.evaluate(el=>el.scrollTop),box=await hardware(page,'Back').boundingBox();
+ const scroll=await source.evaluate(el=>el.scrollTop),box=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  const preview=page.locator('.task-card[data-task="start"] .home-pane-start');
@@ -121,8 +121,8 @@ test('a composer belongs to its Messaging card and closing that card disposes al
  await page.getByRole('button',{name:'new',exact:true}).click();
  await expect(page.locator('.page-compose')).toBeVisible();await settled(page);
  await page.getByRole('textbox',{name:'type a text message',exact:true}).fill('A suspended composer');
- await hardware(page,'Start').click();await settled(page);
- const box=await hardware(page,'Back').boundingBox();
+ await navigationButton(page,'Start').click();await settled(page);
+ const box=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();await page.mouse.up();
  await expect(page.getByRole('button',{name:'Return to Messaging',exact:true})).toHaveCount(1);
@@ -136,12 +136,12 @@ test('a composer belongs to its Messaging card and closing that card disposes al
  await expect(page.locator('.page-messages')).toHaveCount(0);
  await page.getByRole('button',{name:'Return to Start',exact:true}).click();
  await expect(page.getByRole('region',{name:'Recent apps'})).toHaveCount(0);
- await hardware(page,'Back').click();
+ await navigationButton(page,'Back').click();
  await expect(page.locator('.home-session')).toBeVisible();
 });
 
 test('real recent-app opening animation retains the independent native intermediate preview bounds',async({page})=>{
- await boot(page);const box=await hardware(page,'Back').boundingBox();
+ await boot(page);const box=await navigationButton(page,'Back').boundingBox();
  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
  await expect(page.getByRole('region',{name:'Recent apps'})).toBeVisible();
  const stage=page.locator('.task-stage');
@@ -153,5 +153,5 @@ test('real recent-app opening animation retains the independent native intermedi
   for(const [i,key]of ['x','y','width','height'].entries())expect(Math.abs(rect[key]-native[i]),`native0b preview${time} ${key}`).toBeLessThanOrEqual(2);
  }
  await stage.evaluate(el=>el.getAnimations()[0].finish());
- await hardware(page,'Back').click();await expect(page.getByRole('region',{name:'Recent apps'})).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(page.getByRole('region',{name:'Recent apps'})).toHaveCount(0);
 });

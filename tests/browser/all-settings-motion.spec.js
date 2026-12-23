@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware} from './phone.js';
+import {test,expect,boot,navigationButton} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 const panel=page=>page.getByRole('dialog',{name:'Action center',exact:true});
 function grayBounds(image,{x,y,width,height}){
@@ -84,9 +84,9 @@ test('actual All Settings navigation preserves the held overlay, commits at the 
  await page.clock.runFor(170);await expect(page.locator('.page-settings')).toBeVisible();
  const heading=page.locator('.native-settings-heading');expect(await heading.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m41)).toBeGreaterThan(0);
  await page.clock.runFor(400);await expect(page.locator('[data-column-plane]')).toHaveCount(0);await expect(page.locator('.content')).not.toHaveAttribute('inert','');
- await hardware(page,'Back').click();await page.clock.runFor(1100);await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
+ await navigationButton(page,'Back').click();await page.clock.runFor(1100);await expect(page.locator('.home-pane-start')).toHaveAttribute('aria-hidden','false');
  await center();await page.getByRole('button',{name:'ALL SETTINGS',exact:true}).click();await page.clock.runFor(100);
- await hardware(page,'Back').click();await page.clock.runFor(1100);
+ await navigationButton(page,'Back').click();await page.clock.runFor(1100);
  await expect(panel(page)).toBeHidden();await expect(page.locator('.route-session[data-active="true"] .page-settings')).toHaveCount(0);await expect(page.locator('.content')).not.toHaveAttribute('inert','');
  // Initial reduced motion commits directly and leaves no delayed native entry.
  await page.emulateMedia({reducedMotion:'reduce'});await center();await page.getByRole('button',{name:'ALL SETTINGS',exact:true}).click();

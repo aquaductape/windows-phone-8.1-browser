@@ -1,4 +1,4 @@
-import {test,expect,boot,launch,hardware} from './phone.js';
+import {test,expect,boot,launch,navigationButton} from './phone.js';
 import {readScreenshot} from './png-ink.js';
 
 // Native WVGA, Dec 10 2026. The first Month shown (DA2608, native/calendar-month)
@@ -85,7 +85,7 @@ test('a relaunched Calendar starts a new Month session with white adjacent days'
  await swipe(page,420,60);
  await expect(page.locator('.calendar-heading-item.selected')).toHaveText('january');
  for(const color of await outsideColors(page))expect(color).toBe('rgba(255, 255, 255, 0.45)');
- await hardware(page,'Back').click();await expect(page.locator('.native-calendar')).toHaveCount(0);
+ await navigationButton(page,'Back').click();await expect(page.locator('.native-calendar')).toHaveCount(0);
  await launch(page,'Calendar','.native-calendar');
  await view(page,'month');
  await expect(page.locator('.calendar-heading-item.selected')).toHaveText('december');

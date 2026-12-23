@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
 test('frozen Settings rows match native white-ink baselines and87.2px pitch',async({page},testInfo)=>{
@@ -132,7 +132,7 @@ test('the light Settings page uses a #999 inactive pivot header',async({page})=>
  await page.locator('.settings-native-list>button').filter({hasText:'start+theme'}).click();await settled(page);
  await page.locator('.setting-choice').first().click();
  await page.getByRole('dialog',{name:'BACKGROUND',exact:true}).getByRole('button',{name:'light',exact:true}).click();
- await hardware(page,'Back').click();await settled(page);
+ await navigationButton(page,'Back').click();await settled(page);
  await expect(page.locator('.native-setting-settings')).toHaveAttribute('data-theme','light');
  await expect(page.locator('.settings-native-pivots>button')).toHaveCSS('color','rgb(153, 153, 153)');
  await expect(page.locator('.settings-previous-pivot')).toHaveCSS('color','rgb(153, 153, 153)');

@@ -11,7 +11,7 @@ import './camera.css';
  * Props
  *   onCapture(url)    "accept" was pressed: the still is already in the Camera Roll (photo-library.js);
  *                     url is its blob: URL. The caller normally leaves the camera (e.g. goes Back, or crops it).
- *   onCancel()        optional. Hardware Back at the viewfinder calls it (through registerBack's function, which then
+ *   onCancel()        optional. The Back button at the viewfinder calls it (through registerBack's function, which then
  *                     returns true), so a host that passes it can close the camera there. Hosts that navigate with their own
  *                     history (the Camera route) omit it and leave when registerBack's function returns false.
  *   active            default true. Set false to stop the camera and reset to the viewfinder while the

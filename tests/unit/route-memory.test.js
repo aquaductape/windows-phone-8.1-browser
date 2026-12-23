@@ -57,7 +57,7 @@ test('session identity stores only its small rendering route, leaving snapshots 
   assert.deepEqual(session.route,{name:'thread',detail:'ada'});
 });
 
-test('hardware Start suspension snapshots the current route and each navigation-history entry',()=>{
+test('the Start button suspension snapshots the current route and each navigation-history entry',()=>{
   const apps=createSuspendedApps();
   const route={name:'compose',recipient:'Ada',draft:'draft text',scroll:123,pivot:0};
   const history=[{name:'start'},{name:'messages',scroll:40}];

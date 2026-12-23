@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 import {readScreenshot,whiteInk} from './png-ink.js';
 
@@ -24,7 +24,7 @@ async function replay(page,sample,info){
 test('native six-column contacts resize and move Calendar, then preserve density-off overflow and outside-display scrolling',async({page},info)=>{
  test.setTimeout(90000);await boot(page);await theme(page);
  const toggle=page.getByRole('switch',{name:'Show more Tiles',exact:true});await toggle.click();
- await expect(toggle).toHaveAttribute('aria-checked','true');await hardware(page,'Start').click();await settled(page);
+ await expect(toggle).toHaveAttribute('aria-checked','true');await navigationButton(page,'Start').click();await settled(page);
  const start=page.locator('.native-start');await expect(start).toHaveAttribute('data-more-tiles','true');
  await page.evaluate(()=>{
   window.__compactContacts=[];let current;
@@ -57,10 +57,10 @@ test('native six-column contacts resize and move Calendar, then preserve density
  await dimensions(page,'calendar',{x:168,y:368,width:300,height:144});
  await dimensions(page,'kidcorner',{x:90,y:368,width:66,height:66});
  await expect(face(page,'calendar').locator('.native-start-label')).toHaveText('Calendar');
- // Native step20 Back returns the retained theme page after hardware Start.
- await hardware(page,'Back').click();await expect(page.locator('.native-setting-theme')).toBeVisible();await settled(page);
+ // Native step20 Back returns the retained theme page after the Start button.
+ await navigationButton(page,'Back').click();await expect(page.locator('.native-setting-theme')).toBeVisible();await settled(page);
  await toggle.click();await expect(toggle).toHaveAttribute('aria-checked','false');
- await hardware(page,'Start').click();await settled(page);await expect(start).toHaveAttribute('data-more-tiles','false');
+ await navigationButton(page,'Start').click();await settled(page);await expect(start).toHaveAttribute('data-more-tiles','false');
  await dimensions(page,'photos',{x:24,y:611,width:432,height:210});
  await dimensions(page,'kidcorner',{x:135,y:500,width:99,height:99});
  await dimensions(page,'mail',{x:24,y:833,width:99,height:99});

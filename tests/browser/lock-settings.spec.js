@@ -1,4 +1,4 @@
-import {test,expect,boot,hardware,settled} from './phone.js';
+import {test,expect,boot,navigationButton,settled} from './phone.js';
 import {replayPointerPath} from './replay-pointer-path.js';
 
 async function enter(page){
@@ -8,7 +8,7 @@ async function enter(page){
  return page.locator('.route-session[data-active=true] .native-setting-lock');
 }
 test('Lock detailed status expands inline under the same heading, survives Back, and remembers a selection',async({page})=>{
- const lock=await enter(page),back=hardware(page,'Back'),c=await page.context().newCDPSession(page);
+ const lock=await enter(page),back=navigationButton(page,'Back'),c=await page.context().newCDPSession(page);
  const press=(type,x,y)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1}]});
  // 8684c6c1: a 540 ms press with 5 px of drift.
  await press('touchStart',64,568);await page.waitForTimeout(340);await press('touchMove',69,568);
@@ -28,7 +28,7 @@ test('Lock detailed status expands inline under the same heading, survives Back,
 });
 
 test('a Lock screen flick reaches the timeout and password controls, and Back first dismisses the keypad',async({page})=>{
- const lock=await enter(page),back=hardware(page,'Back'),scroller=lock.locator('.native-settings-scroll');
+ const lock=await enter(page),back=navigationButton(page,'Back'),scroller=lock.locator('.native-settings-scroll');
  // Native 0a0422a0: 16 move samples from (369,653) to (367,268) in 450 ms.
  const path=Array.from({length:17},(_,i)=>[i*450/16,Math.round(369-2*i/16),Math.round(653-385*i/16)]);
  await replayPointerPath(page,[...path,[450,367,268]]);

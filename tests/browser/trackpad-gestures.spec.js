@@ -1,4 +1,4 @@
-import {test, expect, boot, launch, hardware, settled} from './phone.js';
+import {test, expect, boot, launch, navigationButton, settled} from './phone.js';
 
 // Simulate a realistic 60Hz macOS trackpad gesture: brief ramp -> peak -> long inertia decay.
 async function trackpadFling(page, x, y, dxPeak, dyPeak, tailFrames = 45) {
@@ -156,10 +156,10 @@ test('Action Center opens on status-bar pull-down and closes on upward swipe wit
 test('Task Switcher pans horizontally and dismisses a card on downward trackpad swipe', async ({page}) => {
   await boot(page);
   await launch(page, 'People', '.people-hub');
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
   await launch(page, 'Phone', '.native-phone');
-  const back = await hardware(page, 'Back').boundingBox();
+  const back = await navigationButton(page, 'Back').boundingBox();
   await page.mouse.move(back.x + back.width / 2, back.y + back.height / 2);
   await page.mouse.down();
   await expect(page.getByRole('region', {name: 'Recent apps'})).toBeVisible();
@@ -189,7 +189,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   await expect(page.locator('.people-pane[aria-hidden="false"]')).toHaveAttribute('aria-label', 'CONTACTS');
   await trackpadFling(page, 240, 400, 45, 0, 22);
   await expect(page.locator('.people-pane[aria-hidden="false"]')).toHaveAttribute('aria-label', 'WHAT’S NEW');
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Music: collection -> get music.
@@ -197,7 +197,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   await expect.poll(() => page.locator('.music-panels').evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41)).toBe(0);
   await trackpadFling(page, 240, 400, 45, 0, 22);
   await expect.poll(() => page.locator('.music-panels').evaluate(el => Math.round(new DOMMatrixReadOnly(getComputedStyle(el).transform).m41))).toBe(-432);
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Office: recent -> places.
@@ -205,7 +205,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   await expect(page.locator('.office-pane[aria-hidden="false"]')).toHaveAttribute('aria-label', 'recent');
   await trackpadFling(page, 240, 400, 45, 0, 22);
   await expect(page.locator('.office-pane[aria-hidden="false"]')).toHaveAttribute('aria-label', 'places');
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Calendar: week advances forward on swipe left.
@@ -213,7 +213,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   const beforeCal = await page.locator('.calendar-heading-item.selected').textContent();
   await trackpadFling(page, 240, 400, 45, 0, 20);
   await expect(page.locator('.calendar-heading-item.selected')).not.toHaveText(beforeCal);
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Photos: all -> albums.
@@ -221,7 +221,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   await expect(page.locator('.photo-pane[aria-hidden="false"]')).toHaveAttribute('data-tab', 'all');
   await trackpadFling(page, 240, 400, 45, 0, 20);
   await expect(page.locator('.photo-pane[aria-hidden="false"]')).toHaveAttribute('data-tab', 'albums');
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Games: SOCIAL <-> COLLECTION.
@@ -229,7 +229,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   await expect(page.locator('.native-games')).toHaveAttribute('data-social', 'false');
   await trackpadFling(page, 240, 400, 45, 0, 20);
   await expect(page.locator('.native-games')).toHaveAttribute('data-social', 'true');
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Phone: history -> speed dial.
@@ -237,7 +237,7 @@ test('People, Music, Office, Calendar, Photos, Games, Settings and Phone navigat
   await expect(page.locator('.native-phone header button.selected')).toHaveText('history');
   await trackpadFling(page, 240, 400, 45, 0, 20);
   await expect(page.locator('.native-phone header button.selected')).toHaveText('speed dial');
-  await hardware(page, 'Start').click();
+  await navigationButton(page, 'Start').click();
   await settled(page);
 
   // Settings: system -> applications.
