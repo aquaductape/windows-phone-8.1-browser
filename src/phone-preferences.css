@@ -1,7 +1,7 @@
 .phone{--shell-bg:#000;--shell-fg:#fff;--shell-tray:#bfbfbf;--shell-tray-brightness:.7490196;--shell-icon-filter:none}
 .phone[data-theme=light]{--shell-bg:#fff;--shell-fg:#000;--shell-tray:#666;--shell-tray-brightness:.4;--shell-icon-filter:invert(1)}
 .phone:has(.home-session:not([hidden])){background:var(--shell-bg)}
-.phone:has(.home-session:not([hidden]))>.display:not(:has(>.native-task-switcher))>.status-bar{background:var(--shell-bg);color:var(--shell-tray);--tray-brightness:var(--shell-tray-brightness)}
+.phone:has(.home-session:not([hidden]))>.display:not(:has(>.native-task-switcher))>.status-bar{background:transparent;color:var(--shell-tray);--tray-brightness:var(--shell-tray-brightness)}
 /* Start owns its scroll viewport; the shell must not clip it below the tray. */
 .content:has(.home-session:not([hidden]))>.scrollbox{overflow:visible}
 .home-pager,.home-pane{background:var(--shell-bg,#000)}
