@@ -46,5 +46,4 @@
 .phone-speed>span{min-width:0;margin-top:-2.291667cqw}.phone-speed+.phone-speed{margin-top:0}.phone-speed small{margin-left:.625cqw}
 .native-phone footer{touch-action:none;transition:height 170ms cubic-bezier(0,.8,.1,1) 70ms}
 .native-phone footer[data-expanded]{transition-duration:330ms;transition-delay:50ms;transition-timing-function:cubic-bezier(.05,.6,.4,1)}
-.native-phone footer[data-drag]{transition:none}
 @media(prefers-reduced-motion:reduce){.native-phone footer{transition:none}}

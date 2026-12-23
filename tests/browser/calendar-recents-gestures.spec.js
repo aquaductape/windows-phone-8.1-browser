@@ -19,8 +19,9 @@ test('5ae268da Calendar keeps a short stationary drag and exposes the app bar du
  await point(229,706);await expect(today).not.toHaveAttribute('data-contact','true');
  await point(153,756);await expect(today).toHaveAttribute('data-contact','true');
  await point(229,706);await page.mouse.up();
- await point(437,745);await page.mouse.down();await point(430,637);
- await expect.poll(top).toBe(620);
+ await point(437,745);await page.mouse.down();
+ // 0979a346: the bar starts from the sample that passes the slop, so 745 to 720 to 637 lifts it by 83.
+ await point(437,720);await point(430,637);await expect.poll(top).toBe(645);
  await point(396,375);await expect.poll(top).toBe(473);
  await page.mouse.up();await expect.poll(top).toBe(473);
  await expect(bar.getByText('tasks',{exact:true})).toBeVisible();

@@ -113,7 +113,7 @@ export function attachSpring(scroller, {nativeStart = false,momentum = false,tou
 
   function nested(target, down) {
     if (!(target instanceof Element)) return true
-    if (target.closest('select, textarea, input, [data-native-scroll]')) return true
+    if (target.closest('select, textarea, input, [data-native-scroll], .app-bar')) return true
     for (let node = target; node && node !== scroller; node = node.parentElement) {
       if(nativeScrollOwners.has(node))return true
       if (!node.clientHeight) continue

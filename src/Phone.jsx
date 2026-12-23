@@ -10,9 +10,9 @@ export {playPhoneEntry} from './phone-motion.js';
 
 export default function Phone(props) {
   const [speed,setSpeed]=createSignal(false), [expanded,setExpanded]=createSignal(false), [editing,setEditing]=createSignal(false);
-  const [drag,setDrag]=createSignal(null), [closing,setClosing]=createSignal(false);
-  let root, origin, footer, closeTimer, barFrame;
-  const reveal=()=>expanded()||drag()!==null||closing();
+  const [closing,setClosing]=createSignal(false);
+  let root, origin, closeTimer;
+  const reveal=()=>expanded()||closing();
   // Labels and menu rows stay mounted while the bar shrinks back.
   function setBar(open,wasRevealed=reveal()) {
     clearTimeout(closeTimer);
@@ -25,41 +25,8 @@ export default function Phone(props) {
     const commands=attachControlContact(root,'.phone-command',.68);
     const options=attachControlContact(root,'.phone-options button:enabled');
     const wheelSwipe=attachWheelSwipe(root,{disabled:e=>expanded()||!!e.target.closest('footer'),onEnd(t,v,d){if(d){setEditing(false);setSpeed(s=>!s)}}});
-    // a7ac6314 drag 15: a finger pulled up from the collapsed bar raises its top edge to the finger (clamped to the
-    // open height, ~55 ms behind); releasing settles open past halfway, closed otherwise.
-    let bar,swallow=false;
-    const scale=()=>root.clientWidth/480;
-    function tick() {
-      barFrame=requestAnimationFrame(now=>{
-        if(!bar?.active)return;
-        bar.top+=(bar.aim-bar.top)*(1-Math.exp(-(now-bar.at)/55));bar.at=now;
-        setDrag(bar.top);tick();
-      });
-    }
-    function down(e) {
-      bar=null;swallow=false;
-      if(e.isPrimary&&!e.button&&!expanded())bar={id:e.pointerId,y:e.clientY,active:false,top:72,aim:72,at:0};
-    }
-    function move(e) {
-      if(bar?.id!==e.pointerId)return;
-      if(!bar.active){
-        if(bar.y-e.clientY<12*scale())return;
-        bar.active=true;bar.at=performance.now();footer.setPointerCapture(e.pointerId);tick();
-      }
-      bar.aim=Math.min(327,Math.max(72,(root.getBoundingClientRect().bottom-e.clientY)/scale()));
-    }
-    function up(e) {
-      if(bar?.id!==e.pointerId)return;
-      const done=bar;bar=null;cancelAnimationFrame(barFrame);
-      if(!done.active)return;
-      swallow=true;setDrag(null);setBar(done.aim>199,true);
-    }
-    const click=e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}};
-    footer.addEventListener('pointerdown',down);footer.addEventListener('click',click,true);
-    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
     return ()=>{
-      commands();options();wheelSwipe();props.registerBack(null);clearTimeout(closeTimer);cancelAnimationFrame(barFrame);
-      window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+      commands();options();wheelSwipe();props.registerBack(null);clearTimeout(closeTimer);
     };
   });
   function command(icon,name,label,action) {
@@ -91,7 +58,7 @@ export default function Phone(props) {
       </div>
     </Show>
     <Show when={expanded()}><button class="phone-dismiss" aria-label="Dismiss phone menu" onClick={dismiss}/></Show>
-    <footer data-expanded={expanded()} data-drag={drag()!==null} data-native-scroll style={drag()===null?undefined:{height:drag()/4.8+'cqw'}} ref={el=>{footer=el}}>
+    <footer data-expanded={expanded()} data-native-scroll>
       <div>{command('voicemail','voicemail','voicemail')}{command('dialpad','keypad','keypad',props.openDialer)}{command('contactcard','contacts','phone book',()=>props.onOpen('pick-contact','call'))}
         {speed()?command('plus','add','add',()=>props.onOpen('pick-contact','speed-dial')):command('search','search','search',()=>props.onOpen('contact-search'))}</div>
       <button class="native-phone-more" aria-label="More options" aria-expanded={String(expanded())} onClick={()=>setBar(!expanded())}>•••</button>

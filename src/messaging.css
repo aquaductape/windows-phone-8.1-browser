@@ -5,7 +5,7 @@
 .page-messages .no-messages{margin:6.875cqw 0 0 -.416667cqw}
 .message-caption,.message-attach>header,.message-picture>header{padding-top:3.333333cqw}
 .message-bar.app-bar{padding:2.5cqw 0 0;height:15cqw;min-height:15cqw;transition:height 300ms cubic-bezier(.19,.8,.35,1);overflow:hidden;z-index:2}
-.message-bar.app-bar[data-expanded]{height:min(68.125cqw,100%)}
+.message-bar.app-bar[data-expanded]{height:21.25cqw}.message-bar.app-bar[data-expanded=menu]{height:min(68.125cqw,100%)}
 .message-bar.app-bar .app-command{width:10cqw}
 .message-bar.app-bar .app-command:disabled{opacity:1;color:#848484}
 .message-bar.app-bar .app-command[data-control-contact]{transform:translateY(-1.041667cqw)}

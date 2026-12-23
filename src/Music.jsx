@@ -43,7 +43,7 @@ export default function Music(props) {
   const [storeTab, setStoreTab] = createSignal(0);
   const scrollers = new Map();
   const scrollPositions = new Map();
-  let pressed, barDrag;
+  let pressed, barPress;
   let surface, hub, body, heading, nativeBar, entryTray, entryBattery, entrySignal;
   let detailTabs, retiringBar, detailBattery, detailTime, gesture, raf, pending, motionRaf, detachSpring;
   let entering = false;
@@ -183,7 +183,7 @@ export default function Music(props) {
     suppressUntil = 0;
     if (category() !== null || leaving()) return;
     if (event.target.closest('.music-native-bar')) {
-      barDrag = {id:event.pointerId, x:event.clientX, y:event.clientY, expanded:expanded(), handle:!!event.target.closest('.music-overflow')};
+      barPress = {id:event.pointerId, x:event.clientX, y:event.clientY};
       const button=event.target.closest('.music-command:enabled,.music-native-more button');
       if(button)beginTilt(button,event,true);
       return;
@@ -235,16 +235,7 @@ export default function Music(props) {
   }
   function pointerMove(event) {
     tilt(event);
-    if(barDrag?.id===event.pointerId){
-      const dy=(event.clientY-barDrag.y)/scale();
-      if(barDrag.handle&&(barDrag.moved||Math.abs(dy)>20)){
-        if(!barDrag.moved)barDrag.deadZone=Math.sign(dy)*20;
-        barDrag.moved=true;
-        barDrag.extra=Math.max(0,Math.min(120,(barDrag.expanded?120:0)-dy+barDrag.deadZone));
-        nativeBar.dataset.pulling='';nativeBar.style.height=(72+barDrag.extra)*scale()+'px';
-      }
-      return;
-    }
+    if(barPress?.id===event.pointerId)return;
     if (!gesture || gesture.id !== event.pointerId) return;
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     if (!gesture.active) {
@@ -269,10 +260,9 @@ export default function Music(props) {
   }
   function pointerUp(event) {
     clearTilt();
-    if(barDrag?.id===event.pointerId){
-      if(barDrag.moved){setExpanded(barDrag.extra>60);delete nativeBar.dataset.pulling;nativeBar.style.height=''}
-      if(barDrag.moved||Math.hypot(event.clientX-barDrag.x,event.clientY-barDrag.y)>30*scale()&&!event.target.closest('.music-command'))suppressUntil=performance.now()+350;
-      barDrag=undefined;return;
+    if(barPress?.id===event.pointerId){
+      if(Math.hypot(event.clientX-barPress.x,event.clientY-barPress.y)>30*scale()&&!event.target.closest('.music-command'))suppressUntil=performance.now()+350;
+      barPress=undefined;return;
     }
     if(suppressUntil===Infinity)suppressUntil=performance.now()+350;
     if (!gesture || gesture.id !== event.pointerId) return;
@@ -290,8 +280,7 @@ export default function Music(props) {
     // A finger starts out captured by the button under it; the hub taking over is not a cancel.
     if(event.type==='lostpointercapture'&&event.target!==surface)return;
     clearTilt();
-    if(barDrag?.moved){delete nativeBar.dataset.pulling;nativeBar.style.height=''}
-    barDrag=undefined;
+    barPress=undefined;
     if (!gesture || event.pointerId !== undefined && gesture.id !== event.pointerId) return;
     const state = gesture;
     gesture = undefined;
@@ -380,7 +369,7 @@ export default function Music(props) {
       setCategory(Math.max(0, Math.min(4, inspectCategory)));
     } else enterHub();
     const cancelClick = event => {
-      if (performance.now() < suppressUntil) { event.preventDefault(); event.stopImmediatePropagation(); }
+      if (event.detail && performance.now() < suppressUntil) { event.preventDefault(); event.stopImmediatePropagation(); }
     };
     let wOffset = 0, wTitle = 0, wPage = 0, wMode = 'hub';
     const wheelSwipe = attachWheelSwipe(surface, {

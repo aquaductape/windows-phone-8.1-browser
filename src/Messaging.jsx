@@ -10,7 +10,7 @@ export function MessageBar(props){
  let bar;
  onSettled(()=>attachControlContact(bar,'.app-command:enabled,.message-menu-row'));
  const command=(icon,label,click,disabled)=>appCommand(icon,label,click,undefined,disabled);
- return <footer class="app-bar message-bar" data-expanded={props.menu||undefined} ref={el=>{bar=el}} onPointerDown={e=>{if(props.view==='compose')e.preventDefault()}}>
+ return <footer class="app-bar message-bar" data-expanded={props.menu?props.view==='messages'?'menu':'':undefined} ref={el=>{bar=el}} onPointerDown={e=>{if(props.view==='compose')e.preventDefault()}}>
   <div class="app-bar-commands"><Switch>
    <Match when={props.view==='messages'}>{command('plus','new',()=>props.open('compose'))}{command('manage','select',props.select,props.empty)}{command('search','search',()=>props.open('message-search'))}</Match>
    <Match when={props.view==='message-drafts'}>{command('manage','select',undefined,true)}</Match>

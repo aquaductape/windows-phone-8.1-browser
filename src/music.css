@@ -21,9 +21,8 @@
 .music-get-body h3{margin:11.25cqw 0 0;font-size:5.833333cqw;font-weight:400;line-height:7.083333cqw;white-space:nowrap}
 .music-store-grid{display:grid;grid-template-columns:36.041667cqw 36.041667cqw;gap:2.5cqw;margin-top:9.166667cqw}
 .music-store-grid button{height:36.041667cqw;background:#008a00;text-align:left;align-self:start;padding:.42cqw 2.5cqw;font-size:6.666667cqw;line-height:8.333333cqw;font-weight:400;white-space:nowrap;display:flex;align-items:flex-start}
-.music-native-bar{position:absolute;bottom:0;left:0;right:0;height:15cqw;background:rgb(34 34 34/.9);padding-top:2.5cqw;z-index:5;transition:height 220ms ease-out;overflow:hidden}
+.music-native-bar{touch-action:none;position:absolute;bottom:0;left:0;right:0;height:15cqw;background:rgb(34 34 34/.9);padding-top:2.5cqw;z-index:5;transition:height 220ms ease-out;overflow:hidden}
 .music-native-bar.expanded{height:40cqw}
-.music-native-bar[data-pulling]{transition:height 48ms linear}
 .music-native-bar button:active{opacity:1}.music-command:disabled{color:#848484}
 .music-command[data-music-press]>span{background:var(--accent);border-radius:50%}
 .music-native-commands{display:flex;justify-content:center}
@@ -32,7 +31,7 @@
 .music-command>span::before{content:'';position:absolute;inset:0;background:currentColor;mask:url('/native/icons/circle.svg') center/contain no-repeat;-webkit-mask:url('/native/icons/circle.svg') center/contain no-repeat}
 .music-command>span>.icon.native-icon{width:10cqw;height:10cqw;mask-image:var(--native-command-icon);-webkit-mask-image:var(--native-command-icon)}
 .music-command small{display:none;font-size:2.777778cqw;font-weight:600;line-height:3.333333cqw}
-.music-native-bar:is(.expanded,[data-pulling]) .music-command small{display:block}
+.music-native-bar.expanded .music-command small{display:block}
 .music-get-bar .music-shuffle-command{opacity:0;pointer-events:none;translate:-17.5cqw}
 .music-get-bar .music-search-command{translate:-8.75cqw}
 .music-overflow{position:absolute;right:0;top:0;width:16cqw;height:12cqw;padding:.625cqw 4.375cqw 0 0;display:flex;justify-content:flex-end;align-items:flex-start;font-size:4.166667cqw;line-height:1;letter-spacing:.416667cqw}

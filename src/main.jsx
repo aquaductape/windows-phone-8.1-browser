@@ -34,6 +34,7 @@ import {recoverLostTaps} from './lost-tap.js';
 import {background,navigationBar} from './phone-preferences.js';
 import {startBackground} from './start-background.js';
 import './phone-preferences.css';
+import {attachBarDrag} from './app-bar-drag.js';
 import {playColumnExit,playColumnEntry,playSettingsEntry,playSettingsExit,playSettingsRootEntry} from './column-motion.js';
 import {playThemeResume} from './theme-resume-motion.js';
 import {playSuspendExit,suspendExitTiming} from './suspend-motion.js';
@@ -64,6 +65,8 @@ const apps={...settingTitles,...appTitles};
 const blocked={...baseBlocked,...Object.fromEntries(['cortana','maps','help','feedback','podcasts','wallet','finance','food','health','news','skype','sports','travel'].map(name=>[name,{title:name==='cortana'||name==='wallet'?'Microsoft account required':"Can't connect",body:name==='cortana'||name==='wallet'?'Sign in with a Microsoft account to continue.':'We’re having trouble connecting right now. Try again in a little while.'}]))};
 const pivotCounts={photos:3,settings:2};
 const columnRoutes=new Set(['apps',...settingViews,'messages','pick-contact','contact-search','message-search']);
+// Office and Calendar enter their own way, then leave like a list: header first, rows in turn, bar dropping away.
+const columnExits=new Set([...columnRoutes,'office','calendar']);
 function Avatar(props){return <span class="avatar" style={{background:props.person.color}}>{props.person.photo?<img src={props.person.photo} alt=""/>:props.person.initials}</span>}
 function Progress(){return <div class="progress-dots" role="status" aria-label="Loading"><i/><i/><i/><i/><i/></div>}
 function App(){
@@ -264,7 +267,7 @@ function App(){
         cancelMotion=playGamesExit(activeSession(),{startedAt:requestAt});
         later(()=>returnHome(requestAt+gamesBackTiming.entry,'games-back'),cancelMotion.duration);
       }
-      else if(columnRoutes.has(from)||from==='apps'){cancelMotion=playColumnExit(document.querySelector(`.page-${from}`));later(()=>returnHome(),cancelMotion.duration)}
+      else if(columnExits.has(from)){cancelMotion=playColumnExit(document.querySelector(`.page-${from}`));later(()=>returnHome(),cancelMotion.duration)}
       else if(from==='people'){cancelMotion=playPeople('exit');later(returnHome,8/30*1000)}
       else{setMotion('backward-out');later(()=>{setMotion('captured');returnHome()},250)}
       return;
@@ -334,7 +337,7 @@ function App(){
         setMotion('captured');cancelMotion=playAppListLaunch(apps[next.name],{black:appLaunchBlack(next.name)});exitTime=cancelMotion.duration+cancelMotion.blackDuration;
       }else if(direction==='backward'&&from==='alarm'&&next.name==='apps'){
         setMotion('captured');cancelMotion=playAlarmsExit(activeSession());exitTime=alarmsExitBlack;
-      }else if(direction==='backward'&&columnRoutes.has(from)){
+      }else if(direction==='backward'&&columnExits.has(from)){
         setMotion('captured');cancelMotion=playColumnExit(document.querySelector(`.page-${from}`));exitTime=cancelMotion.duration;
       }else setMotion(direction==='forward'?'forward-out':'backward-out');
       later(enter,exitTime);
@@ -464,6 +467,7 @@ function App(){
   });
   onSettled(()=>{
     const detach=attachSpring(scrollbox),detachDrop=attachPhotoDrop(scrollbox.closest('.phone'));
+    attachBarDrag(scrollbox.closest('.phone'));
     const photoSwipe=attachWheelSwipe(scrollbox,{disabled:()=>appName()!=='photo'||!!route().detail,onEnd(t,v,d){if(d)setPhoto(i=>(i+(d>0?1:photos.length-1))%photos.length)}});
     const dialogContact=attachControlContact(scrollbox.closest('.display'),'.scrim[data-prompt=room-invite] .outline-button');
     // Development-only reference poses; removed from production by Vite.
@@ -614,7 +618,7 @@ function App(){
         <Show when={keyboard()||keyboardLeaving()}><div class="keyboard-space" data-open={keyboard()?'true':'false'} aria-hidden={!keyboard()} inert={!keyboard()}><div>
           <Keyboard mode={keyboardMode()} value={keyboardMode()==='recipient'?recipient():draft()} caret={caret()} onWord={complete} onKey={edit} onPaste={paste} onClose={closeKeyboard} enterLabel="Enter"/>
         </div></div></Show>
-        <Show when={['messages','message-drafts','thread','compose'].includes(appName())||appName()==='pick-contact'&&route().detail==='message'}><MessageBar view={appName()} menu={menu()} more={()=>{if(appName()==='messages')setMenu(!menu())}} empty={!threadContacts().length} select={()=>setMenu(!menu())} open={open} send={sendMessage} sendDisabled={!draft().trim()||(appName()==='compose'&&!recipient().trim())} speak={()=>setNotice({title:'Can’t connect',body:'Speech requires a network connection. Try again later.'})}/></Show>
+        <Show when={['messages','message-drafts','thread','compose'].includes(appName())||appName()==='pick-contact'&&route().detail==='message'}><MessageBar view={appName()} menu={menu()} more={()=>setMenu(!menu())} empty={!threadContacts().length} select={()=>setMenu(!menu())} open={open} send={sendMessage} sendDisabled={!draft().trim()||(appName()==='compose'&&!recipient().trim())} speak={()=>setNotice({title:'Can’t connect',body:'Speech requires a network connection. Try again later.'})}/></Show>
         <Show when={appName()!=='photoalbum'&&(appName()!=='photos'||sampleLibrary||photoCount()>0)&&![...peopleForms,'alarm','messages','thread','compose','message-attach','message-picture','message-drafts','message-settings','familyroom','person','start','apps','people','phone','music','calendar','office','onenote','pick-contact','contact-search','message-search','kidcorner','mail','add-account','browser','search','dialer','call','camera','battery','calculator','datasense','downloads','radio','storage','video',...settingViews].includes(appName())&&!blocked[appName()]&&!splash()}>
           <div class={['app-bar',{expanded:menu()}]}><div class="app-bar-commands">
             <Switch>

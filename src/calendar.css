@@ -55,7 +55,6 @@
 .calendar-year-grid .calendar-mini-days>.outside{visibility:hidden}
 .calendar-footer.app-bar{position:absolute;bottom:0;left:0;right:0;height:15cqw;min-height:15cqw;padding:2.708333cqw 0 0;background:#1f1f1f;z-index:5;overflow:hidden;touch-action:none;transition:height 160ms ease-out}
 .calendar-footer[data-expanded=true]{height:68.125cqw}
-.calendar-footer[data-dragging=true]{transition:none}
 .calendar-bar-dismiss{position:absolute;inset:0;z-index:4}
 .calendar-footer .calendar-commands{will-change:transform;gap:0}
 .calendar-footer .calendar-command{width:17.5cqw}
@@ -69,7 +68,7 @@
 .calendar-command[data-contact=true]>span:before{background:white}
 .calendar-command:active,.calendar-more-menu>button:active,.calendar-view-menu>button:active{opacity:1}
 .calendar-command[data-contact=true],.calendar-view-menu>button[data-contact=true],.calendar-more-menu>button[data-contact=true]{transform:var(--calendar-contact)}
-.calendar-footer[data-expanded=true] .calendar-command-caption,.calendar-footer[data-dragging=true] .calendar-command-caption{display:block}
+.calendar-footer[data-expanded=true] .calendar-command-caption{display:block}
 .calendar-footer>.ellipsis{position:absolute;right:4.375cqw;top:1.041667cqw}
 .calendar-menu-scrim{position:absolute;inset:-6.666667cqw 0 0;background:#000000a3;z-index:9}
 .calendar-view-menu{position:absolute;bottom:0;left:0;right:0;background:#1f1f1f;z-index:10;padding:4.166667cqw 5cqw 2.916667cqw}

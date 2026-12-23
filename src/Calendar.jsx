@@ -418,7 +418,7 @@ export default function Calendar(props){
     document.fonts.ready.then(()=>{if(root.isConnected){headingPaint(dragHeading);if(frame!==null)inspect()}});
     const resize=new ResizeObserver(()=>{if(root.clientWidth>0){headingPaint(dragHeading);bodyPaint(dragOffset);if(view()==='week')paintWeekPose(weekCurrent||weekGridPose(expanded(),body.clientHeight/scale()/4));else if(view()==='month'&&!frames.month)resetMonth()}});resize.observe(root);
     const blur=()=>finishPointer(null,true);window.addEventListener('blur',blur);
-    const detachBar=installCalendarBarInput(root,bar,scale,more,setMore),detachContact=attachControlContact(root,'.calendar-field-selector,.calendar-more-details,.calendar-add-someone'),detachRows=attachControlContact(root,'.calendar-event-row',rowTilt);
+    const detachBar=installCalendarBarInput(root,scale),detachContact=attachControlContact(root,'.calendar-field-selector,.calendar-more-details,.calendar-add-someone'),detachRows=attachControlContact(root,'.calendar-event-row',rowTilt);
     let wBody=0,wHeading=0;
     const wheelSwipe=attachWheelSwipe(root,{
       capture:true,
@@ -433,7 +433,7 @@ export default function Calendar(props){
   });
   const command=(name,label,action,caption,asset,disabled)=><button class="calendar-command app-command" aria-label={label} disabled={disabled} onClick={()=>{setMore(false);action()}}><span><Show when={asset} fallback={<Icon name={name}/>}>{<i class="calendar-command-bitmap" style={{'--calendar-icon':`url('/native/calendar/${asset}.svg')`}}/>}</Show></span><small class="calendar-command-caption">{caption}</small></button>;
   return <section class={['native-calendar',{'calendar-editor-open':editor(),'calendar-keyboard-open':keyboard(),'calendar-editor-closing':editorClosing()}]} data-quick={quick()!==null?'':undefined} aria-label="Calendar" ref={el=>{root=el}} onClick={e=>{if(keyboard()&&pressOutside&&!e.target.closest('input,textarea,.calendar-keyboard,.calendar-footer'))closeKeyboard()}} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event=>finishPointer(event)} onPointerCancel={event=>finishPointer(event,true)} onLostPointerCapture={event=>{if(event.target===root)finishPointer(event,true)}}>
-    <div class="calendar-projection" data-native-scroll={view()==='day'?undefined:''} ref={el=>{projection=el}} style={{visibility:editor()&&editorReady()||page()!==null?'hidden':undefined}}>
+    <div class="calendar-projection" data-list-header="" data-native-scroll={view()==='day'?undefined:''} ref={el=>{projection=el}} style={{visibility:editor()&&editorReady()||page()!==null?'hidden':undefined}}>
       <header class="calendar-header"><p>{label()}</p><div class="calendar-heading-window"><div class="calendar-heading-track" ref={el=>{heading=el}}>{titleItems().map((title,index)=><button class={['calendar-heading-item',{selected:index===1}]} onClick={()=>{if(index!==1)navigate(index>1?1:-1)}}>{title}</button>)}</div></div></header>
       <div class={['calendar-body',`calendar-body-${view()}`]} ref={el=>{body=el}}>
         <Show when={view()==='week'}><div class="calendar-week-grid">

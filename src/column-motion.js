@@ -41,7 +41,8 @@ function playColumn(root,options,sequence){
   const saved=element.getAttribute('data-column-plane'),id=String(planes.length);
   element.setAttribute('data-column-plane',id);
   restore.push(()=>saved===null?element.removeAttribute('data-column-plane'):element.setAttribute('data-column-plane',saved));
-  planes.push({top:(box.top-screen.top)/scale,header:element.hasAttribute('data-list-header')});
+  // The neighbouring Office panel turns with the title (6783d8f0).
+  planes.push({top:(box.top-screen.top)/scale,header:element.matches('[data-list-header],.office-pane[aria-hidden=true] *')});
  }
  const playback=playNativeSequence(sequence(planes),id=>`[data-column-plane="${id}"]`,{...options,root});
  let canceled=false;
@@ -60,7 +61,12 @@ export function columnEntrySequence(planes){
  return[0,duration,tracks,1000];
 }
 
-export function playColumnExit(root,options={}){return playColumn(root,options,columnExitSequence)}
+/** The bar drops below the screen while the page turns (Messaging and Calendar Back, 1ea81d5d and 0a9e97da). */
+export function playColumnExit(root,options={}){
+ const leave=playColumn(root,options,columnExitSequence);
+ const bars=[...document.querySelectorAll('.display>.content .app-bar')].map(bar=>bar.animate({translate:['0','0 100%']},{duration:110,fill:'forwards'}));
+ return Object.assign(()=>{bars.forEach(bar=>bar.cancel());leave()},leave);
+}
 export function playColumnEntry(root,options={}){
  const entry=playColumn(root,options,columnEntrySequence);
  // The last entry frame is the normal layout. Release its inline transforms so

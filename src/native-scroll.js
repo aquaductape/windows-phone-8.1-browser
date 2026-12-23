@@ -58,7 +58,7 @@ export function attachNativeScroll(scroller,options={}){
   frame=requestAnimationFrame(tick);
  }
  function down(e){
-  const excluded=e.target.closest(options.fields?'select,[data-native-scroll]':'input,textarea,select,[data-native-scroll]');
+  const excluded=e.target.closest(options.fields?'select,[data-native-scroll],.app-bar':'input,textarea,select,[data-native-scroll],.app-bar');
   if(e.pointerType!=='mouse'||e.button||(excluded&&(!options.panorama||scroller.contains(excluded))))return;
   edgeWheel.reset();stop();clickUntil=0;
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientY,time:performance.now(),velocity:0,samples:[],active:false,
@@ -114,7 +114,7 @@ export function attachNativeScroll(scroller,options={}){
   offset=Math.max(-limit,Math.min(limit,next));paint();
  }
  function wheel(e){
-  const excluded=e.target.closest('input,textarea,select,[data-native-scroll]');
+  const excluded=e.target.closest('input,textarea,select,[data-native-scroll],.app-bar');
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||(excluded&&(!options.panorama||scroller.contains(excluded))))return;
   if(wheelAxis(e)!=='y')return;
   const down=e.deltaY>0,edge=down?scroller.scrollTop>=max()-1:scroller.scrollTop<=0;
