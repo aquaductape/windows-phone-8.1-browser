@@ -3,6 +3,7 @@ import {render} from '@solidjs/web';
 import {accent,accents,background,flyingFlag,navigationBar,navigationBars,setAccent,setBackground,setNavigationBar} from './phone-preferences.js';
 import {browserUi,toggleBrowserUi} from './favicon.js';
 import {choice,choose,models,paints,placeOf,places,same} from './phone-frame.js';
+import Hardware from './hardware.jsx';
 import './desktop-menu.css';
 
 const Swatch=props=><i class="desk-swatch" style={{background:props.color}}/>;
@@ -78,3 +79,4 @@ function DesktopMenu(){
 }
 const host=document.createElement('section');host.className='desk-menu';host.ariaLabel='Desktop settings';
 document.body.append(host);render(()=><DesktopMenu/>,host);
+const keys=document.createElement('div');document.body.append(keys);render(()=><Hardware/>,keys);

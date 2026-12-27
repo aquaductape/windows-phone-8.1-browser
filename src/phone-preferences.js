@@ -4,6 +4,10 @@ export const accents=[['lime','#a4c400'],['green','#60a917'],['emerald','#008a00
 export const [accent,setAccent]=createSignal('#3e65ff');
 // The Start flag of older Lumias: one pane four times, the right pair turned half round.
 export const flyingFlag='M15.57 11.12q6.84 -3.54 13.67 0.85l-3.54 12.7q-6.84 -4.39 -13.67 -0.85zM31.5 13.19q6.84 4.39 13.67 0.85l-3.54 12.7q-6.84 3.54 -13.67 -0.85zM11.42 25.77q6.84 -3.54 13.67 0.85l-3.54 12.7q-6.84 -4.39 -13.67 -0.85zM27.35 27.84q6.84 4.39 13.67 0.85l-3.54 12.7q-6.84 3.54 -13.67 -0.85z';
+// Volumes as the slider leaves them; the phone counts a started step as a whole one.
+export const [ringer,setRinger]=createSignal(8),[media,setMedia]=createSignal(15),[vibrate,setVibrate]=createSignal(true);
+// What the case's keys may ask of the running phone.
+export const shell={};
 export const [background,setBackground]=createSignal('dark');
 export const navigationBars=['always dark','match background','match accent color'];
 export const [navigationBar,setNavigationBar]=createSignal(0);

@@ -23,10 +23,11 @@ import {gzipSync} from 'node:zlib';
 // On 2026-12-26, by the user's decision, startup JS rose by 1 for the Lumia 800 keys, and
 // existing JS by 2.5 and CSS by 0.6 for the desktop phone frames, which load on demand.
 // The next day existing JS rose by 2 and CSS by 0.2 for the desktop menu's own dropdowns.
+// Later that day existing JS rose by 4.5 and CSS by 1.3 for the frames' working side keys, volume and lock screen.
 // Named, deferred routes get room of their own:
 // the three Settings views, and the OneNote app (also kept by the user's
 // decision, 2026-12-11). The all-routes cap is the sum of the three route budgets.
-const limits={startup:{js:128.5,css:21.9},existing:{js:183,css:36.7},settings:{js:6,css:2.5},onenote:{js:2,css:1.5},all:{js:191,css:40.7}};
+const limits={startup:{js:128.5,css:21.9},existing:{js:187.5,css:38},settings:{js:6,css:2.5},onenote:{js:2,css:1.5},all:{js:195.5,css:42}};
 // `shared` names the one hashed, non-entry module a group may also own exclusively.
 const allowances={
   settings:{routes:['src/ApplicationSettings.jsx','src/LockSettings.jsx','src/TonePicker.jsx'],shared:'InlineSetting'},

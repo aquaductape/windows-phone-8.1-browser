@@ -6,7 +6,7 @@ import {attachSpring} from './spring.js';
 import {attachNativeScroll} from './native-scroll.js';
 import {moreTiles,setMoreTiles} from './start-density.js';
 import {startBackground,setStartBackground} from './start-background.js';
-import {accents as colors,background,setBackground,quickActions,quickSlots,assignQuickSlot,lockTimeout,navigationBar,navigationBars,setNavigationBar} from './phone-preferences.js';
+import {vibrate,setVibrate,accents as colors,background,setBackground,quickActions,quickSlots,assignQuickSlot,lockTimeout,navigationBar,navigationBars,setNavigationBar} from './phone-preferences.js';
 import {createTransitionScope} from './transition-scope.js';
 import {playSettingsPalette} from './settings-palette-motion.js';
 import {attachSettingsSwitches} from './settings-switch-gesture.js';
@@ -19,7 +19,7 @@ import './settings.css';
 const TonePicker=lazy(()=>import('./TonePicker.jsx')), ApplicationSettings=lazy(()=>import('./ApplicationSettings.jsx')), LockSettings=lazy(()=>import('./LockSettings.jsx')), ChoosePicture=lazy(()=>import('./ChoosePicture.jsx'));
 export const settingTitles={settings:'system','photo-settings':'photos+camera','search-settings':'search',peoplesettings:'people',phonesettings:'phone','message-settings':'messaging',theme:'start+theme',ringtones:'ringtones+sounds',accounts:'email+accounts',lock:'lock screen',notifications:'notifications+actions',notifyMessages:'Messaging',notifyPhone:'Phone','wifi-settings':'Wi-Fi','airplane-settings':'airplane mode','bluetooth-settings':'Bluetooth','rotation-settings':'screen rotation','settings-about':'about','browser-settings':'browser','navigation-settings':'navigation bar'};
 export const settingViews=Object.keys(settingTitles);
-const [vibrate,setVibrate]=createSignal(true),[locked,setLocked]=createSignal(true),[ringtone,setRingtone]=createSignal('Pure'),[reminder,setReminder]=createSignal('Windows reminder'),[sound,setSound]=createSignal({keys:true,lock:true,camera:true,alerts:true});
+const [locked,setLocked]=createSignal(true),[ringtone,setRingtone]=createSignal('Pure'),[reminder,setReminder]=createSignal('Windows reminder'),[sound,setSound]=createSignal({keys:true,lock:true,camera:true,alerts:true});
 
 const [fullscreen,setFullscreen]=createSignal(false);
 document.addEventListener('fullscreenchange',()=>setFullscreen(!!document.fullscreenElement));

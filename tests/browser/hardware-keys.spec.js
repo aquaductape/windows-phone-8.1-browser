@@ -1,0 +1,96 @@
+import {test,expect,boot,apps,settled,navigationButton} from './phone.js';
+
+test.use({viewport:{width:1300,height:900},permissions:['camera'],launchOptions:{args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}});
+const key=(page,name)=>page.getByRole('button',{name,exact:true}),screen=page=>page.locator('html');
+async function framed(page,model='920'){
+ await page.addInitScript(model=>localStorage.setItem('wp81.phone.frame',JSON.stringify({model})),model);
+ await boot(page);await expect(screen(page)).toHaveAttribute('data-frame',model);await settled(page);
+}
+const bar=page=>page.getByRole('region',{name:'Volume'}),level=page=>page.getByRole('slider',{name:'Ringer + Notifications'}),sheet=page=>page.getByRole('button',{name:/^Lock screen/});
+const moved=(page,name)=>page.locator(`.phone-frame [data-key="${name}"]`).evaluate(el=>new DOMMatrix(getComputedStyle(el).transform));
+async function swipe(page,by,{hold=0}={}){
+ const at=await page.locator('.display').boundingBox(),x=at.x+at.width/2,y=at.y+at.height*.85;
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x,y-by*at.width/480,{steps:8});await page.waitForTimeout(hold);await page.mouse.up();
+}
+
+test('every model has its own working keys, and hidden ones slide out for the pointer',async({page})=>{
+ for(const [model,names,tucked] of [['520',['up','down','power','camera'],['volume','power']],['630',['up','down','power'],['volume','power']],['800',['up','down','power','camera'],[]],['820',['up','down','power','camera'],[]],['920',['up','down','power','camera'],[]],['1020',['up','down','power','camera'],[]]]){
+  await framed(page,model);
+  await expect(page.locator('.side-keys button')).toHaveCount(names.length);
+  expect(await page.locator('.phone-frame .tuck').evaluateAll(all=>all.map(el=>el.dataset.key)),model).toEqual(tucked);
+  const drawn=model==='800'?'up':'volume';
+  if(tucked.length)expect((await moved(page,drawn)).e).toBe(-14);
+  await key(page,'Volume up').hover();await expect.poll(async()=>(await moved(page,drawn)).e).toBe(0);
+  await page.mouse.down();
+  // A rocker leans at the pressed end; the 800's separate halves go straight in.
+  await expect.poll(async()=>{const m=await moved(page,drawn);return model==='800'?m.e===-6:m.e===-2&&m.b<0}).toBe(true);
+  if(model==='800'){
+   // Its chrome sinks behind the lip of a slot in the case instead of sliding across it.
+   const lip=page.locator('.phone-frame [data-key=up]+.lip');await expect(lip).toHaveCSS('opacity','1');
+   expect(await lip.evaluate(el=>{const slot=el.ownerSVGElement.querySelector('#slot path').getBBox();return el.parentElement.getAttribute('clip-path')==='url(#slot)'&&slot.x>el.previousElementSibling.getBBox().x-6})).toBe(true);
+  }
+  await page.mouse.up();await expect.poll(async()=>(await moved(page,drawn)).e).toBe(0);
+ }
+});
+
+test('the rocker goes in on every press, however quickly up and down alternate',async({page})=>{
+ await framed(page);
+ // The furthest each press leans, read every frame.
+ await page.evaluate(()=>{
+  window.leans=[];const rocker=document.querySelector('.phone-frame [data-key=volume]');
+  document.addEventListener('pointerdown',event=>{if(event.target.closest('.side-keys'))leans.push([event.target.ariaLabel,0])},true);
+  const sample=()=>{const lean=new DOMMatrix(getComputedStyle(rocker).transform).b,last=leans.at(-1);if(last&&Math.abs(lean)>Math.abs(last[1])&&Math.sign(lean)===(last[0]==='Volume up'?-1:1))last[1]=lean;requestAnimationFrame(sample)};sample();
+ });
+ for(const name of ['Volume up','Volume down','Volume up','Volume up','Volume down','Volume down','Volume up','Volume down']){await key(page,name).click();await page.waitForTimeout(170)}
+ const leans=await page.evaluate(()=>window.leans);expect(leans).toHaveLength(8);
+ for(const [name,lean] of leans)expect(Math.abs(lean),name).toBeGreaterThan(.02);
+ await expect.poll(async()=>(await moved(page,'volume')).e).toBe(0);
+ // Moving to the other end and holding it still repeats.
+ await key(page,'Volume down').hover();await page.mouse.down();await page.waitForTimeout(1900);await page.mouse.up();await expect(bar(page)).toContainText('00/10');
+});
+
+test('volume: the first press shows the level, later ones change it, and it leaves by itself',async({page})=>{
+ await framed(page);const width=(await page.locator('.display').boundingBox()).width;
+ await key(page,'Volume down').click();await expect(bar(page)).toContainText('08/10');
+ await expect.poll(async()=>(await bar(page).boundingBox()).height).toBeCloseTo(56*width/480,0);
+ await key(page,'Volume down').click();await key(page,'Volume down').click();await expect(bar(page)).toContainText('06/10');
+ await key(page,'More volume settings').click();
+ await expect.poll(async()=>(await bar(page).boundingBox()).height).toBeCloseTo(303*width/480,0);
+ const track=await level(page).boundingBox();await page.mouse.click(track.x+track.width*.3,track.y+track.height/2);
+ await expect(level(page)).toHaveAttribute('aria-valuenow','3');
+ await key(page,'Mute Ringer + Notifications').click();await expect(level(page)).toHaveAttribute('aria-valuenow','0');
+ await key(page,'Unmute Ringer + Notifications').click();await expect(level(page)).toHaveAttribute('aria-valuenow','3');
+ await expect(bar(page)).toHaveCount(0,{timeout:4500});
+ // Held down, it keeps going and stops at the end.
+ await key(page,'Volume up').hover();await page.mouse.down();await page.waitForTimeout(1700);await page.mouse.up();await expect(bar(page)).toContainText('10/10');
+});
+
+test('power blacks the screen, wakes to the lock screen, and a swipe returns to the same app',async({page})=>{
+ await framed(page);await apps(page);await settled(page);await page.locator('.native-app-column').getByRole('button',{name:'Messaging',exact:true}).click();await settled(page);
+ await key(page,'Power').click();await expect(screen(page)).toHaveAttribute('data-screen','off');
+ // Nothing underneath, nor Back, hears a touch while the screen is off.
+ await navigationButton(page,'Back').click({force:true});await page.locator('.display').click({position:{x:120,y:640},force:true});await expect(screen(page)).toHaveAttribute('data-screen','off');
+ await key(page,'Power').click();await expect(sheet(page)).toContainText(/\d+:\d\d/);
+ await navigationButton(page,'Back').click();await expect(sheet(page)).toBeVisible();
+ const lift=()=>sheet(page).evaluate(el=>-new DOMMatrix(getComputedStyle(el).transform).f);
+ await swipe(page,80,{hold:150});await expect(sheet(page)).toBeVisible();await expect.poll(lift,{timeout:4000}).toBeCloseTo(0,1);
+ await swipe(page,420);await expect(screen(page)).toHaveAttribute('data-screen','on');
+ await expect(page.locator('.page-messages')).toBeVisible();
+});
+
+test('Start wakes a dark screen and only hops on the lock screen',async({page})=>{
+ await framed(page);await key(page,'Power').click();await navigationButton(page,'Start').click({force:true});
+ await expect(screen(page)).toHaveAttribute('data-screen','lock');
+ await expect.poll(()=>sheet(page).evaluate(el=>-new DOMMatrix(getComputedStyle(el).transform).f)).toBeGreaterThan(10);
+ await expect(sheet(page)).toBeVisible();
+ // Leaving the frame, and so its power key, never strands a locked phone.
+ await page.getByRole('combobox',{name:'phone model'}).click();await page.getByRole('option',{name:'screen only'}).click();
+ await expect(screen(page)).toHaveAttribute('data-screen','on');await expect(page.locator('.side-keys')).toHaveCount(0);
+});
+
+test('the camera key opens the camera, then takes the photo, and is dead while the screen is off',async({page})=>{
+  await framed(page);await key(page,'Power').click();await key(page,'Camera').click();await expect(screen(page)).toHaveAttribute('data-screen','off');
+  await key(page,'Power').click();await swipe(page,420);await expect(screen(page)).toHaveAttribute('data-screen','on');
+  await key(page,'Camera').click();const shutter=page.getByRole('button',{name:'take photo'});await expect(shutter).toBeEnabled();
+  await key(page,'Camera').click();await expect(page.getByRole('button',{name:/accept/i})).toBeVisible();
+});

@@ -31,7 +31,7 @@ import {createTransitionScope} from './transition-scope.js';
 import {usePhoneTime} from './demo-date.js';
 import {browserUi,tintBrowser} from './favicon.js';
 import {recoverLostTaps} from './lost-tap.js';
-import {accent,setAccent,flyingFlag,background,navigationBar} from './phone-preferences.js';
+import {accent,setAccent,flyingFlag,shell,background,navigationBar} from './phone-preferences.js';
 import {startBackground} from './start-background.js';
 import './phone-preferences.css';
 import {attachBarDrag} from './app-bar-drag.js';
@@ -518,7 +518,7 @@ function App(){
       ignoreClickUntil=performance.now()+350;
     }
   }
-  const launch=name=>open(name,undefined,true);
+  const launch=shell.launch=name=>open(name,undefined,true);
   function Header(props){return <header class="app-header" data-list-header><p>{props.label}</p><h1>{props.title}</h1></header>}
   function Page(props){
     const person=()=>byId(props.current.detail);

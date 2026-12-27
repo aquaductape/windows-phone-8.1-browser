@@ -1,0 +1,49 @@
+.phone-frame [data-key]{transition:transform .09s ease-out;transform-box:fill-box;transform-origin:50% 50%}
+.phone-frame [data-press]{transform:translateX(-6px)}
+/* The Lumia 800's chrome sinks into its slot, under the shade of the case. */
+.phone-frame .lip{opacity:0;transition:opacity .09s ease-out}
+.phone-frame [data-press]+.lip{opacity:1}
+/* A rocker leans towards the end being pressed. */
+.phone-frame [data-key=volume][data-press=up]{transform:translateX(-2px) rotate(-1.3deg)}
+.phone-frame [data-key=volume][data-press=down]{transform:translateX(-2px) rotate(1.3deg)}
+/* The dark keys all but vanish against this page. */
+.phone-frame svg>.near:not(.tuck){filter:brightness(1.8)}
+/* Keys on a rounded edge can't be seen from the front, so they lean out when the pointer comes near. */
+.phone-frame .tuck{transition-duration:.18s}
+.phone-frame .tuck:not(.near):not([data-press]){transform:translateX(-14px)}
+.side-keys{display:none}
+[data-frame] .side-keys{display:block;position:fixed;left:var(--frame-art-x);top:var(--frame-art-y);width:var(--frame-art-w);height:var(--frame-art-h);pointer-events:none}
+.side-keys button{position:absolute;width:26px;margin-left:-8px;pointer-events:auto;touch-action:none}
+.side-keys button:active{opacity:1}
+.hw{display:contents}
+.hw-off,.hw-lock{position:absolute;inset:0;z-index:40;overflow:hidden;touch-action:none}
+.hw-off{background:#000;z-index:42}
+/* The phone's own Wallpaper_01, darkened by exactly a fifth. */
+.hw-sheet{position:absolute;inset:0;outline:0;background:linear-gradient(#0003 0 0),url('/native/lock-screen.jpg') center/cover;will-change:transform;cursor:default}
+.hw-words{position:absolute;left:4.583333cqw;bottom:7.5cqw;color:#fff}
+.hw-words time{display:block;margin:0 0 2.5cqw -1cqw;font:300 26.6cqw/20.8cqw 'Segoe WP Light','Segoe WP',sans-serif;letter-spacing:-.02em}
+.hw-words p{font:350 8.75cqw/9.4cqw 'Segoe WP Semilight','Segoe WP',sans-serif}
+.hw-tray{position:absolute;inset:0 0 auto;height:6.666667cqw;color:#fff;pointer-events:none}
+.hw-tray .icon{position:absolute;top:.833333cqw;left:4.6cqw;width:7cqw;height:5.6cqw}
+.hw-tray .icon+.icon{top:.9cqw;left:75.2cqw;width:9.7cqw;height:5.4cqw}
+[data-screen=off] .navigation-bar{background:#000}
+[data-screen=off] .navigation-bar-glyph{opacity:0}
+/* The print stays on the glass when its light goes out. */
+[data-screen=off][data-keys=glass] .navigation-bar{background:none}
+[data-screen=off][data-keys=glass] .navigation-bar-glyph{opacity:.3}
+.hw-volume{position:absolute;inset:0 0 auto;z-index:41;height:11.666667cqw;overflow:clip;overflow-clip-margin:3cqw;color:#aaa;background:#1f1f1f;clip-path:inset(-3cqw 0 0);box-shadow:0 -3cqw #1f1f1f;font:350 4.166667cqw 'Segoe WP Semilight','Segoe WP',sans-serif;touch-action:none}
+.hw-level{position:absolute;inset:0 0 auto;height:22cqw}
+.hw-level+.hw-level{top:25.208333cqw}
+.hw-level p{position:absolute;left:4.583333cqw;top:1.041667cqw;line-height:9.6cqw;white-space:nowrap}
+.hw-level b{display:inline-block;color:#fff;font:300 7.7cqw/9.6cqw 'Segoe WP Light','Segoe WP',sans-serif}
+.hw-level span{margin-right:2.1cqw;color:#888}
+.hw-level button{position:absolute;left:3cqw;top:11.6cqw;width:9cqw;height:8cqw;display:grid;place-items:center;color:#fff}
+.hw-glyph{width:4.166667cqw;height:5cqw}
+.hw-track{position:absolute;left:12.708333cqw;top:10.8cqw;width:82.291667cqw;height:9.2cqw;background:linear-gradient(#5d5d5d 0 0) 0 50%/100% 2.5cqw no-repeat;touch-action:none;cursor:pointer}
+.hw-track i{position:absolute;top:3.35cqw;left:0;height:2.5cqw;background:var(--accent)}
+.hw-track .hw-thumb{top:2.1cqw;width:2.5cqw;height:5cqw;background:#fff}
+.hw-vibrate{position:absolute;left:5cqw;top:52cqw;height:8cqw;display:flex;align-items:center;gap:2.6cqw;color:var(--accent);font:600 2.75cqw 'Segoe WP',sans-serif}
+.hw-more{position:absolute;right:2cqw;top:2cqw;width:9cqw;height:9cqw}
+.hw-more::before{content:'';position:absolute;left:50%;top:42%;width:2.2cqw;height:2.2cqw;border:solid #fff;border-width:0 .55cqw .55cqw 0;translate:-50% -50%;rotate:45deg}
+.hw-more[aria-expanded=true]{top:51cqw}
+.hw-more[aria-expanded=true]::before{top:60%;rotate:225deg}
