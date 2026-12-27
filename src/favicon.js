@@ -10,6 +10,7 @@ export function toggleBrowserUi(name){
 }
 let source,wanted;
 export function tintBrowser([accent,{icon,bars}]){
+  document.documentElement.style.setProperty('--phone-accent',accent);
   document.querySelector('meta[name="theme-color"]').content=bars?accent:'#000000';
   if(!link)return;
   wanted=icon&&accent;

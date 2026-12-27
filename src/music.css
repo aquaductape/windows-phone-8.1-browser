@@ -1,6 +1,6 @@
 /* The supplied recording uses a 480px native viewport, 432px panel stride. */
 .page-music:has(.native-music){padding:0;position:relative;overflow:hidden}
-.native-music{position:relative;min-height:calc(100dvh - var(--navigation-bar));height:100%;width:100%;overflow:hidden;background:#000;color:#fff;touch-action:pan-y}
+.native-music{position:relative;min-height:var(--screen-height);height:100%;width:100%;overflow:hidden;background:#000;color:#fff;touch-action:pan-y}
 .music-hub{position:absolute;inset:0;overflow:hidden;transform-origin:0 0;backface-visibility:hidden}
 .music-title-viewport{position:absolute;inset:0 0 auto;height:41.666667cqw;overflow:hidden;pointer-events:none}
 .music-title-track{position:absolute;inset:0;will-change:transform}
@@ -36,13 +36,13 @@
 .music-get-bar .music-search-command{translate:-8.75cqw}
 .music-overflow{position:absolute;right:0;top:0;width:16cqw;height:12cqw;padding:.625cqw 4.375cqw 0 0;display:flex;justify-content:flex-end;align-items:flex-start;font-size:4.166667cqw;line-height:1;letter-spacing:.416667cqw}
 .music-native-more{position:absolute;top:19.583333cqw;width:100%}.music-native-more button{display:block;text-align:left;padding:0 5cqw;font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:6.666667cqw;font-weight:350;line-height:15cqw;width:100%}
-.music-detail{position:relative;min-height:calc(100dvh - var(--navigation-bar));height:100%;background:#000;overflow:hidden}
+.music-detail{position:relative;min-height:var(--screen-height);height:100%;background:#000;overflow:hidden}
 .music-entry-tray,.music-detail-tray{position:absolute;top:0;left:0;overflow:hidden;color:#fff!important;background:transparent!important;pointer-events:none;z-index:8}
 .music-entry-tray .status-right>span,.music-detail-tray .status-right>span{display:flex;align-items:center;flex:none}
 .music-entry-tray .status-right>span>.icon,.music-detail-tray .status-right>span>.icon{width:6.666667cqw;height:5.625cqw}
 .music-detail-projection{position:absolute;inset:0;padding-top:6.666667cqw;transform-origin:0 0;will-change:transform}
 .music-retiring-bar{position:absolute;bottom:0;left:0;right:0;height:15cqw;background:#1f1f1f;z-index:5;pointer-events:none}
-.music-detail-content{padding:0 5cqw;overflow-y:auto;max-height:calc(100dvh - var(--navigation-bar) - 6.666667cqw);scrollbar-width:none}
+.music-detail-content{padding:0 5cqw;overflow-y:auto;max-height:calc(var(--screen-height) - 6.666667cqw);scrollbar-width:none}
 .music-detail-header{padding-top:1.666667cqw}
 .music-detail-header>p{position:relative;top:-.208333cqw;margin:0;font-size:5cqw;line-height:6.041667cqw;font-weight:400;letter-spacing:-.08cqw}
 .music-detail-tab-window{overflow:hidden;margin-right:-5cqw;height:15.833333cqw}

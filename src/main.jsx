@@ -68,6 +68,7 @@ const columnRoutes=new Set(['apps',...settingViews,'messages','pick-contact','co
 // Office and Calendar enter their own way, then leave like a list: header first, rows in turn, bar dropping away.
 const columnExits=new Set([...columnRoutes,'office','calendar']);
 function Avatar(props){return <span class="avatar" style={{background:props.person.color}}>{props.person.photo?<img src={props.person.photo} alt=""/>:props.person.initials}</span>}
+const OldKey=props=><svg class="navigation-bar-glyph" viewBox="0 0 53 53" fill="#fff"><path d={props.d}/></svg>;
 function Progress(){return <div class="progress-dots" role="status" aria-label="Loading"><i/><i/><i/><i/><i/></div>}
 function App(){
   const peopleBacks=new Map();
@@ -640,10 +641,10 @@ function App(){
       <ActionCenter onReady={api=>{actionCenterApi=api}} onOpenChange={setQuick} toggles={toggles()} toggle={toggle} onSettings={event=>{if(!pendingSettings)open('settings',undefined,false,{startedAt:event?.timeStamp})}} onQuickSetting={key=>key==='wifi'?open('wifi-settings'):key==='camera'?open('camera'):toggle(key)}/>
       <Show when={recents()}><TaskSwitcher tasks={recentTasks()} onClose={closeTask} onSelect={resumeTask}/></Show>
     </div>
-    <nav class="navigation-bar" data-bar={navigationBar()||undefined} aria-label="Navigation bar" onPointerDown={buttonHaptic} onContextMenu={event=>event.preventDefault()} ref={switchHaptics}>
-      <button aria-label="Back" title="Back · hold for recent apps" onPointerDown={()=>{held=false;longPress=setTimeout(()=>{held=true;showRecents()},580)}} onPointerUp={()=>clearTimeout(longPress)} onPointerLeave={()=>clearTimeout(longPress)} onPointerCancel={()=>clearTimeout(longPress)} onClick={event=>{if(!held)back(event)}}><img class="navigation-bar-glyph" src="/native/navigation-back.svg" alt=""/></button>
-      <button aria-label="Start" title="Start" onClick={start}><img class="navigation-bar-glyph" src="/native/navigation-start.svg" alt=""/></button>
-      <button aria-label="Search" title="Bing search" onClick={()=>launch('search')}><img class="navigation-bar-glyph" src="/native/navigation-search.svg" alt=""/></button>
+    <nav class="navigation-bar" data-bar={navigationBar()||undefined} data-old={browserUi().oldKeys?'':undefined} aria-label="Navigation bar" onPointerDown={buttonHaptic} onContextMenu={event=>event.preventDefault()} ref={switchHaptics}>
+      <button aria-label="Back" title="Back · hold for recent apps" onPointerDown={()=>{held=false;longPress=setTimeout(()=>{held=true;showRecents()},580)}} onPointerUp={()=>clearTimeout(longPress)} onPointerLeave={()=>clearTimeout(longPress)} onPointerCancel={()=>clearTimeout(longPress)} onClick={event=>{if(!held)back(event)}}><img class="navigation-bar-glyph" src="/native/navigation-back.svg" alt=""/><OldKey d="M12.4 26.87L26.56 12.71L31.44 12.71L19.48 24.79L40.6 24.79L40.6 28.94L19.48 28.94L31.44 41.03L26.56 41.03Z"/></button>
+      <button aria-label="Start" title="Start" onClick={start}><img class="navigation-bar-glyph" src="/native/navigation-start.svg" alt=""/><OldKey d="M15.57 11.12q6.84 -3.54 13.67 0.85l-3.54 12.7q-6.84 -4.39 -13.67 -0.85zM31.5 13.19q6.84 4.39 13.67 0.85l-3.54 12.7q-6.84 3.54 -13.67 -0.85zM11.42 25.77q6.84 -3.54 13.67 0.85l-3.54 12.7q-6.84 -4.39 -13.67 -0.85zM27.35 27.84q6.84 4.39 13.67 0.85l-3.54 12.7q-6.84 3.54 -13.67 -0.85z"/></button>
+      <button aria-label="Search" title="Bing search" onClick={()=>launch('search')}><img class="navigation-bar-glyph" src="/native/navigation-search.svg" alt=""/><OldKey d="M18.39 32.59A12.76 12.76 0 1 1 21.32 35.52L14.35 42.49L11.42 39.56ZM20.27 25.16A8.48 8.48 0 1 0 37.24 25.16A8.48 8.48 0 1 0 20.27 25.16Z"/></button>
     </nav>
   </main>;
 }
@@ -664,6 +665,9 @@ function switchHaptics(nav){
   }
   nav.addEventListener('click',event=>{if(event.target.type==='checkbox')event.stopPropagation()},true);
 }
+// Phone frames are for a desktop's spare room; phones never download them.
+const roomy=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),frames=()=>{if(roomy.matches)import('./phone-frame.js')};
+roomy.onchange=frames;frames();
 recoverLostTaps();
 render(()=><App/>,document.getElementById('root'));
 
