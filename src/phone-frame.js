@@ -7,7 +7,7 @@ import './phone-frame.css';
 // keys on the right edge: where it is, then the top and bottom of each;
 // hidden keys also come out for a pointer anywhere from `reach`.
 export const models={
- 520:{size:[1121,2075],body:1094,mm:64,side:{x:1106,volume:[440,700],power:[846,1000],camera:[1546,1680]},screen:[107,240,905],keys:[193,560,927,1863,117]},
+ 520:{size:[1121,2075],body:1094,mm:64,side:{x:1106,reach:1018,volume:[440,700],power:[846,1000],camera:[1546,1680]},screen:[107,240,905],keys:[193,560,927,1863,117]},
  630:{size:[1272,2437],body:1239,mm:66.7,side:{x:1256,reach:1160,volume:[468,894],power:[1147,1375]},screen:[119,289,1036],keys:[237,636,1035,2140,127],own:'extend'},
  800:{size:[1246,2344],body:1217,mm:61.2,side:{x:1228,volume:[416,794],power:[867,1066],camera:[1734,1932]},screen:[134,316,972],keys:[276.4,623.5,974.4,2001.8,108.5]},
  820:{size:[1340,2381],body:1304,mm:68.5,side:{x:1318,volume:[465,832],power:[1057,1233],camera:[1744,1920]},screen:[122,232,1080],keys:[257,664,1072,2173,119]},

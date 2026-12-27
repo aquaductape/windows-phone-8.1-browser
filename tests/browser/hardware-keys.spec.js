@@ -49,8 +49,8 @@ test('the rocker goes in on every press, however quickly up and down alternate',
  await key(page,'Volume down').hover();await page.mouse.down();await page.waitForTimeout(1900);await page.mouse.up();await expect(bar(page)).toContainText('00/10');
 });
 
-test("the Lumia 630's keys come out from the edge of the display on, but press only at the side",async({page})=>{
- await framed(page,'630');const up=await key(page,'Volume up').boundingBox(),display=await page.locator('.display').boundingBox(),edge=display.x+display.width;
+for(const model of ['520','630'])test(`the Lumia ${model}'s hidden keys come out from the edge of the display on, but press only at the side`,async({page})=>{
+ await framed(page,model);const up=await key(page,'Volume up').boundingBox(),display=await page.locator('.display').boundingBox(),edge=display.x+display.width;
  const out=async name=>(await moved(page,name)).e;
  await page.mouse.move(edge-6,up.y+20);await page.waitForTimeout(250);expect(await out('volume'),'over the display').toBe(-14);
  // Every step from the black border to the key keeps it out.
