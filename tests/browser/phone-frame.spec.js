@@ -39,6 +39,44 @@ test.describe('on a desktop',()=>{
   expect((await box(page,'.phone')).width).toBe(480);
  });
 
+ test('the navigation buttons can move between the glass, the screen and below it',async({page})=>{
+  await boot(page);const keys=page.getByLabel('navigation buttons');await expect(keys).toBeHidden();
+  for(const [name,own] of [['920','glass'],['630','extend']]){
+   await model(page).selectOption(name);await expect(page.locator('html')).toHaveAttribute('data-frame',name);
+   await expect(page.locator('html')).toHaveAttribute('data-keys',own);
+   const seen={},at={};
+   for(const place of ['glass','inside','extend']){
+    await keys.selectOption(place===own?'':place);await expect(page.locator('html')).toHaveAttribute('data-keys',place);
+    seen[place]=[await box(page,'.phone'),await box(page,'.navigation-bar')];
+    at[place]=await page.locator('.navigation-bar-glyph:visible').first().evaluate(el=>{const {top,height}=el.getBoundingClientRect();return top+height/2});
+    const [phone,bar]=seen[place];expect(bar.y).toBeGreaterThanOrEqual(phone.y+phone.height);
+    await expect(page.locator('.navigation-bar')).toHaveCSS('background-color',place==='glass'?'rgba(0, 0, 0, 0)':'rgb(0, 0, 0)');
+   }
+   const {glass:[full],inside:[short,within],extend:[tall,below]}=seen;
+   expect(short.y+short.height).toBe(within.y);expect(within.y+within.height,'the bar uses the display').toBe(full.y+full.height);
+   expect(tall).toEqual(full);expect(below.y,'the bar adds to the display').toBe(full.y+full.height);
+   if(own==='glass'){
+    expect(Math.abs(at.extend-at.glass),'the keys stay where the print would be').toBeLessThanOrEqual(1);
+    expect(below.height).toBeGreaterThan(within.height*1.3);expect(below.height).toBeLessThan(full.width*.24);
+   }
+   await page.reload();await expect(keys).toHaveValue(own==='extend'?'':'extend');await keys.selectOption('');
+  }
+ });
+
+ test('choices that change nothing on a phone are disabled, and a choice waits for a phone that can use it',async({page})=>{
+  await boot(page);const keys=page.getByLabel('navigation buttons'),html=page.locator('html');
+  const off={520:['glass','extend'],630:['extend'],800:['glass','extend'],820:['glass'],920:['glass'],1020:['glass']};
+  for(const [name,disabled] of Object.entries(off)){
+   await model(page).selectOption(name);
+   expect(await keys.evaluate(select=>[...select].filter(option=>option.disabled).map(option=>option.value)),name).toEqual(disabled);
+  }
+  await keys.selectOption('extend');await expect(html).toHaveAttribute('data-keys','extend');
+  await model(page).selectOption('800');await expect(html).toHaveAttribute('data-frame','800');
+  await expect(keys).toHaveValue('');await expect(html).toHaveAttribute('data-keys','glass');
+  await model(page).selectOption('920');await expect(html).toHaveAttribute('data-frame','920');
+  await expect(keys).toHaveValue('extend');await expect(html).toHaveAttribute('data-keys','extend');
+ });
+
  test('paint follows the accent until another colour is picked',async({page})=>{
   await boot(page);await expect(page.getByRole('radio',{name:'black'})).toBeHidden();
   await model(page).selectOption('520');
