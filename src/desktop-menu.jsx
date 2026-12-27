@@ -1,0 +1,80 @@
+import {createSignal,For,Show} from 'solid-js';
+import {render} from '@solidjs/web';
+import {accent,accents,background,flyingFlag,navigationBar,navigationBars,setAccent,setBackground,setNavigationBar} from './phone-preferences.js';
+import {browserUi,toggleBrowserUi} from './favicon.js';
+import {choice,choose,models,paints,placeOf,places,same} from './phone-frame.js';
+import './desktop-menu.css';
+
+const Swatch=props=><i class="desk-swatch" style={{background:props.color}}/>;
+const Flag=()=><svg class="desk-icon" viewBox="0 0 53 53" fill="#fff"><path d={flyingFlag}/></svg>;
+const Angled=()=><img class="desk-icon" src="/native/navigation-start.svg" alt=""/>;
+
+/** One picker for every setting. Its list floats over the menu; `options` are {value,name,mark,off}. */
+function Dropdown(props){
+ const id='desk-'+props.label.replaceAll(' ','-'),[open,setOpen]=createSignal(false),[active,setActive]=createSignal(0);
+ let list,button,typed='',typedAt=0;
+ const options=()=>props.options,index=()=>Math.max(0,options().findIndex(option=>option.value===props.value)),current=()=>options()[index()];
+ const reveal=at=>{setActive(at);requestAnimationFrame(()=>list?.children[at]?.scrollIntoView({block:'nearest'}))};
+ // In the top layer, so the menu's own scrolling can't cut it off: below the field, or above when there is more room.
+ function place(){
+  if(!list?.isConnected){host.removeEventListener('scroll',place);removeEventListener('resize',place);return}
+  const field=button.getBoundingClientRect(),below=innerHeight-field.bottom-8,above=field.top-8,wanted=Math.min(324,list.scrollHeight+4),up=wanted>below&&above>below;
+  const height=Math.min(wanted,up?above:below);
+  Object.assign(list.style,{left:field.left+'px',width:field.width+'px',height:height+'px',top:(up?field.top-height+2:field.bottom-2)+'px'});
+ }
+ const show=()=>{
+  setOpen(true);
+  requestAnimationFrame(()=>{if(!list?.isConnected)return;list.showPopover?.();place();host.addEventListener('scroll',place);addEventListener('resize',place)});
+  reveal(index());
+ };
+ const pick=option=>{if(option.off)return;setOpen(false);if(option.value!==props.value)props.onPick(option.value)};
+ // The next choice in a direction that this phone can use; past either end, stay.
+ const step=(from,by)=>{for(let at=from+by;at>=0&&at<options().length;at+=by)if(!options()[at].off)return at;return from};
+ function key(event){
+  const name=event.key;
+  if(name==='Tab')return setOpen(false);
+  if(event.ctrlKey||event.metaKey||event.altKey&&!name.startsWith('Arrow'))return;
+  if(!open()){if(['ArrowDown','ArrowUp','Enter',' '].includes(name))show();else return}
+  else if(name==='Escape')setOpen(false);
+  else if(name==='Enter'||name===' ')pick(options()[active()]);
+  else if(name==='ArrowDown')reveal(step(active(),1));
+  else if(name==='ArrowUp')reveal(step(active(),-1));
+  else if(name==='Home')reveal(step(-1,1));
+  else if(name==='End')reveal(step(options().length,-1));
+  else if(name.length===1){
+   typed=event.timeStamp-typedAt<700?typed+name.toLowerCase():name.toLowerCase();typedAt=event.timeStamp;
+   const at=options().findIndex(option=>!option.off&&option.name.toLowerCase().startsWith(typed));if(at>=0)reveal(at);
+  }else return;
+  event.preventDefault();event.stopPropagation();
+ }
+ return <div class="desk-field">
+  <span id={id}>{props.label}</span>
+  <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open()?'true':'false'} aria-controls={id+'-list'} aria-labelledby={`${id} ${id}-value`} aria-activedescendant={open()?`${id}-${active()}`:undefined}
+   disabled={props.disabled} ref={el=>{button=el}} onClick={()=>open()?setOpen(false):show()} onKeyDown={key} onBlur={()=>setOpen(false)}>
+   {current().mark}<span id={id+'-value'}>{current().name}</span>
+  </button>
+  <Show when={open()}><ul popover="manual" id={id+'-list'} role="listbox" aria-labelledby={id} ref={el=>{list=el}} onPointerDown={event=>event.preventDefault()}>
+   <For each={options()}>{(option,at)=><li id={`${id}-${at()}`} role="option" aria-selected={option.value===props.value?'true':'false'} aria-disabled={option.off?'true':undefined} data-active={active()===at()?'':undefined}
+    onPointerMove={()=>{if(!option.off)setActive(at())}} onClick={()=>pick(option)}>{option.mark}<span>{option.name}</span></li>}</For>
+  </ul></Show>
+ </div>;
+}
+
+function DesktopMenu(){
+ const model=()=>models[choice().model],old=()=>choice().model==='800'||!!browserUi().oldKeys;
+ return <>
+  <Dropdown label="phone model" value={choice().model} onPick={value=>choose({model:value})} options={[{value:'',name:'screen only'},...Object.keys(models).map(name=>({value:name,name:'Lumia '+name}))]}/>
+  <Show when={model()}>
+   <Dropdown label="body paint" value={choice().paint} onPick={value=>choose({paint:value})} options={Object.entries(paints).map(([name,color])=>({value:name,name:name.replace(' color',''),mark:<Swatch color={color}/>}))}/>
+   <Dropdown label="navigation buttons" value={model()&&same(model(),choice().keys)?'':choice().keys} onPick={value=>choose({keys:value})} options={Object.entries(places).map(([value,name])=>({value,name,off:!!value&&!!model()&&same(model(),value)}))}/>
+  </Show>
+  {/* The Lumia 800 has the flag printed on it. */}
+  <Dropdown label="navigation icons" value={old()} onPick={value=>{if(value!==!!browserUi().oldKeys)toggleBrowserUi('oldKeys')}} options={[{value:false,name:'angled window',mark:<Angled/>,off:choice().model==='800'},{value:true,name:'flying flag',mark:<Flag/>}]}/>
+  {/* Buttons printed on the glass have no bar to colour. */}
+  <Dropdown label="navigation bar" disabled={!!model()&&placeOf(choice())==='glass'} value={navigationBar()} onPick={setNavigationBar} options={navigationBars.map((name,value)=>({value,name:name.replace(' color','')}))}/>
+  <Dropdown label="background" value={background()} onPick={setBackground} options={['dark','light'].map(name=>({value:name,name,mark:<Swatch color={name==='dark'?'#000':'#fff'}/>}))}/>
+  <Dropdown label="accent color" value={accent()} onPick={setAccent} options={accents.map(([name,color])=>({value:color,name,mark:<Swatch color={color}/>}))}/>
+ </>;
+}
+const host=document.createElement('section');host.className='desk-menu';host.ariaLabel='Desktop settings';
+document.body.append(host);render(()=><DesktopMenu/>,host);

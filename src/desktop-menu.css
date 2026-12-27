@@ -1,0 +1,16 @@
+.desk-menu{display:none}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){.desk-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:fixed;top:0;right:0;width:200px;max-height:100dvh;padding:16px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#555 transparent;font-size:14px;color:#aaa}}
+.desk-field>button,.desk-field li{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 8px;color:#fff;font-size:15px;white-space:nowrap;cursor:pointer}
+.desk-field>button{margin-top:5px;border:2px solid #aaa}
+.desk-field>button::after{content:'';width:7px;height:7px;margin:-4px 2px 0 auto;border:solid #aaa;border-width:0 2px 2px 0;rotate:45deg}
+.desk-field>button[aria-expanded=true]{border-color:#fff}
+.desk-field>button[aria-expanded=true]::after{margin-top:4px;rotate:225deg}
+.desk-field>button:active{opacity:1}
+.desk-field>button:disabled{opacity:.4}
+.desk-field ul{position:fixed;inset:auto;margin:0;padding:0;list-style:none;color:#fff;font-size:14px;box-shadow:0 6px 20px #000a;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#777 #1f1f1f;background:#1f1f1f;border:2px solid #fff}
+.desk-field li{height:32px;padding:0 6px}
+.desk-field li[data-active]{background:#3a3a3a}
+.desk-field li[aria-selected=true]{font-weight:600}
+.desk-field li[aria-disabled]{opacity:.35;cursor:default}
+.desk-swatch{flex:none;width:16px;height:16px;box-shadow:inset 0 0 0 1px #fff4}
+.desk-icon{flex:none;width:28px;height:28px;margin:0 -6px}
