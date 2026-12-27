@@ -39,8 +39,8 @@ npm run test:browser
 ```
 
 The source SHA-256 is printed and saved in
-`test-results-dev-snapshots/<port>-<unique-id>/snapshot.json`. These copies are
-outside Playwright's result directory, which it clears at startup. Test results
+`test-results-dev-snapshots/<port>-<unique-id>/snapshot.json`. Each copy is deleted
+when its run ends; one left by an interrupted run goes at the start of the next. Test results
 and HTML reports keep their normal per-port locations.
 
 Only `src`, `public`, entry HTML, Vite config and package manifests are copied.
@@ -48,8 +48,7 @@ The helper checks the original before/after fingerprint against the copied tree
 and retries a concurrent save before publishing the directory atomically.
 Later original-source edits cannot hot reload the copy. DEV inspection URLs and
 Solid diagnostics remain enabled. Each copy uses a junction to the existing
-root dependencies. Its `.vite-cache/` contains generated Vite files and can
-be regenerated after that server stops. Playwright owns and closes the helper/Vite process
+root dependencies. Its `.vite-cache/` contains generated Vite files. Playwright owns and closes the helper/Vite process
 tree on its strict port. Unset `WINDOWS_PHONE_TEST_SNAPSHOT` to use the live source
 again.
 

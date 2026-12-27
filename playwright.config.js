@@ -14,7 +14,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 2,
   timeout: 30000,
   expect: {timeout: 5000},
-  reporter: [['list'], ['html', {open: 'never',outputFolder:process.env.WINDOWS_PHONE_TEST_PORT?`playwright-report-${port}`:'playwright-report'}]],
+  reporter: [['list'], ['html', {open: 'never',outputFolder:process.env.WINDOWS_PHONE_TEST_PORT?`playwright-report-${port}`:'playwright-report'}],['./tools/dev-snapshot-cleanup.mjs']],
   use: {
     ...devices['Desktop Chrome'],
     baseURL,

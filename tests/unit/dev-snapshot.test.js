@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,realpath,access,rm,readdir} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import {createDevSnapshot} from '../../tools/dev-snapshot-server.mjs';
+import {sweepDevSnapshots} from '../../tools/dev-snapshot-cleanup.mjs';
 import {fingerprintReplaySources} from '../../tools/native-replay-snapshot.mjs';
 
 async function fixture(t){
@@ -60,4 +62,18 @@ test('a manifest write failure leaves no published or pending DEV snapshot', asy
  }),{code:'EISDIR'});
  assert.deepEqual(await readdir(parent),[]);
  await access(path.join(source,'node_modules'));
+});
+
+test('only copies whose server has gone are deleted, and never the dependencies they link to',async t=>{
+ const {source,parent}=await fixture(t),dependency=path.join(source,'node_modules/keep.js');await writeFile(dependency,'kept');
+ const made=async owner=>{
+  const {directory}=await createDevSnapshot(source,{parent}),file=path.join(directory,'snapshot.json'),manifest=JSON.parse(await readFile(file,'utf8'));
+  assert.equal(manifest.pid,process.pid);await writeFile(file,JSON.stringify({...manifest,pid:owner}));return path.basename(directory);
+ };
+ const gone=spawnSync(process.execPath,['-e','']).pid,running=await made(process.pid),ended=await made(gone),unknown=await made(undefined);
+ await mkdir(path.join(parent,'.pending-fresh'));
+ assert.deepEqual(await sweepDevSnapshots(parent),[ended]);
+ assert.deepEqual((await readdir(parent)).sort(),['.pending-fresh',running,unknown].sort());
+ assert.equal(await readFile(dependency,'utf8'),'kept');
+ assert.deepEqual(await sweepDevSnapshots(path.join(parent,'missing')),[]);
 });
