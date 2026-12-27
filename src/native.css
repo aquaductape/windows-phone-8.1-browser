@@ -66,9 +66,9 @@
 @font-face{font-family:'Segoe WP Semilight';src:url('/fonts/segoe-wp-semilight.woff2') format('woff2');font-weight:350;font-display:swap}
 :root{font-family:'Segoe WP','Segoe UI',sans-serif}
 .navigation-bar-glyph{width:var(--navigation-bar-row);height:var(--navigation-bar-row);object-fit:contain}
-/* The Lumia 800's own keys, with the older Start flag: by choice, or whenever its frame is shown. */
-svg.navigation-bar-glyph,.navigation-bar[data-old] img,[data-frame='800'] .navigation-bar img{display:none}
-.navigation-bar[data-old] svg,[data-frame='800'] .navigation-bar svg{display:block}
+/* The Lumia 800's own keys, with the older Start flag: by choice, or in its own frame unless told otherwise. */
+svg.navigation-bar-glyph,:root:not([data-angled]) .navigation-bar[data-old] img,[data-frame='800']:not([data-angled]) .navigation-bar img{display:none}
+:root:not([data-angled]) .navigation-bar[data-old] svg,[data-frame='800']:not([data-angled]) .navigation-bar svg{display:block}
 .account-app-icon{width:24cqw;height:24cqw;object-fit:contain}
 .native-recipient{display:flex;align-items:center;gap:1.6cqw;height:13.333333cqw;border-bottom:1px solid #fff;margin-top:0;font-size:5cqw}
 .native-recipient .text-input{background:#000;color:#fff;padding:0;height:10cqw;font-size:5cqw}

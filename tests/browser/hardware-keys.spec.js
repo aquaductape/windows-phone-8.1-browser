@@ -65,6 +65,19 @@ test('volume: the first press shows the level, later ones change it, and it leav
  await key(page,'Volume up').hover();await page.mouse.down();await page.waitForTimeout(1700);await page.mouse.up();await expect(bar(page)).toContainText('10/10');
 });
 
+// b05f704b
+test('a click anywhere on the volume bar opens it, and a pull from it opens the action center instead',async({page})=>{
+ await framed(page);const unit=(await page.locator('.display').boundingBox()).width/480,center=page.locator('.native-action-center');
+ const drag=async(from,to)=>{const at=await bar(page).boundingBox();await page.mouse.move(at.x+250*unit,at.y+from*unit);await page.mouse.down();await page.mouse.move(at.x+250*unit,at.y+to*unit,{steps:12})};
+ const show=async()=>{await key(page,'Volume up').click();await expect.poll(async()=>(await bar(page).boundingBox()).height).toBeCloseTo(56*unit,0);await page.waitForTimeout(250)};
+ // A click that slips a little is still a click.
+ await show();await drag(20,24);await page.mouse.up();await expect(key(page,'Close volume')).toBeVisible();
+ await expect(bar(page)).toHaveCount(0,{timeout:4500});
+ // An upward drag does nothing.
+ await show();await drag(45,8);await page.mouse.up();await expect(key(page,'More volume settings')).toBeVisible();await expect(center).toHaveAttribute('data-state','closed');
+ await drag(45,240);await expect(center).toHaveAttribute('data-state','open');await expect(bar(page)).toHaveCount(0);await page.mouse.up();
+});
+
 test('power blacks the screen, wakes to the lock screen, and a swipe returns to the same app',async({page})=>{
  await framed(page);await apps(page);await settled(page);await page.locator('.native-app-column').getByRole('button',{name:'Messaging',exact:true}).click();await settled(page);
  await key(page,'Power').click();await expect(screen(page)).toHaveAttribute('data-screen','off');

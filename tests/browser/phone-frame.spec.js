@@ -103,6 +103,16 @@ test.describe('on a desktop',()=>{
   await choose(page,'800');await expect(field(page,'navigation icons')).toHaveText('flying flag');
  });
 
+ test('the Lumia 800 starts with the flag but can wear the window, apart from the other phones',async({page})=>{
+  await boot(page);const icons=field(page,'navigation icons'),window=page.locator('.navigation-bar img').first();
+  await choose(page,'800');await expect(icons).toHaveText('flying flag');await expect(old(page)).toBeVisible();
+  await pick(page,'navigation icons','angled window');await expect(window).toBeVisible();await expect(old(page)).toBeHidden();
+  await choose(page,'920');await pick(page,'navigation icons','flying flag');await expect(old(page)).toBeVisible();
+  await choose(page,'800');await expect(icons).toHaveText('angled window');await expect(window).toBeVisible();await expect(old(page)).toBeHidden();
+  await page.reload();await expect(icons).toHaveText('angled window');await expect(window).toBeVisible();
+  await pick(page,'navigation icons','flying flag');await expect(old(page)).toBeVisible();
+ });
+
  test('a dropdown works from the keyboard and closes without choosing',async({page})=>{
   await boot(page);const accent=field(page,'accent color'),list=page.getByRole('listbox');
   await accent.focus();await page.keyboard.press('Enter');await expect(list).toBeVisible();

@@ -32,6 +32,7 @@
 [data-screen=off][data-keys=glass] .navigation-bar{background:none}
 [data-screen=off][data-keys=glass] .navigation-bar-glyph{opacity:.3}
 .hw-volume{position:absolute;inset:0 0 auto;z-index:41;height:11.666667cqw;overflow:clip;overflow-clip-margin:3cqw;color:#aaa;background:#1f1f1f;clip-path:inset(-3cqw 0 0);box-shadow:0 -3cqw #1f1f1f;font:350 4.166667cqw 'Segoe WP Semilight','Segoe WP',sans-serif;touch-action:none}
+.hw-bar{cursor:pointer}
 .hw-level{position:absolute;inset:0 0 auto;height:22cqw}
 .hw-level+.hw-level{top:25.208333cqw}
 .hw-level p{position:absolute;left:4.583333cqw;top:1.041667cqw;line-height:9.6cqw;white-space:nowrap}

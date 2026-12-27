@@ -12,8 +12,9 @@ const [screen,setScreen]=createSignal('on'),[volume,setVolume]=createSignal('');
 const display=()=>document.querySelector('.phone>.display'),root=document.documentElement;
 const art=name=>document.querySelector(`.phone-frame [data-key="${name}"]`);
 
-/* ---- volume: the first press only shows the bar, which leaves 2650 ms after the last use ---- */
-let panel,leaving,idle;
+/* ---- volume: the first press only shows the bar, which leaves 2650 ms after the last use. A tap anywhere on it opens
+   the panel; a pull down is the action center's, and sends the bar away (b05f704b). ---- */
+let touch,panel,leaving,idle;
 const drop='linear(0,.5 7%,.8 14%,.96 20%,1.04 27%,1.09 34%,1.125 41%,1.16 51%,1.107 64%,1.07 71%,1.035 88%,1)',lift='linear(0,.018 6%,.09 21%,.18 38%,.32 54%,.52 75%,.66 83%,.8 92%,1)';
 const unfold='linear(0,.206 5%,.37 9%,.5 15%,.61 20%,.75 29%,.83 37%,.9 51%,.947 61%,.968 73%,.988 88%,1)',fold='linear(0,.03 14%,.09 29%,.18 43%,.307 57%,.485 71%,.73 86%,1)';
 const slide=(frames,duration,easing)=>panel.animate(frames,{duration:reduced()?0:duration,easing,fill:'forwards'});
@@ -52,8 +53,15 @@ function Level(props){
   </div>
  </div>;
 }
+function follow(event){
+ if(!touch||touch.done)return;
+ const down=event.clientY-touch.y,across=Math.abs(event.clientX-touch.x);touch.far=Math.max(touch.far,Math.abs(down),across);
+ if(volume()==='bar'&&!touch.under&&down>=8*unit()&&down>across){touch=null;hideVolume()}
+}
 function Volume(){
- return <section class="hw-volume" aria-label="Volume" ref={el=>{panel=el}} onPointerDown={stay}>
+ return <section class={['hw-volume',{'hw-bar':volume()==='bar'}]} aria-label="Volume" ref={el=>{panel=el}} onPointerUp={()=>{stay();if(touch)touch.done=true}} onPointerCancel={()=>{touch=null}}
+  onPointerDown={event=>{stay();touch={x:event.clientX,y:event.clientY,far:0,under:!!document.querySelector('.native-action-center[data-state=open]')}}}
+  onClick={event=>{if(volume()==='bar'&&!event.target.closest('button')&&touch?.far<8)unfoldVolume()}}>
   <Level label="Ringer + Notifications" most={10} level={ringer} set={setRinger}/>
   <Level label="Media + Apps" most={30} level={media} set={setMedia} icon="note"/>
   <button class="hw-vibrate" aria-pressed={vibrate()?'true':'false'} onClick={()=>{setVibrate(!vibrate());stay()}}><Glyph d={buzz}/>VIBRATE {vibrate()?'ON':'OFF'}</button>
@@ -171,6 +179,7 @@ export default function Hardware(){
  createEffect(screen,state=>{root.dataset.screen=state});
  // Without a frame there is no power key to come back with.
  createEffect(()=>choice().model,model=>{if(!model){cancelAnimationFrame(raf);setScreen('on')}});
+ addEventListener('pointermove',follow,{capture:true,passive:true});
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','click','contextmenu','wheel'])addEventListener(type,guard,{capture:true,passive:type==='wheel'});
  return <><Keys/>
   <Portal mount={display()}><div class="hw" style={{'--accent':accent()}}>

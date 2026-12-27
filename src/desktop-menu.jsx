@@ -62,15 +62,15 @@ function Dropdown(props){
 }
 
 function DesktopMenu(){
- const model=()=>models[choice().model],old=()=>choice().model==='800'||!!browserUi().oldKeys;
+ const model=()=>models[choice().model],own=()=>choice().model==='800',old=()=>own()?!choice().angled:!!browserUi().oldKeys;
  return <>
   <Dropdown label="phone model" value={choice().model} onPick={value=>choose({model:value})} options={[{value:'',name:'screen only'},...Object.keys(models).map(name=>({value:name,name:'Lumia '+name}))]}/>
   <Show when={model()}>
    <Dropdown label="body paint" value={choice().paint} onPick={value=>choose({paint:value})} options={Object.entries(paints).map(([name,color])=>({value:name,name:name.replace(' color',''),mark:<Swatch color={color}/>}))}/>
    <Dropdown label="navigation buttons" value={model()&&same(model(),choice().keys)?'':choice().keys} onPick={value=>choose({keys:value})} options={Object.entries(places).map(([value,name])=>({value,name,off:!!value&&!!model()&&same(model(),value)}))}/>
   </Show>
-  {/* The Lumia 800 has the flag printed on it. */}
-  <Dropdown label="navigation icons" value={old()} onPick={value=>{if(value!==!!browserUi().oldKeys)toggleBrowserUi('oldKeys')}} options={[{value:false,name:'angled window',mark:<Angled/>,off:choice().model==='800'},{value:true,name:'flying flag',mark:<Flag/>}]}/>
+  {/* The Lumia 800 has the flag printed on it, so it starts there and keeps its own answer. */}
+  <Dropdown label="navigation icons" value={old()} onPick={value=>own()?choose({angled:!value}):toggleBrowserUi('oldKeys')} options={[{value:false,name:'angled window',mark:<Angled/>},{value:true,name:'flying flag',mark:<Flag/>}]}/>
   {/* Buttons printed on the glass have no bar to colour. */}
   <Dropdown label="navigation bar" disabled={!!model()&&placeOf(choice())==='glass'} value={navigationBar()} onPick={setNavigationBar} options={navigationBars.map((name,value)=>({value,name:name.replace(' color','')}))}/>
   <Dropdown label="background" value={background()} onPick={setBackground} options={['dark','light'].map(name=>({value:name,name,mark:<Swatch color={name==='dark'?'#000':'#fff'}/>}))}/>

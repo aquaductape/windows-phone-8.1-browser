@@ -19,13 +19,13 @@ export const places={'':'default',glass:'printed on glass',inside:'inside screen
 export const same=(model,place)=>place===(model.own||'glass')||!!model.black&&place==='extend';
 export const placeOf=({model,keys})=>keys&&!same(models[model],keys)?keys:models[model].own||'glass';
 const key='wp81.phone.frame',root=document.documentElement,desktop=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
-let chosen={model:'',keys:'',paint:'match accent color'},shown='',request=0;
+let chosen={model:'',keys:'',angled:false,paint:'match accent color'},shown='',request=0;
 try{chosen={...chosen,...JSON.parse(localStorage.getItem(key))}}catch{}
 if(!models[chosen.model])chosen.model='';
 if(!places[chosen.keys])chosen.keys='';
 if(!paints[chosen.paint])chosen.paint='match accent color';
 export const [choice,setChoice]=createSignal(chosen);
-/** Changes the model, the paint or the place of the keys; a place this model has no use for waits for the next one. */
+/** Changes the model, the paint, the place of the keys or, on the Lumia 800, their icons; a place this model has no use for waits for the next one. */
 export function choose(change){
  chosen={...chosen,...change};setChoice(chosen);
  try{localStorage.setItem(key,JSON.stringify(chosen))}catch{}
@@ -56,6 +56,7 @@ function layout(){
 async function show(){
  const wanted=desktop.matches?chosen.model:'',turn=++request;
  frame.style.setProperty('--paint',paints[chosen.paint]);
+ root.toggleAttribute('data-angled',wanted==='800'&&chosen.angled);
  if(wanted===shown){layout();return}
  let art='';
  if(wanted){

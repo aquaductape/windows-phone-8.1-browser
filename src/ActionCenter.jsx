@@ -96,7 +96,8 @@ export default function ActionCenter(props){
   suppressUntil=0;
   const y=(event.clientY-display.getBoundingClientRect().top)/ratio();
   const fromHandle=!!event.target.closest('.ac-handle');
-  const low=!visible()&&y>32;
+  // The volume bar covers the status bar, and a pull from it is still a pull for this (b05f704b).
+  const low=!visible()&&y>32&&!event.target.closest('.hw-bar');
   if(visible()&&!fromHandle||low&&(!mobileDevice||event.pointerType!=='touch'||y>reach||event.target.closest(draggable)))return;
   gesture={id:event.pointerId,y:event.clientY,x:event.clientX,fromHandle,low:low&&y,target:event.target,time:event.timeStamp,lastY:event.clientY,velocity:0,active:false};
  }
