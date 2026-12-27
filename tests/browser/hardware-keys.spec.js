@@ -49,6 +49,18 @@ test('the rocker goes in on every press, however quickly up and down alternate',
  await key(page,'Volume down').hover();await page.mouse.down();await page.waitForTimeout(1900);await page.mouse.up();await expect(bar(page)).toContainText('00/10');
 });
 
+test("the Lumia 630's keys come out from the edge of the display on, but press only at the side",async({page})=>{
+ await framed(page,'630');const up=await key(page,'Volume up').boundingBox(),display=await page.locator('.display').boundingBox(),edge=display.x+display.width;
+ const out=async name=>(await moved(page,name)).e;
+ await page.mouse.move(edge-6,up.y+20);await page.waitForTimeout(250);expect(await out('volume'),'over the display').toBe(-14);
+ // Every step from the black border to the key keeps it out.
+ for(let x=edge+4;x<up.x+up.width;x+=6){await page.mouse.move(x,up.y+20);await expect.poll(()=>out('volume'),{message:`${Math.round(x-edge)} px past the display`}).toBe(0)}
+ expect(await out('power')).toBe(-14);
+ await page.mouse.click(edge+6,up.y+20);await page.waitForTimeout(200);await expect(bar(page)).toHaveCount(0);
+ await page.mouse.click(up.x+up.width/2,up.y+20);await expect(bar(page)).toBeVisible();
+ await page.mouse.move(edge+6,(await key(page,'Power').boundingBox()).y+20);await expect.poll(()=>out('power')).toBe(0);await expect.poll(()=>out('volume')).toBe(-14);
+});
+
 test('volume: the first press shows the level, later ones change it, and it leaves by itself',async({page})=>{
  await framed(page);const width=(await page.locator('.display').boundingBox()).width;
  await key(page,'Volume down').click();await expect(bar(page)).toContainText('08/10');

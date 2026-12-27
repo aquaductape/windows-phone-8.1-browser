@@ -4,7 +4,7 @@ const box=(page,selector)=>page.locator(selector).first().boundingBox();
 const field=(page,label)=>page.getByRole('combobox',{name:label});
 async function pick(page,label,name){await field(page,label).click();await page.getByRole('option',{name,exact:true}).click()}
 const model=page=>field(page,'phone model'),choose=(page,name)=>pick(page,'phone model',name?'Lumia '+name:'screen only');
-const placeNames={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen'};
+const placeNames={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen',slim:'extends, slim bar'};
 const place=(page,value)=>pick(page,'navigation buttons',placeNames[value]);
 const old=page=>page.locator('.navigation-bar svg').first();
 const mm={520:[64,119.9],630:[66.7,129.5],800:[61.2,116.5],820:[68.5,123.8],920:[70.8,130.3],1020:[71.4,130.4]};
@@ -50,21 +50,23 @@ test.describe('on a desktop',()=>{
    await choose(page,name);await expect(page.locator('html')).toHaveAttribute('data-frame',name);
    await expect(page.locator('html')).toHaveAttribute('data-keys',own);
    const seen={},at={};
-   for(const spot of ['glass','inside','extend']){
+   for(const spot of ['glass','inside','extend','slim']){
     await place(page,spot);await expect(page.locator('html')).toHaveAttribute('data-keys',spot);
     seen[spot]=[await box(page,'.phone'),await box(page,'.navigation-bar')];
     at[spot]=await page.locator('.navigation-bar-glyph:visible').first().evaluate(el=>{const {top,height}=el.getBoundingClientRect();return top+height/2});
     const [phone,bar]=seen[spot];expect(bar.y).toBeGreaterThanOrEqual(phone.y+phone.height);
     await expect(page.locator('.navigation-bar')).toHaveCSS('background-color',spot==='glass'?'rgba(0, 0, 0, 0)':'rgb(0, 0, 0)');
    }
-   const {glass:[full],inside:[short,within],extend:[tall,below]}=seen;
+   const {glass:[full],inside:[short,within],extend:[tall,below],slim:[same,slim]}=seen;
    expect(short.y+short.height).toBe(within.y);expect(within.y+within.height,'the bar uses the display').toBe(full.y+full.height);
    expect(tall).toEqual(full);expect(below.y,'the bar adds to the display').toBe(full.y+full.height);
+   expect(slim.height,'as low as inside the screen').toBe(within.height);expect(same.y+same.height).toBe(slim.y);
+   expect(same.y).toBe(full.y);expect(slim.y+slim.height,'as long as the extended screen').toBe(below.y+below.height);
    if(own==='glass'){
     expect(Math.abs(at.extend-at.glass),'the keys stay where the print would be').toBeLessThanOrEqual(1);
     expect(below.height).toBeGreaterThan(within.height*1.3);expect(below.height).toBeLessThan(full.width*.24);
    }
-   await page.reload();await expect(keys).toHaveText('extends screen');await place(page,'');
+   await page.reload();await expect(keys).toHaveText('extends, slim bar');await place(page,'');
   }
  });
 

@@ -4,17 +4,18 @@ import './phone-frame.css';
 // `size` is its drawing, `body` the case width and `mm` the real one, so every model keeps its true size beside the others.
 // `screen` is x, y and width; `keys` the Back, Start and Search centres, their height and the glyph box. Only the 630
 // draws its keys on the display, below its apps; the others print them on the glass. `side` places the
-// keys on the right edge: where it is, then the top and bottom of each.
+// keys on the right edge: where it is, then the top and bottom of each;
+// hidden keys also come out for a pointer anywhere from `reach`.
 export const models={
  520:{size:[1121,2075],body:1094,mm:64,side:{x:1106,volume:[440,700],power:[846,1000],camera:[1546,1680]},screen:[107,240,905],keys:[193,560,927,1863,117]},
- 630:{size:[1272,2437],body:1239,mm:66.7,side:{x:1256,volume:[468,894],power:[1147,1375]},screen:[119,289,1036],keys:[237,636,1035,2140,127],own:'extend'},
+ 630:{size:[1272,2437],body:1239,mm:66.7,side:{x:1256,reach:1160,volume:[468,894],power:[1147,1375]},screen:[119,289,1036],keys:[237,636,1035,2140,127],own:'extend'},
  800:{size:[1246,2344],body:1217,mm:61.2,side:{x:1228,volume:[416,794],power:[867,1066],camera:[1734,1932]},screen:[134,316,972],keys:[276.4,623.5,974.4,2001.8,108.5]},
  820:{size:[1340,2381],body:1304,mm:68.5,side:{x:1318,volume:[465,832],power:[1057,1233],camera:[1744,1920]},screen:[122,232,1080],keys:[257,664,1072,2173,119]},
  920:{size:[1350,2425],body:1282,mm:70.8,side:{x:1308,volume:[474,836],power:[1007,1186],camera:[1840,2022]},screen:[131,215,1067],keys:[243.5,666,1089,2106,123]},
  1020:{size:[1146,2080],body:1119.5,mm:71.4,side:{x:1125,volume:[322,611],power:[834,982],camera:[1543,1692]},screen:[101.5,208,928],keys:[229,566,903,1834,106]}
 };
 export const paints={'match accent color':'var(--phone-accent)',black:'#363537',white:'#f1f1f1',grey:'#8b8d90',yellow:'#f0e62e',red:'#e04535',magenta:'#e8386a',green:'#52b956',cyan:'#25ade0'};
-export const places={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen'};
+export const places={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen',slim:'extends, slim bar'};
 export const placeOf=({model,keys})=>keys||models[model].own||'glass';
 const key='wp81.phone.frame',root=document.documentElement,desktop=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
 let chosen={model:'',keys:'',angled:false,paint:'match accent color'},shown='',request=0;
@@ -41,10 +42,11 @@ function layout(){
  const left=Math.round((innerWidth-w*unit)/2+x*unit),top=Math.round((innerHeight-h*unit)/2+y*unit),display=Math.round(screen*5/3);
  // Centred on the printed keys, but never over the display, whose app bars need their own taps.
  const even=v=>Math.round(v/2)*2,glass=place==='glass',line=Math.round((row-y)*unit)-display;
- // An extended screen reaches down to where the print would be, then only so far below it. The 630 has its real bar.
- const grown=place==='extend'&&own==='glass';
- const bar=grown?line+Math.round(Math.min(line,screen*.095)):even(glass?Math.min(screen*.18,2*line):screen*.1125);
- const height=place==='inside'?display-bar:display,barTop=top+height+(glass?line-bar/2:0);
+ // An extended screen reaches down to where the print would be, then only so far below it; the 630's is its real one.
+ // `slim` is that same screen with the low bar, and the apps take what is left.
+ const low=even(screen*.1125),tall=own==='glass'?line+Math.round(Math.min(line,screen*.095)):low,grown=place==='extend'&&own==='glass';
+ const bar=glass?even(Math.min(screen*.18,2*line)):place==='extend'?tall:low;
+ const height=place==='inside'?display-low:place==='slim'?display+tall-low:display,barTop=top+height+(glass?line-bar/2:0);
  root.dataset.keys=place;
  const values={x:left,y:top,w:screen,h:height,'art-x':left-x*unit,'art-y':top-y*unit,'art-w':w*unit,'art-h':h*unit,'bar-y':barTop,'bar-h':bar,line:grown?line:bar/2,
   // Whole pixels keep the glyphs' edges crisp.

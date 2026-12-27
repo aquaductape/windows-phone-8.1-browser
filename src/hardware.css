@@ -14,6 +14,8 @@
 .side-keys{display:none}
 [data-frame] .side-keys{display:block;position:fixed;left:var(--frame-art-x);top:var(--frame-art-y);width:var(--frame-art-w);height:var(--frame-art-h);pointer-events:none}
 .side-keys button{position:absolute;width:26px;margin-left:-8px;pointer-events:auto;touch-action:none}
+/* Slides a hidden key out, but doesn't press it. */
+.side-keys i{position:absolute;pointer-events:auto}
 .side-keys button:active{opacity:1}
 .hw{display:contents}
 .hw-off,.hw-lock{position:absolute;inset:0;z-index:40;overflow:hidden;touch-action:none}

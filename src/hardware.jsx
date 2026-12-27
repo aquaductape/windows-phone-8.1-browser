@@ -169,10 +169,10 @@ function Keys(){
   if(name==='up'||name==='down')repeat=setTimeout(function again(){step(name==='up'?1:-1);repeat=setTimeout(again,110)},500);
  }
  return <Show when={model()}><div class="side-keys">
-  <For each={keys()}>{name=><button aria-label={names[name]} title={names[name]} style={place(name)}
+  <For each={keys()}>{name=><><Show when={model()?.side.reach}><i style={{...place(name),left:`${model().side.reach/model().size[0]*100}%`,width:`${(model().side.x-model().side.reach)/model().size[0]*100}%`}} onPointerEnter={()=>near(name,true)} onPointerLeave={()=>near(name,false)}/></Show><button aria-label={names[name]} title={names[name]} style={place(name)}
    onPointerEnter={()=>near(name,true)} onPointerLeave={()=>near(name,false)} onFocus={()=>near(name,true)} onBlur={()=>{near(name,false);release(name)}}
    onPointerDown={event=>down(event,name)} onPointerUp={()=>release(name)} onPointerCancel={()=>release(name)}
-   onClick={event=>{if(event.detail)return;press(name);act(name);release(name)}}/>}</For>
+   onClick={event=>{if(event.detail)return;press(name);act(name);release(name)}}/></>}</For>
  </div></Show>;
 }
 export default function Hardware(){
