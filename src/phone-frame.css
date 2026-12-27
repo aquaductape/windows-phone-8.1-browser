@@ -12,14 +12,11 @@
 [data-frame] button:first-child>.navigation-bar-glyph{left:var(--frame-back)}
 [data-frame] button:last-child>.navigation-bar-glyph{left:var(--frame-search)}
 .frame-menu{position:fixed;top:16px;right:16px;width:150px;font-size:14px;color:#aaa}
-.frame-menu[hidden]{display:none}
 .frame-menu select{display:block;width:100%;height:36px;margin-top:6px;padding:0 8px;border:2px solid #aaa;border-radius:0;background:#101010;color:#fff;font:inherit;font-size:16px;cursor:pointer}
-.frame-menu fieldset{border:0;margin:18px 0 0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.frame-menu fieldset[hidden]{display:none}
+.frame-menu fieldset{border:0;margin:18px 0 0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .frame-menu legend{padding:0;margin-bottom:6px}
 .frame-menu input{appearance:none;margin:0;width:100%;aspect-ratio:1;cursor:pointer;border:1px solid #555}
-/* The one paint that changes by itself says so, apart from the fixed colours. */
-.frame-menu input:first-of-type{grid-column:1/-1;aspect-ratio:auto;height:32px;display:grid;place-items:center;transition:background-color .3s}
-.frame-menu input:first-of-type::before{content:'match accent';color:#fff;font:14px 'Segoe WP','Segoe UI',sans-serif}
+/* The one paint that changes by itself has a folded corner in a lighter shade of the accent. */
+.live{background:linear-gradient(135deg,var(--phone-accent) 66%,color-mix(in srgb,#fff 55%,var(--phone-accent)) calc(66% + 1px))}
 .frame-menu input:checked{outline:2px solid #fff;outline-offset:1px}
 .frame-menu :is(select,input):focus-visible{outline:2px solid #fff;outline-offset:3px}

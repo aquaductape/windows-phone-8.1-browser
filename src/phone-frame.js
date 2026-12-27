@@ -22,7 +22,7 @@ const frame=document.createElement('div'),menu=document.createElement('form');
 frame.className='phone-frame';frame.ariaHidden='true';
 menu.className='frame-menu';
 menu.innerHTML=`<label>phone model<select name="model"><option value="">screen only</option>${Object.keys(models).map(name=>`<option value="${name}">Lumia ${name}</option>`).join('')}</select></label>
-<fieldset><legend>paint</legend>${Object.entries(paints).map(([name,color])=>`<input type="radio" name="paint" value="${name}" aria-label="${name}" title="${name}" style="background:${color}">`).join('')}</fieldset>`;
+<fieldset><legend>paint</legend>${Object.entries(paints).map(([name,color])=>`<input type="radio" name="paint" value="${name}" aria-label="${name}" title="${name}" ${color[0]==='#'?`style="background:${color}"`:'class="live"'}>`).join('')}</fieldset>`;
 
 function layout(){
  const model=models[shown];if(!model)return;
