@@ -51,7 +51,7 @@ test.describe('on a desktop',()=>{
    await expect(page.locator('html')).toHaveAttribute('data-keys',own);
    const seen={},at={};
    for(const spot of ['glass','inside','extend']){
-    await place(page,spot===own?'':spot);await expect(page.locator('html')).toHaveAttribute('data-keys',spot);
+    await place(page,spot);await expect(page.locator('html')).toHaveAttribute('data-keys',spot);
     seen[spot]=[await box(page,'.phone'),await box(page,'.navigation-bar')];
     at[spot]=await page.locator('.navigation-bar-glyph:visible').first().evaluate(el=>{const {top,height}=el.getBoundingClientRect();return top+height/2});
     const [phone,bar]=seen[spot];expect(bar.y).toBeGreaterThanOrEqual(phone.y+phone.height);
@@ -64,24 +64,20 @@ test.describe('on a desktop',()=>{
     expect(Math.abs(at.extend-at.glass),'the keys stay where the print would be').toBeLessThanOrEqual(1);
     expect(below.height).toBeGreaterThan(within.height*1.3);expect(below.height).toBeLessThan(full.width*.24);
    }
-   await page.reload();await expect(keys).toHaveText(own==='extend'?'default':'extends screen');await place(page,'');
+   await page.reload();await expect(keys).toHaveText('extends screen');await place(page,'');
   }
  });
 
- test('choices that change nothing on a phone are disabled, and a choice waits for a phone that can use it',async({page})=>{
+ test('every place is offered on every phone, and the choice follows from one to the next',async({page})=>{
   await boot(page);const keys=field(page,'navigation buttons'),html=page.locator('html');
-  const off={520:['glass','extend'],630:['extend'],800:['glass','extend'],820:['glass'],920:['glass'],1020:['glass']};
-  for(const [name,disabled] of Object.entries(off)){
-   await choose(page,name);
-   await keys.click();expect(await page.locator('[role=option][aria-disabled]').allTextContents(),name).toEqual(disabled.map(value=>placeNames[value]));await keys.press('Escape');
+  for(const name of Object.keys(mm)){
+   await choose(page,name);await expect(html).toHaveAttribute('data-frame',name);
+   await keys.click();await expect(page.getByRole('option')).toHaveText(Object.values(placeNames));await expect(page.locator('[role=option][aria-disabled]')).toHaveCount(0);await keys.press('Escape');
    // The bar has a colour only where it is part of the screen.
    await expect(field(page,'navigation bar')).toBeEnabled({enabled:name==='630'});
   }
-  await place(page,'extend');await expect(html).toHaveAttribute('data-keys','extend');
-  await choose(page,'800');await expect(html).toHaveAttribute('data-frame','800');
-  await expect(keys).toHaveText('default');await expect(html).toHaveAttribute('data-keys','glass');
-  await choose(page,'920');await expect(html).toHaveAttribute('data-frame','920');
-  await expect(keys).toHaveText('extends screen');await expect(html).toHaveAttribute('data-keys','extend');
+  await place(page,'extend');
+  for(const name of ['520','800','630','920']){await choose(page,name);await expect(html).toHaveAttribute('data-frame',name);await expect(keys).toHaveText('extends screen');await expect(html).toHaveAttribute('data-keys','extend')}
  });
 
  test('paint follows the accent until another colour is picked',async({page})=>{

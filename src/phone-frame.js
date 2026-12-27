@@ -6,18 +6,16 @@ import './phone-frame.css';
 // draws its keys on the display, below its apps; the others print them on the glass. `side` places the
 // keys on the right edge: where it is, then the top and bottom of each.
 export const models={
- 520:{size:[1121,2075],body:1094,mm:64,side:{x:1106,volume:[440,700],power:[846,1000],camera:[1546,1680]},screen:[107,240,905],keys:[193,560,927,1863,117],black:true},
+ 520:{size:[1121,2075],body:1094,mm:64,side:{x:1106,volume:[440,700],power:[846,1000],camera:[1546,1680]},screen:[107,240,905],keys:[193,560,927,1863,117]},
  630:{size:[1272,2437],body:1239,mm:66.7,side:{x:1256,volume:[468,894],power:[1147,1375]},screen:[119,289,1036],keys:[237,636,1035,2140,127],own:'extend'},
- 800:{size:[1246,2344],body:1217,mm:61.2,side:{x:1228,volume:[416,794],power:[867,1066],camera:[1734,1932]},screen:[134,316,972],keys:[276.4,623.5,974.4,2001.8,108.5],black:true},
+ 800:{size:[1246,2344],body:1217,mm:61.2,side:{x:1228,volume:[416,794],power:[867,1066],camera:[1734,1932]},screen:[134,316,972],keys:[276.4,623.5,974.4,2001.8,108.5]},
  820:{size:[1340,2381],body:1304,mm:68.5,side:{x:1318,volume:[465,832],power:[1057,1233],camera:[1744,1920]},screen:[122,232,1080],keys:[257,664,1072,2173,119]},
  920:{size:[1350,2425],body:1282,mm:70.8,side:{x:1308,volume:[474,836],power:[1007,1186],camera:[1840,2022]},screen:[131,215,1067],keys:[243.5,666,1089,2106,123]},
  1020:{size:[1146,2080],body:1119.5,mm:71.4,side:{x:1125,volume:[322,611],power:[834,982],camera:[1543,1692]},screen:[101.5,208,928],keys:[229,566,903,1834,106]}
 };
 export const paints={'match accent color':'var(--phone-accent)',black:'#363537',white:'#f1f1f1',grey:'#8b8d90',yellow:'#f0e62e',red:'#e04535',magenta:'#e8386a',green:'#52b956',cyan:'#25ade0'};
 export const places={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen'};
-// A place that changes nothing on this model: its own, or a longer screen that black glass would hide.
-export const same=(model,place)=>place===(model.own||'glass')||!!model.black&&place==='extend';
-export const placeOf=({model,keys})=>keys&&!same(models[model],keys)?keys:models[model].own||'glass';
+export const placeOf=({model,keys})=>keys||models[model].own||'glass';
 const key='wp81.phone.frame',root=document.documentElement,desktop=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
 let chosen={model:'',keys:'',angled:false,paint:'match accent color'},shown='',request=0;
 try{chosen={...chosen,...JSON.parse(localStorage.getItem(key))}}catch{}
@@ -25,7 +23,7 @@ if(!models[chosen.model])chosen.model='';
 if(!places[chosen.keys])chosen.keys='';
 if(!paints[chosen.paint])chosen.paint='match accent color';
 export const [choice,setChoice]=createSignal(chosen);
-/** Changes the model, the paint, the place of the keys or, on the Lumia 800, their icons; a place this model has no use for waits for the next one. */
+/** Changes the model, the paint, the place of the keys or, on the Lumia 800, their icons. */
 export function choose(change){
  chosen={...chosen,...change};setChoice(chosen);
  try{localStorage.setItem(key,JSON.stringify(chosen))}catch{}
