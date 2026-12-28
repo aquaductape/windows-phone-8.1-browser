@@ -69,6 +69,6 @@
 .music-preferences .music-detail-header h1{font-family:'Segoe WP Semilight','Segoe WP',sans-serif;font-size:15cqw;font-weight:350;line-height:19cqw;margin:.208333cqw 0 5cqw}
 .music-preferences .setting-switch-field{margin-bottom:5cqw}
 .music-preferences .setting-field label{margin-bottom:.833333cqw}
-.music-preferences .setting-switch{right:-2.708333cqw;top:5.416667cqw;--switch-inset:4px}
+.music-preferences .setting-switch{right:-2.708333cqw;top:5.416667cqw;--switch-inset:.833333cqw}
 .music-preferences .setting-link{font-size:4.722222cqw;margin:0 0 10.625cqw}
 .music-preferences .setting-caption{font-size:3.888889cqw}

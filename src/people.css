@@ -52,7 +52,7 @@
 .people-radio button[data-contact-inside] i{background:var(--accent)}
 .native-setting-phonesettings .native-settings-body>.setting-field:first-child{margin-top:1.041667cqw}
 .native-setting-phonesettings .setting-field>span{font-size:7.5cqw;font-weight:300}
-.phone-mailbox{width:100%;height:10cqw;margin:1.666667cqw 0 9.583333cqw;padding:0 2cqw;background:transparent;border:3px solid;color:inherit}
+.phone-mailbox{width:100%;height:10cqw;margin:1.666667cqw 0 9.583333cqw;padding:0 2cqw;background:transparent;border:.625cqw solid;color:inherit}
 .phone-mailbox:disabled{opacity:.4}
 /* The voicemail keypad sits at the foot of the Settings page; the heading and list pan up by --keyboard-pan (cqw). */
 .settings-keyboard{position:absolute;left:0;right:0;bottom:0;z-index:6}

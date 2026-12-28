@@ -17,13 +17,13 @@ export const models={
 export const paints={'match accent color':'var(--phone-accent)',black:'#363537',white:'#f1f1f1',grey:'#8b8d90',yellow:'#f0e62e',red:'#e04535',magenta:'#e8386a',green:'#52b956',cyan:'#25ade0'};
 export const places={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen',slim:'extends, slim bar'};
 export const placeOf=({model,keys})=>keys||models[model].own||'glass';
-const key='wp81.phone.frame',root=document.documentElement,desktop=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
-let chosen={model:'',keys:'',angled:false,paint:'match accent color'},shown='',request=0;
+const key='wp81.phone.frame',root=document.documentElement;
+let chosen={model:'',keys:'',angled:false,paint:'match accent color'},shown='',allowed=false,request=0;
 try{chosen={...chosen,...JSON.parse(localStorage.getItem(key))}}catch{}
 if(!models[chosen.model])chosen.model='';
 if(!places[chosen.keys])chosen.keys='';
 if(!paints[chosen.paint])chosen.paint='match accent color';
-export const [choice,setChoice]=createSignal(chosen);
+export const [choice,setChoice]=createSignal(chosen),[framed,setFramed]=createSignal('');
 /** Changes the model, the paint, the place of the keys or, on the Lumia 800, their icons. */
 export function choose(change){
  chosen={...chosen,...change};setChoice(chosen);
@@ -38,7 +38,7 @@ function layout(){
  const model=models[shown];if(!model)return;
  const {size:[w,h],body,mm,screen:[x,y,width],keys:[back,start,search,row,glyph],own='glass'}=model,place=placeOf(chosen);
  // The tallest model fills the window at most; a 4.5 inch display is never wider than the phone's 480 pixels.
- const pixels=Math.min(8.16,(innerHeight-32)/130.8)*mm/body,screen=Math.round(width*pixels),unit=screen/width;
+ const pixels=Math.min(8.16,(innerHeight-32)/130.8,(innerWidth-32)/75)*mm/body,screen=Math.round(width*pixels),unit=screen/width;
  const left=Math.round((innerWidth-w*unit)/2+x*unit),top=Math.round((innerHeight-h*unit)/2+y*unit),display=Math.round(screen*5/3);
  // Centred on the printed keys, but never over the display, whose app bars need their own taps.
  const even=v=>Math.round(v/2)*2,glass=place==='glass',line=Math.round((row-y)*unit)-display;
@@ -53,8 +53,9 @@ function layout(){
   back:Math.round((back-x)*unit),start:Math.round((start-x)*unit),search:Math.round((search-x)*unit),glyph:even(glyph*unit)};
  for(const name in values)root.style.setProperty('--frame-'+name,values[name]+'px');
 }
-async function show(){
- const wanted=desktop.matches?chosen.model:'',turn=++request;
+export async function show(on=allowed){
+ allowed=!!on;
+ const wanted=allowed?chosen.model:'',turn=++request;
  frame.style.setProperty('--paint',paints[chosen.paint]);
  root.toggleAttribute('data-angled',wanted==='800'&&chosen.angled);
  if(wanted===shown){layout();return}
@@ -63,10 +64,9 @@ async function show(){
   try{const response=await fetch(`/native/frames/lumia-${wanted}.svg`);if(response.ok)art=await response.text()}catch{}
   if(turn!==request)return;
  }
- shown=art?wanted:'';frame.innerHTML=art;
+ shown=art?wanted:'';frame.innerHTML=art;setFramed(shown);
  if(shown){root.dataset.frame=shown;layout()}else delete root.dataset.frame;
 }
 // Behind the phone, so the app keeps every touch.
 document.body.prepend(frame);
-desktop.addEventListener('change',show);addEventListener('resize',layout);
-show();
+addEventListener('resize',layout);

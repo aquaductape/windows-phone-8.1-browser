@@ -1,5 +1,9 @@
-.desk-menu{display:none}
-@media(min-width:900px) and (hover:hover) and (pointer:fine){.desk-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:fixed;top:0;right:0;width:200px;max-height:100dvh;padding:16px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#555 transparent;font-size:14px;color:#aaa}}
+.desk-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:fixed;top:0;right:0;z-index:51;width:200px;max-height:100dvh;padding:16px;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#555 transparent;font-size:14px;color:#aaa}
+.desk-menu[data-mobile]{width:min(220px,calc(100vw - 16px));height:100dvh;align-content:start;padding:calc(60px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:#141414;border-left:1px solid #333;box-shadow:-8px 0 24px #000a}
+.desk-scrim{position:fixed;inset:0;z-index:50;background:#0008}
+.desk-toggle{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));z-index:52;width:40px;height:40px;display:grid;place-items:center;background:#1f1f1f;border:2px solid #aaa;color:#fff}
+.desk-toggle[aria-expanded=true]{border-color:#fff}
+.desk-toggle>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .desk-field>button,.desk-field li{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 8px;color:#fff;font-size:15px;white-space:nowrap;cursor:pointer}
 .desk-field>button{margin-top:5px;border:2px solid #aaa}
 .desk-field>button::after{content:'';width:7px;height:7px;margin:-4px 2px 0 auto;border:solid #aaa;border-width:0 2px 2px 0;rotate:45deg}

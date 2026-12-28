@@ -29,7 +29,7 @@ import {attachWheelSwipe} from './trackpad.js';
 import {prefersReducedMotion} from './motion-math.js';
 import {createTransitionScope} from './transition-scope.js';
 import {usePhoneTime} from './demo-date.js';
-import {browserUi,tintBrowser} from './favicon.js';
+import {browserUi,desktop,tintBrowser} from './favicon.js';
 import {recoverLostTaps} from './lost-tap.js';
 import {accent,setAccent,flyingFlag,shell,background,navigationBar} from './phone-preferences.js';
 import {startBackground} from './start-background.js';
@@ -458,6 +458,8 @@ function App(){
   function selectTrack(i){setTrack((i+songs.length)%songs.length);setPosition(0);setPlaying(true)}
   function nextTrack(){selectTrack(shuffle()?Math.floor(Math.random()*songs.length):track()+1)}
   createEffect(()=>[accent(),browserUi()],tintBrowser);
+  // Phone frames are for a desktop's spare room, or a phone when turned on in Browser settings.
+  createEffect(()=>desktop()||!!browserUi().frame,on=>{if(on)import('./desktop-menu.jsx')});
   createEffect(playing,active=>{
     if(!active)return;
     const interval=setInterval(()=>{
@@ -665,9 +667,6 @@ function switchHaptics(nav){
   }
   nav.addEventListener('click',event=>{if(event.target.type==='checkbox')event.stopPropagation()},true);
 }
-// Phone frames are for a desktop's spare room; phones never download them.
-const roomy=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)'),frames=()=>{if(roomy.matches)import('./desktop-menu.jsx')};
-roomy.onchange=frames;frames();
 recoverLostTaps();
 render(()=><App/>,document.getElementById('root'));
 

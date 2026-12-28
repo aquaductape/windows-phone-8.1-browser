@@ -1,4 +1,5 @@
 .phone-frame{display:none}
+[data-frame] body{background:#101010}
 [data-frame] .phone-frame{display:block;position:fixed;left:var(--frame-art-x);top:var(--frame-art-y);width:var(--frame-art-w);height:var(--frame-art-h)}
 .phone-frame>svg{display:block;width:100%;height:100%}
 [data-frame]{--screen-height:var(--frame-h)}

@@ -4,7 +4,7 @@ import Icon from './Icon.jsx';
 import {accent,media,ringer,setMedia,setRinger,setVibrate,shell,vibrate} from './phone-preferences.js';
 import {today,usePhoneTime,weekdays} from './demo-date.js';
 import {prefersReducedMotion as reduced} from './motion-math.js';
-import {choice,models} from './phone-frame.js';
+import {framed,models} from './phone-frame.js';
 import './hardware.css';
 
 // Recordings b9c521ab and 23468993 (volume), f6a46bec (power, lock) and 8c883aa1 (camera).
@@ -148,7 +148,7 @@ function act(name){
 }
 function Keys(){
  let repeat,held='',since=0;
- const model=()=>models[choice().model];
+ const model=()=>models[framed()];
  // Names keep each key's element from model to model; only its place changes.
  const keys=()=>['up','down','power',...(model()?.side.camera?['camera']:[])];
  const place=name=>{
@@ -178,7 +178,7 @@ function Keys(){
 export default function Hardware(){
  createEffect(screen,state=>{root.dataset.screen=state});
  // Without a frame there is no power key to come back with.
- createEffect(()=>choice().model,model=>{if(!model){cancelAnimationFrame(raf);setScreen('on')}});
+ createEffect(framed,model=>{if(!model){cancelAnimationFrame(raf);setScreen('on')}});
  addEventListener('pointermove',follow,{capture:true,passive:true});
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','click','contextmenu','wheel'])addEventListener(type,guard,{capture:true,passive:type==='wheel'});
  return <><Keys/>

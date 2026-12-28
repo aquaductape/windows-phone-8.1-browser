@@ -147,6 +147,12 @@ test.describe('on a desktop',()=>{
   expect((await box(page,'.native-calendar')).height).toBeCloseTo(phone.height-phone.width*32/480,0);
   await navigationButton(page,'Start').click();await expect(page.locator('.home-session')).toBeVisible();
  });
+ test('browser settings hide the mobile phone-model toggle on a desktop',async({page})=>{
+  await boot(page,'/?inspect=settings&view=browser-settings');
+  await expect(page.getByRole('switch',{name:'Fullscreen',exact:true})).toBeVisible();
+  await expect(page.getByRole('switch',{name:'Phone model settings',exact:true})).toHaveCount(0);
+  await expect(page.locator('.desk-toggle')).toHaveCount(0);
+ });
 });
 
 test('Browser settings bring the Lumia 800 keys to any phone',async({page})=>{
@@ -160,6 +166,93 @@ test.describe('on a phone',()=>{
  test('no frame or menu is downloaded',async({page})=>{
   const asked=[];page.on('request',request=>{if(/frame|desktop/.test(request.url()))asked.push(request.url())});
   await boot(page);await settled(page);
-  await expect(page.locator('.desk-menu')).toHaveCount(0);expect(asked).toEqual([]);
+  await expect(page.locator('.desk-menu')).toHaveCount(0);await expect(page.locator('.desk-toggle')).toHaveCount(0);expect(asked).toEqual([]);
+ });
+});
+
+test.describe('on a mobile portrait screen',()=>{
+ test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ test('browser settings toggle phone model settings, default to Lumia 520, and open settings from the top-right hamburger',async({page})=>{
+  await boot(page,'/?inspect=settings&view=browser-settings');
+  const switches=page.getByRole('switch');
+  await expect(switches).toHaveCount(5);
+  expect(await switches.evaluateAll(all=>all.map(el=>el.getAttribute('aria-label')))).toEqual([
+   'Fullscreen','Phone model settings','Favicon using accent color','Browser UI using accent color','Flying flag buttons'
+  ]);
+  const modelToggle=page.getByRole('switch',{name:'Phone model settings',exact:true});
+  const hamburger=page.getByRole('button',{name:'Phone settings',exact:true});
+  await expect(modelToggle).toHaveAttribute('aria-checked','false');
+  await expect(hamburger).toHaveCount(0);
+
+  await modelToggle.tap();
+  await expect(modelToggle).toHaveAttribute('aria-checked','true');
+  await expect(page.locator('html')).toHaveAttribute('data-frame','520');
+  await expect(hamburger).toBeVisible();
+  await expect(hamburger).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('.desk-menu')).toHaveCount(0);
+
+  // Hamburger sits in the top-right corner, and the Lumia 520 frame fits within the viewport.
+  const buttonBox=await hamburger.boundingBox(),art520=await box(page,'.phone-frame svg');
+  expect(buttonBox.x+buttonBox.width).toBeGreaterThan(350);expect(buttonBox.y).toBeLessThan(30);
+  expect(art520.x).toBeGreaterThanOrEqual(0);expect(art520.x+art520.width).toBeLessThanOrEqual(390);
+  expect(art520.y).toBeGreaterThanOrEqual(buttonBox.y+buttonBox.height);expect(art520.y+art520.height).toBeLessThanOrEqual(844);
+
+  // Switches keep their native proportions when the phone is scaled down inside a frame.
+  const sw=await modelToggle.evaluate(el=>{
+   const phone=el.closest('.phone').getBoundingClientRect().width,s=getComputedStyle(el),t=getComputedStyle(el.firstElementChild);
+   const spreads=[...s.boxShadow.matchAll(/0px 0px 0px ([\d.]+)px inset/g)].map(m=>parseFloat(m[1]));
+   const track=el.getBoundingClientRect(),thumb=el.firstElementChild.getBoundingClientRect();
+   return {phone,spreads,overhang:track.top-thumb.top,rightGap:Math.abs(track.right-thumb.right),moat:parseFloat(t.boxShadow.match(/0px 0px 0px ([\d.]+)px/)[1])};
+  });
+  expect(sw.spreads[0]).toBeCloseTo(sw.phone*3/480,2);
+  expect(sw.spreads[1]).toBeCloseTo(sw.phone*6/480,2);
+  expect(sw.overhang).toBeCloseTo(sw.phone*2/480,1);
+  expect(sw.rightGap).toBeLessThan(0.5);
+  expect(sw.moat).toBeCloseTo(sw.phone*4/480,2);
+
+  // Tapping the hamburger opens the phone settings panel with Lumia 520 selected.
+  await hamburger.tap();
+  await expect(hamburger).toHaveAttribute('aria-expanded','true');
+  await expect(page.locator('.desk-menu')).toBeVisible();
+  await expect(model(page)).toHaveText('Lumia 520');
+
+  // Dropdown options work via touch, and switching to Lumia 920 still fits the mobile screen.
+  await field(page,'phone model').tap();
+  await page.getByRole('option',{name:'Lumia 920',exact:true}).tap();
+  await expect(page.locator('html')).toHaveAttribute('data-frame','920');
+  const art920=await box(page,'.phone-frame svg');
+  expect(art920.x).toBeGreaterThanOrEqual(0);expect(art920.x+art920.width).toBeLessThanOrEqual(390);
+  expect(art920.y).toBeGreaterThanOrEqual(0);expect(art920.y+art920.height).toBeLessThanOrEqual(844);
+
+  await field(page,'accent color').tap();
+  await page.getByRole('option',{name:'emerald',exact:true}).tap();
+  await expect(field(page,'accent color')).toHaveText('emerald');
+
+  // Tapping the hamburger again closes the panel, and tapping the scrim also closes it.
+  await hamburger.tap();
+  await expect(page.locator('.desk-menu')).toHaveCount(0);
+  await hamburger.tap();
+  await expect(page.locator('.desk-menu')).toBeVisible();
+  await page.locator('.desk-scrim').tap({position:{x:40,y:400}});
+  await expect(page.locator('.desk-menu')).toHaveCount(0);
+
+  // Reloading keeps the toggle on, Lumia 920 framed, and the hamburger closed at top right.
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-frame','920');
+  await expect(hamburger).toBeVisible();
+  await expect(hamburger).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('.desk-menu')).toHaveCount(0);
+
+  // Turning the toggle off removes the frame and hamburger; turning it back on resets to Lumia 520.
+  await modelToggle.tap();
+  await expect(modelToggle).toHaveAttribute('aria-checked','false');
+  await expect(page.locator('html')).not.toHaveAttribute('data-frame');
+  await expect(hamburger).toHaveCount(0);
+  await expect(page.locator('.side-keys')).toHaveCount(0);
+
+  await modelToggle.tap();
+  await expect(modelToggle).toHaveAttribute('aria-checked','true');
+  await expect(page.locator('html')).toHaveAttribute('data-frame','520');
+  await expect(hamburger).toBeVisible();
  });
 });

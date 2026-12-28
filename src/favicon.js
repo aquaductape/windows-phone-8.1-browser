@@ -1,6 +1,9 @@
 import {createSignal} from 'solid-js';
 
 const key='wp81.browser.ui',link=document.querySelector('link[rel="icon"]'),original=link?.href;
+const roomy=matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)');
+export const [desktop,setDesktop]=createSignal(roomy.matches);
+roomy.addEventListener('change',()=>setDesktop(roomy.matches));
 function stored(){try{return JSON.parse(localStorage.getItem(key))}catch{}}
 /** Settings > browser: whether the tab icon and the browser's own bars follow the accent. */
 export const [browserUi,setBrowserUi]=createSignal({icon:true,bars:false,...stored()});

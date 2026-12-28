@@ -13,7 +13,7 @@ import {attachSettingsSwitches} from './settings-switch-gesture.js';
 import {applicationRows,applicationRoutes,systemRows,attachSettingsPivot} from './settings-index.js';
 import {attachControlContact} from './control-contact.js';
 import {prefersReducedMotion} from './motion-math.js';
-import {browserUi,toggleBrowserUi} from './favicon.js';
+import {browserUi,desktop,toggleBrowserUi} from './favicon.js';
 import './settings.css';
 
 const TonePicker=lazy(()=>import('./TonePicker.jsx')), ApplicationSettings=lazy(()=>import('./ApplicationSettings.jsx')), LockSettings=lazy(()=>import('./LockSettings.jsx')), ChoosePicture=lazy(()=>import('./ChoosePicture.jsx'));
@@ -111,7 +111,7 @@ export default function Settings(props){
    <Show when={notificationPage()}>{toggle('Show in action center',notices().enabled,()=>changeNotice('enabled',!notices().enabled))}<fieldset disabled={!notices().enabled}>{check('Show notification banners',notices().banners,()=>changeNotice('banners',!notices().banners))}{choice('Notification sound',notices().sound,()=>choose('NOTIFICATION SOUND',['default','none',ringtone()],value=>changeNotice('sound',value)))}{check('Vibrate',notices().vibrate,()=>changeNotice('vibrate',!notices().vibrate))}<p class="setting-caption">When the Vibrate check box is selected, your phone will vibrate if your ringtones+sounds settings allow it</p></fieldset></Show>
    {/* The emulator has no on-screen buttons to colour, and its dot returns to the first choice whenever the page reopens (92610721); phones apply the choice. */}
    <Show when={props.view==='navigation-settings'}>{radioGroup('Navigation bar',navigationBars,navigationBar,setNavigationBar)}</Show>
-   <Show when={props.view==='browser-settings'}>{toggle('Fullscreen',fullscreen(),()=>{if(fullscreen())document.exitFullscreen();else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});else props.onNotice({title:'Can’t go fullscreen',body:'This browser doesn’t let web pages fill the screen.'})})}{toggle('Favicon using accent color',browserUi().icon,()=>toggleBrowserUi('icon'))}{toggle('Browser UI using accent color',browserUi().bars,()=>toggleBrowserUi('bars'))}{toggle('Flying flag buttons',!!browserUi().oldKeys,()=>toggleBrowserUi('oldKeys'))}</Show>
+   <Show when={props.view==='browser-settings'}>{toggle('Fullscreen',fullscreen(),()=>{if(fullscreen())document.exitFullscreen();else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});else props.onNotice({title:'Can’t go fullscreen',body:'This browser doesn’t let web pages fill the screen.'})})}<Show when={!desktop()}>{toggle('Phone model settings',!!browserUi().frame,()=>{const on=!browserUi().frame;toggleBrowserUi('frame');import('./desktop-menu.jsx').then(m=>m.choose({model:on?'520':''}))})}</Show>{toggle('Favicon using accent color',browserUi().icon,()=>toggleBrowserUi('icon'))}{toggle('Browser UI using accent color',browserUi().bars,()=>toggleBrowserUi('bars'))}{toggle('Flying flag buttons',!!browserUi().oldKeys,()=>toggleBrowserUi('oldKeys'))}</Show>
    <Show when={props.view==='settings-about'}><div class="setting-intro"><p>Phone information</p><p>Windows Phone 8.1</p><p>OS version: 8.10.14219.341</p></div></Show>
   </div></div>
   <Show when={props.view==='theme'&&picking()}><Loading><ChoosePicture start overlay onPick={url=>{setStartBackground(url);setPicking(false)}} onCancel={()=>setPicking(false)} registerBack={fn=>{pickerBack=fn}} onNotice={props.onNotice}/></Loading></Show>

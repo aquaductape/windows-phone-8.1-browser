@@ -48,7 +48,7 @@
 .app-bar .app-command>span{
   width:10cqw;
   height:10cqw;
-  border:3px solid currentColor;
+  border:.625cqw solid currentColor;
   border-radius:50%;
 }
 .app-bar .app-command .icon{width:6.25cqw;height:6.25cqw;font-size:6.25cqw}
