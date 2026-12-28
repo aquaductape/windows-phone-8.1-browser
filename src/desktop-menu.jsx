@@ -19,7 +19,7 @@ function Dropdown(props){
  const options=()=>props.options,index=()=>Math.max(0,options().findIndex(option=>option.value===props.value)),current=()=>options()[index()];
  const reveal=at=>{setActive(at);requestAnimationFrame(()=>list?.children[at]?.scrollIntoView({block:'nearest'}))};
  const away=event=>{if(!button?.contains(event.target)&&!list?.contains(event.target))close()};
- const stop=()=>{scroller?.removeEventListener('scroll',place);removeEventListener('resize',place);removeEventListener('pointerdown',away,true);scroller=null};
+ const stop=()=>{scroller?.removeEventListener('scroll',place);removeEventListener('resize',place);removeEventListener('pointerdown',away,true);removeEventListener('keydown',key,true);scroller=null};
  const close=()=>{stop();setOpen(false)};
  onSettled(()=>stop);
  // In the top layer, so the menu's own scrolling can't cut it off: below the field, or above when there is more room.
@@ -30,7 +30,7 @@ function Dropdown(props){
   Object.assign(list.style,{left:field.left+'px',width:field.width+'px',height:height+'px',top:(up?field.top-height+2:field.bottom-2)+'px'});
  }
  const show=()=>{
-  setOpen(true);
+  setOpen(true);addEventListener('keydown',key,true);
   requestAnimationFrame(()=>{if(!list?.isConnected)return;list.showPopover?.();place();scroller=host;scroller?.addEventListener('scroll',place);addEventListener('resize',place);addEventListener('pointerdown',away,true)});
   reveal(index());
  };

@@ -8,10 +8,10 @@
 /* Printed on the glass, the keys have no bar of their own to colour. */
 [data-frame][data-keys=glass] .navigation-bar{background:none}
 [data-frame][data-keys=glass] .navigation-bar .navigation-bar-glyph{filter:none}
-[data-frame] .navigation-bar button:nth-child(n){width:33.333%;padding:0}
-[data-frame] .navigation-bar-glyph{position:absolute;top:var(--frame-line);left:var(--frame-start);width:var(--frame-glyph);height:var(--frame-glyph);translate:-50% -50%}
+[data-frame] .navigation-bar button:nth-child(n){position:relative;width:33.333333%;padding:0}
+[data-frame] .navigation-bar-glyph{position:absolute;top:var(--frame-line);left:calc(var(--frame-start) - 100%);width:var(--frame-glyph);height:var(--frame-glyph);translate:-50% -50%}
 [data-frame] button:first-child>.navigation-bar-glyph{left:var(--frame-back)}
-[data-frame] button:last-child>.navigation-bar-glyph{left:var(--frame-search)}
+[data-frame] button:last-child>.navigation-bar-glyph{left:calc(var(--frame-search) - 200%)}
 [data-frame][data-keys=glass][data-glass=grey]:not([data-screen=off]) .navigation-bar-glyph{opacity:var(--print,.46)}
 [data-frame='900']{--print:.6}
 /* Smoked windows in the black glass, as on an unlit Lumia 920: light crosses them from the lower left, and the wide

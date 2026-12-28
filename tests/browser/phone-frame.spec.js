@@ -30,6 +30,8 @@ test.describe('on a desktop',()=>{
    expect(phone.height/phone.width).toBeCloseTo(5/3,1);
    expect(art.y).toBeGreaterThanOrEqual(0);expect(art.y+art.height).toBeLessThanOrEqual(950);
    expect(bar.y).toBeGreaterThanOrEqual(phone.y+phone.height-1);expect(bar.y+bar.height).toBeLessThan(art.y+art.height);
+   const [backX,startX,searchX]=await page.locator('.navigation-bar-glyph:visible').evaluateAll(all=>all.map(el=>{const r=el.getBoundingClientRect();return r.x+r.width/2}));
+   expect(backX,name).toBeGreaterThan(bar.x);expect(Math.abs(startX-(bar.x+bar.width/2)),name).toBeLessThan(6);expect(searchX,name).toBeGreaterThan(startX);expect(searchX,name).toBeLessThan(bar.x+bar.width);
    // The case's own outline, without the side keys or the margin around the drawing.
    scale.push(await page.locator('.phone-frame svg').evaluate((svg,width)=>{
     const path=[...svg.querySelectorAll(':scope>path')].map(el=>el.getBBox()).sort((a,b)=>b.width-a.width)[0];

@@ -147,7 +147,7 @@ function act(name){
  if(shutter)shutter.click();else if(!document.querySelector('.route-session[data-active=true] .page-camera'))shell.launch?.('camera');
 }
 function Keys(){
- let repeat,held='',since=0;
+ let repeat,held='',kb='',since=0;
  const model=()=>models[framed()];
  // Names keep each key's element from model to model; only its place changes.
  const keys=()=>['up','down','power',...(model()?.side.camera?['camera']:[])];
@@ -165,25 +165,28 @@ function Keys(){
   Promise.allSettled(key?.getAnimations().map(way=>way.finished)||[]).then(()=>setTimeout(up,Math.max(0,since+130-performance.now())));
  };
  const near=(name,on)=>drawn(name)?.classList.toggle('near',on);
+ const hover=(event,name,on)=>{if(event.pointerType!=='touch')near(name,on)};
  function down(event,name){
   if(event.button)return;
-  event.currentTarget.setPointerCapture(event.pointerId);press(name);act(name);clearTimeout(repeat);
+  try{event.currentTarget.setPointerCapture(event.pointerId)}catch{}
+  press(name);act(name);clearTimeout(repeat);
   if(name==='up'||name==='down')repeat=setTimeout(function again(){step(name==='up'?1:-1);repeat=setTimeout(again,110)},500);
  }
  return <Show when={model()}><div class="side-keys">
-  <For each={keys()}>{name=><><Show when={model()?.side.reach}><i style={{...place(name),left:`${model().side.reach/model().size[0]*100}%`,width:`${(model().side.x-model().side.reach)/model().size[0]*100}%`}} onPointerEnter={()=>near(name,true)} onPointerLeave={()=>near(name,false)}/></Show><button aria-label={names[name]} title={names[name]} style={place(name)}
-   onPointerEnter={()=>near(name,true)} onPointerLeave={()=>near(name,false)} onFocus={()=>near(name,true)} onBlur={()=>{near(name,false);release(name)}}
+  <For each={keys()}>{name=><><Show when={model()?.side.reach}><i style={{...place(name),left:`${model().side.reach/model().size[0]*100}%`,width:`${(model().side.x-model().side.reach)/model().size[0]*100}%`}} onPointerEnter={event=>hover(event,name,true)} onPointerLeave={event=>hover(event,name,false)}/></Show><button aria-label={names[name]} title={names[name]} style={place(name)}
+   onPointerEnter={event=>hover(event,name,true)} onPointerLeave={event=>hover(event,name,false)} onFocus={event=>{if(event.currentTarget.matches(':focus-visible')){kb=name;near(name,true)}}} onBlur={()=>{if(kb===name){kb='';near(name,false)}release(name)}}
    onPointerDown={event=>down(event,name)} onPointerUp={()=>release(name)} onPointerCancel={()=>release(name)}
    onClick={event=>{if(event.detail)return;press(name);act(name);release(name)}}/></>}</For>
  </div></Show>;
 }
+const Shade=props=><filter id={props.id} x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope={props.slope}/><feFuncG type="linear" slope={props.slope}/><feFuncB type="linear" slope={props.slope}/></feComponentTransfer></filter>;
 export default function Hardware(){
  createEffect(screen,state=>{root.dataset.screen=state});
  // Without a frame there is no power key to come back with.
  createEffect(framed,model=>{if(!model){cancelAnimationFrame(raf);setScreen('on')}});
  addEventListener('pointermove',follow,{capture:true,passive:true});
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','click','contextmenu','wheel'])addEventListener(type,guard,{capture:true,passive:type==='wheel'});
- return <><Keys/>
+ return <><svg width="0" height="0" aria-hidden="true" style="position:fixed;pointer-events:none"><defs><Shade id="hw-bright" slope="1.8"/><Shade id="hw-dim" slope=".68"/></defs></svg><Keys/>
   <Portal mount={display()}><div class="hw" style={{'--accent':accent()}}>
    <Show when={screen()==='lock'}><Lock/></Show><Show when={screen()==='off'}><div class="hw-off"/></Show><Show when={volume()}><Volume/></Show>
   </div></Portal>
