@@ -2,7 +2,7 @@ import {createEffect,createSignal,For,onSettled,Show} from 'solid-js';
 import {render} from '@solidjs/web';
 import {accent,accents,background,flyingFlag,navigationBar,navigationBars,setAccent,setBackground,setNavigationBar} from './phone-preferences.js';
 import {browserUi,desktop,toggleBrowserUi} from './favicon.js';
-import {choice,choose,glasses,glassOf,models,paints,placeOf,places,show as syncFrame} from './phone-frame.js';
+import {choice,choose,glasses,glassOf,models,paints,placeOf,places,show as syncFrame,syncClose} from './phone-frame.js';
 import Hardware from './hardware.jsx';
 import './desktop-menu.css';
 export {choose};
@@ -87,6 +87,7 @@ function DesktopMenu(){
 
 function Chrome(){
  const [menuOpen,setMenuOpen]=createSignal(false);
+ createEffect(()=>accent(),syncClose);
  createEffect(()=>[desktop(),!!browserUi().frame],([wide,on])=>{if(wide||!on)setMenuOpen(false);syncFrame(wide||on)});
  onSettled(()=>{const esc=e=>{if(e.key==='Escape'&&menuOpen()&&!desktop())setMenuOpen(false)};addEventListener('keydown',esc);return()=>removeEventListener('keydown',esc)});
  return <>

@@ -123,9 +123,11 @@ test.describe('on a desktop',()=>{
   await field(page,'body paint').click();
   await expect(page.getByRole('option').first()).toHaveText('close to accent');
   await field(page,'body paint').press('Escape');
-  await expect.poll(painted).toEqual([94,126,252]);
-  await pick(page,'accent color','red');
-  await expect.poll(painted).toEqual([231,59,43]);
+  await expect.poll(painted).toEqual([75,123,240]);
+  for(const [name,rgb] of [['yellow',[240,230,46]],['green',[82,185,86]],['magenta',[232,56,106]],['cyan',[37,173,224]],['red',[224,69,53]]]){
+   await pick(page,'accent color',name);
+   await expect.poll(painted,name).toEqual(rgb);
+  }
   await pick(page,'body paint','match accent');
   await expect.poll(painted).toEqual([229,20,0]);
   await page.reload();await expect(field(page,'body paint')).toHaveText('match accent');

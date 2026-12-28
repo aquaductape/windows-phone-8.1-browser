@@ -1,4 +1,5 @@
 import {createSignal} from 'solid-js';
+import {accents} from './phone-preferences.js';
 import './phone-frame.css';
 // Desktop only, loaded on demand. Each frame in public/native/frames is traced from a product photo in that photo's own pixels:
 // `size` is its drawing, `body` the case width and `mm` the real one, so every model keeps its true size beside the others.
@@ -18,7 +19,10 @@ export const models={
  920:{size:[1350,2425],body:1282,mm:70.8,side:{x:1308,volume:[474,836],power:[1007,1186],camera:[1840,2022]},screen:[131,215,1067],keys:[243.5,666,1089,2106,123]},
  1020:{size:[1146,2080],body:1119.5,mm:71.4,side:{x:1125,volume:[322,611],power:[834,982],camera:[1543,1692]},screen:[101.5,208,928],keys:[229,566,903,1834,106]}
 };
-export const paints={'close to accent':'color-mix(in srgb,var(--phone-accent) 82%,#eee)','match accent color':'var(--phone-accent)',black:'#363537',white:'#f1f1f1',grey:'#8b8d90',yellow:'#f0e62e',red:'#e04535',magenta:'#e8386a',green:'#52b956',cyan:'#25ade0'};
+export const paints={'close to accent':'var(--phone-close)','match accent color':'var(--phone-accent)',black:'#363537',white:'#f1f1f1',grey:'#8b8d90',yellow:'#f0e62e',red:'#e04535',magenta:'#e8386a',green:'#52b956',cyan:'#25ade0'};
+// Polycarbonate shell counterparts in `accents` order; the five Lumia paints reuse `paints[name]`.
+const extra='a3d92b  269a49 2ab7b0  4b7bf0 7642eb b549eb f583c9  b32e44  fb7d28 f3b928  92693e 779674 728695 89719b 968a5e'.split(' ');
+export const syncClose=color=>{const i=accents.findIndex(([,hex])=>hex===color);root.style.setProperty('--phone-close',paints[accents[i]?.[0]]||'#'+(extra[i]||'4b7bf0'))};
 export const places={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen',slim:'extends, slim bar'};
 // How the keys look when printed on the glass; the 900's own are grey.
 export const glasses={bright:'regular bright',grey:'grey',see:'see-through'};
