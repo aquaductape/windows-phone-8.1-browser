@@ -160,7 +160,9 @@ function Keys(){
  // Up and down are one rocker, so each lets go of its own press only, and even a quick tap is seen to go in.
  const release=name=>{
   if(held===name){held='';clearTimeout(repeat)}
-  const pressed=since;setTimeout(()=>{const key=drawn(name);if(held!==name&&since===pressed&&key?.dataset.press===name)delete key.dataset.press},Math.max(0,since+130-performance.now()));
+  const pressed=since,key=drawn(name),up=()=>{if(held!==name&&since===pressed&&key?.dataset.press===name)delete key.dataset.press};
+  // The first press also builds the volume bar, which can hold up the frames, so the way in is waited for, not timed.
+  Promise.allSettled(key?.getAnimations().map(way=>way.finished)||[]).then(()=>setTimeout(up,Math.max(0,since+130-performance.now())));
  };
  const near=(name,on)=>drawn(name)?.classList.toggle('near',on);
  function down(event,name){

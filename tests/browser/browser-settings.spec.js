@@ -27,3 +27,14 @@ test('browser is the last system setting and controls fullscreen, the tab icon a
  await expect.poll(()=>bars(page)).toBe('#3e65ff');
  expect(await icon(page)).toContain('/favicon.svg');
 });
+
+test('the circular flying-flag favicon recolours with a non-default accent',async({page})=>{
+ await boot(page,'/?inspect=settings&view=settings');
+ await page.locator('.settings-native-list>button').filter({hasText:'start+theme'}).click();await settled(page);
+ await page.locator('.setting-choice').nth(1).click();
+ await page.getByRole('dialog',{name:'ACCENTS',exact:true}).getByRole('button',{name:'emerald',exact:true}).click();
+ await expect.poll(async()=>decodeURIComponent((await icon(page))||'')).toMatch(/<circle[^>]*fill="#008a00"/);
+ const decoded=decodeURIComponent(await icon(page));
+ expect(decoded).not.toContain('<rect');
+ expect(decoded).toContain('q3.62');
+});

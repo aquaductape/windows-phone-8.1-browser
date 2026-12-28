@@ -12,3 +12,11 @@
 [data-frame] .navigation-bar-glyph{position:absolute;top:var(--frame-line);left:var(--frame-start);width:var(--frame-glyph);height:var(--frame-glyph);translate:-50% -50%}
 [data-frame] button:first-child>.navigation-bar-glyph{left:var(--frame-back)}
 [data-frame] button:last-child>.navigation-bar-glyph{left:var(--frame-search)}
+[data-frame][data-keys=glass][data-glass=grey]:not([data-screen=off]) .navigation-bar-glyph{opacity:var(--print,.46)}
+[data-frame='900']{--print:.6}
+/* Smoked windows in the black glass, as on an unlit Lumia 920: light crosses them from the lower left, and the wide
+   Start key, whose panes are further apart there, catches the most. */
+[data-frame][data-keys=glass][data-glass=see] .navigation-bar-glyph{opacity:.42;mask:linear-gradient(210deg,#0005 25%,#000 60%)}
+[data-frame][data-keys=glass][data-glass=see] button:nth-child(2)>.navigation-bar-glyph{opacity:.6}
+[data-glass=see][data-keys=glass] button:nth-child(2)>img{content:url(/native/navigation-start-glass.svg)}
+:is([data-frame='610'],[data-frame='900']):not([data-angled]) button:nth-child(2)>.navigation-bar-glyph{scale:1.2}

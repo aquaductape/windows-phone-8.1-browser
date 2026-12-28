@@ -14,7 +14,7 @@ async function swipe(page,by,{hold=0}={}){
 }
 
 test('every model has its own working keys, and hidden ones slide out for the pointer',async({page})=>{
- for(const [model,names,tucked] of [['520',['up','down','power','camera'],['volume','power']],['610',['up','down','power','camera'],[]],['630',['up','down','power'],['volume','power']],['800',['up','down','power','camera'],[]],['820',['up','down','power','camera'],[]],['920',['up','down','power','camera'],[]],['1020',['up','down','power','camera'],[]]]){
+ for(const [model,names,tucked] of [['520',['up','down','power','camera'],['volume','power']],['610',['up','down','power','camera'],[]],['630',['up','down','power'],['volume','power']],['800',['up','down','power','camera'],[]],['820',['up','down','power','camera'],[]],['822',['up','down','power','camera'],[]],['900',['up','down','power','camera'],[]],['920',['up','down','power','camera'],[]],['1020',['up','down','power','camera'],[]]]){
   await framed(page,model);
   await expect(page.locator('.side-keys button')).toHaveCount(names.length);
   expect(await page.locator('.phone-frame .tuck').evaluateAll(all=>all.map(el=>el.dataset.key)),model).toEqual(tucked);
@@ -47,6 +47,24 @@ test('the rocker goes in on every press, however quickly up and down alternate',
  await expect.poll(async()=>(await moved(page,'volume')).e).toBe(0);
  // Moving to the other end and holding it still repeats.
  await key(page,'Volume down').hover();await page.mouse.down();await page.waitForTimeout(1900);await page.mouse.up();await expect(bar(page)).toContainText('00/10');
+});
+
+test('every key on every model visibly changes shade under the pointer',async({page})=>{
+ for(const model of ['520','610','630','800','820','822','900','920','1020']){
+  await framed(page,model);
+  for(const button of await page.locator('.side-keys button').all()){
+   const name=await button.getAttribute('aria-label'),at=await button.boundingBox(),clip={x:at.x+at.width/2-10,y:at.y+at.height*.3,width:18,height:at.height*.4};
+   // The largest change of any pixel of the key, out of 255.
+   const look=async()=>(await page.screenshot({clip})).toString('base64');
+   await page.mouse.move(5,5);await expect(page.locator('.phone-frame .near')).toHaveCount(0);await page.waitForTimeout(150);const before=await look();
+   await button.hover();await expect(page.locator('.phone-frame .near')).toHaveCount(1);await page.waitForTimeout(150);const after=await look();
+   const change=await page.evaluate(async shots=>{
+    const [a,b]=await Promise.all(shots.map(async shot=>{const image=new Image();image.src='data:image/png;base64,'+shot;await image.decode();const canvas=new OffscreenCanvas(image.width,image.height).getContext('2d');canvas.drawImage(image,0,0);return canvas.getImageData(0,0,image.width,image.height).data}));
+    return a.reduce((most,value,i)=>Math.max(most,Math.abs(value-b[i])),0);
+   },[before,after]);
+   expect(change,`${model} ${name}`).toBeGreaterThan(15);
+  }
+ }
 });
 
 for(const model of ['520','630'])test(`the Lumia ${model}'s hidden keys come out from the edge of the display on, but press only at the side`,async({page})=>{

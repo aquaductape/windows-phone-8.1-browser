@@ -18,8 +18,8 @@ export function tintBrowser([accent,{icon,bars}]){
   if(!link)return;
   wanted=icon&&accent;
   if(!icon){link.href=original;return}
-  // The tab icon is the Windows logo on a tile; recolour the tile with the picked accent.
+  // The tab icon is the flying flag on a circle; recolour the circle with the picked accent.
   (source??=fetch(original).then(r=>r.text())).then(svg=>{
-    if(wanted===accent)link.href='data:image/svg+xml,'+encodeURIComponent(svg.replace(/(<rect[^>]*fill=")[^"]*/,`$1${accent}`));
+    if(wanted===accent)link.href='data:image/svg+xml,'+encodeURIComponent(svg.replace(/(<circle[^>]*fill=")[^"]*/,`$1${accent}`));
   },()=>{});
 }

@@ -7,7 +7,7 @@ const model=page=>field(page,'phone model'),choose=(page,name)=>pick(page,'phone
 const placeNames={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen',slim:'extends, slim bar'};
 const place=(page,value)=>pick(page,'navigation buttons',placeNames[value]);
 const old=page=>page.locator('.navigation-bar svg').first();
-const mm={520:[64,119.9],610:[62,119],630:[66.7,129.5],800:[61.2,116.5],820:[68.5,123.8],920:[70.8,130.3],1020:[71.4,130.4]};
+const mm={520:[64,119.9],610:[62,119],630:[66.7,129.5],800:[61.2,116.5],820:[68.5,123.8],822:[68.4,127.8],900:[68.5,127.8],920:[70.8,130.3],1020:[71.4,130.4]};
 
 test.describe('on a desktop',()=>{
  test.use({viewport:{width:1500,height:950}});
@@ -36,12 +36,40 @@ test.describe('on a desktop',()=>{
     return path.width*svg.getBoundingClientRect().width/svg.viewBox.baseVal.width/width;
    },width));
    await expect(page.locator('.navigation-bar')).toHaveCSS('box-shadow','none');
-   expect(await old(page).isVisible(),'only the 610 and 800 have the old keys').toBe(name==='610'||name==='800');
+   expect(await old(page).isVisible(),'only the 610, 800 and 900 have the old keys').toBe(['610','800','900'].includes(name));
   }
   expect(Math.max(...scale)/Math.min(...scale),'one scale for all').toBeLessThan(1.02);
   await page.reload();await expect(page.locator('html')).toHaveAttribute('data-frame','1020');
   await choose(page,'');await expect(page.locator('html')).not.toHaveAttribute('data-frame');
   expect((await box(page,'.phone')).width).toBe(480);
+ });
+
+ test('keys printed on the glass are bright, grey or see-through, and only the 900 starts out grey',async({page})=>{
+  await boot(page);const texture=field(page,'glass texture'),glyphs=page.locator('.navigation-bar-glyph:visible');
+  const looks=async(...wanted)=>{for(const [at,opacity] of wanted.entries())await expect(glyphs.nth(at)).toHaveCSS('opacity',String(opacity))};
+  await expect(texture).toBeHidden();
+  for(const name of Object.keys(mm).filter(name=>name!=='630')){
+   await choose(page,name);await expect(page.locator('html')).toHaveAttribute('data-frame',name);
+   await expect(texture).toHaveText(name==='900'?'grey':'regular bright');await looks(...Array(3).fill(name==='900'?.6:1));
+  }
+  await pick(page,'glass texture','grey');await looks(.46,.46,.46);
+  await pick(page,'glass texture','see-through');await looks(.42,.6,.42);
+  // Light crosses the Start key's panes at an angle: the lower left is far brighter than the upper right.
+  await expect(glyphs.nth(1)).toHaveCSS('content',/navigation-start-glass\.svg/);
+  const start=await glyphs.nth(1).boundingBox(),shot=(await page.screenshot({clip:start})).toString('base64');
+  const [low,high]=await page.evaluate(async shot=>{
+   const image=new Image();image.src='data:image/png;base64,'+shot;await image.decode();
+   const canvas=new OffscreenCanvas(image.width,image.height).getContext('2d');canvas.drawImage(image,0,0);
+   const lit=(x,y)=>canvas.getImageData(Math.round(x*image.width),Math.round(y*image.height),1,1).data[0]-canvas.getImageData(Math.round(.1*image.width),Math.round(y*image.height),1,1).data[0];
+   return [lit(.35,.6),lit(.72,.28)];
+  },shot);
+  expect(low).toBeGreaterThan(high*1.6);
+  // They are windows in the glass, not lights: the same with the display off, and kept after a reload.
+  await page.reload();await expect(texture).toHaveText('see-through');await looks(.42,.6,.42);
+  await page.getByRole('button',{name:'Power',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('data-screen','off');await looks(.42,.6,.42);
+  await page.getByRole('button',{name:'Power',exact:true}).click();
+  // Keys drawn on the display are always lit, and have no glass to choose.
+  await place(page,'inside');await expect(texture).toBeHidden();await looks(1,1,1);
  });
 
  test('the navigation buttons can move between the glass, the screen and below it',async({page})=>{
@@ -85,10 +113,66 @@ test.describe('on a desktop',()=>{
  test('paint follows the accent until another colour is picked',async({page})=>{
   await boot(page);await expect(field(page,'body paint')).toHaveCount(0);
   await choose(page,'520');
-  const painted=()=>page.locator('.phone-frame').evaluate(el=>{const probe=el.appendChild(document.createElement('i'));probe.style.color='var(--paint)';const color=getComputedStyle(probe).color;probe.remove();return color});
-  await expect.poll(painted).toBe('rgb(62, 101, 255)');
+  const painted=()=>page.locator('.phone-frame').evaluate(el=>{
+   const probe=el.appendChild(document.createElement('i'));probe.style.color='var(--paint)';
+   const color=getComputedStyle(probe).color;probe.remove();
+   const canvas=new OffscreenCanvas(1,1).getContext('2d');canvas.fillStyle=color;canvas.fillRect(0,0,1,1);
+   return [...canvas.getImageData(0,0,1,1).data.slice(0,3)];
+  });
+  await expect(field(page,'body paint')).toHaveText('close to accent');
+  await field(page,'body paint').click();
+  await expect(page.getByRole('option').first()).toHaveText('close to accent');
+  await field(page,'body paint').press('Escape');
+  await expect.poll(painted).toEqual([94,126,252]);
+  await pick(page,'accent color','red');
+  await expect.poll(painted).toEqual([231,59,43]);
+  await pick(page,'body paint','match accent');
+  await expect.poll(painted).toEqual([229,20,0]);
+  await page.reload();await expect(field(page,'body paint')).toHaveText('match accent');
   await pick(page,'body paint','white');
-  expect(await painted()).toBe('rgb(241, 241, 241)');
+  expect(await painted()).toEqual([241,241,241]);
+ });
+
+ test('black paint gives the Lumia 610 its matte cap and grey rim, and other paints the glossy one',async({page})=>{
+  await boot(page);await choose(page,'610');await expect(page.locator('html')).toHaveAttribute('data-frame','610');
+  const matte=page.locator('.phone-frame .matte'),gloss=page.locator('.phone-frame .gloss'),rim=page.locator('.phone-frame .rim');
+  await expect(matte).toHaveCSS('display','none');await expect(gloss).toHaveCSS('display','inline');
+  await pick(page,'body paint','black');
+  await expect(matte).toHaveCSS('display','inline');await expect(gloss).toHaveCSS('display','none');
+  expect(await rim.evaluate(el=>getComputedStyle(el).getPropertyValue('--paint'))).toBe('#b9b9ba');
+  await pick(page,'body paint','red');
+  await expect(matte).toHaveCSS('display','none');await expect(gloss).toHaveCSS('display','inline');
+ });
+
+ test('the Lumia 1020 has no square in its corners, where the light of two edges meets',async({page})=>{
+  await boot(page);await choose(page,'1020');await expect(page.locator('html')).toHaveAttribute('data-frame','1020');
+  await pick(page,'body paint','black');
+  const art=await box(page,'.phone-frame svg'),unit=art.width/1146;
+  const shot=(await page.screenshot({clip:art})).toString('base64');
+  // Across each corner, between the case's edge and the light line round the glass, the shade may only change gently.
+  const steps=await page.evaluate(async([shot,unit])=>{
+   const image=new Image();image.src='data:image/png;base64,'+shot;await image.decode();
+   const canvas=new OffscreenCanvas(image.width,image.height).getContext('2d');canvas.drawImage(image,0,0);
+   const shade=(x,y)=>canvas.getImageData(Math.round(x*unit),Math.round(y*unit),1,1).data[0],found={};
+   for(const [name,x,way] of [['left',5,1],['right',1124.5,-1]])for(const [end,y] of [['top',34],['bottom',2046]]){
+    const row=[];for(let by=18;by<=60;by+=1/unit)row.push(shade(x+way*by,y));
+    found[end+' '+name]=Math.max(...row.slice(1).map((value,at)=>Math.abs(value-row[at])));
+   }
+   return found;
+  },[shot,unit]);
+  for(const [corner,step] of Object.entries(steps))expect(step,corner).toBeLessThanOrEqual(3);
+ });
+
+ test("the Lumia 822's Verizon logo stands out from every paint",async({page})=>{
+  await boot(page);await choose(page,'822');await expect(page.locator('html')).toHaveAttribute('data-frame','822');
+  // Lightness of the print: dark on the pale paints, white on the rest and grey on black, as the phones were sold.
+  const light=()=>page.locator('.phone-frame .print').evaluate(print=>{
+   const canvas=new OffscreenCanvas(1,1).getContext('2d');canvas.fillStyle=getComputedStyle(print).color;canvas.fillRect(0,0,1,1);
+   return canvas.getImageData(0,0,1,1).data[1];
+  });
+  for(const [paint,least,most] of [['white',50,110],['yellow',50,110],['grey',240,255],['red',240,255],['black',160,200]]){
+   await pick(page,'body paint',paint);await expect.poll(light,paint).toBeGreaterThanOrEqual(least);expect(await light(),paint).toBeLessThanOrEqual(most);
+  }
  });
 
  test('the desktop menu and the phone share the theme, the bar and the icons',async({page})=>{

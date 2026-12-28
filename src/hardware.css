@@ -7,7 +7,9 @@
 .phone-frame [data-key=volume][data-press=up]{transform:translateX(-2px) rotate(-1.3deg)}
 .phone-frame [data-key=volume][data-press=down]{transform:translateX(-2px) rotate(1.3deg)}
 /* The dark keys all but vanish against this page. */
-.phone-frame svg>.near:not(.tuck){filter:brightness(1.8)}
+.phone-frame .near:not(.tuck){filter:brightness(1.8)}
+/* The 800's and 900's chrome is already near white, so it darkens instead. */
+:is([data-frame='800'],[data-frame='900']) .phone-frame .near{filter:brightness(.68)}
 /* Keys on a rounded edge can't be seen from the front, so they lean out when the pointer comes near. */
 .phone-frame .tuck{transition-duration:.18s}
 .phone-frame .tuck:not(.near):not([data-press]){transform:translateX(-14px)}

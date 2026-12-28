@@ -2,7 +2,7 @@ import {createEffect,createSignal,For,onSettled,Show} from 'solid-js';
 import {render} from '@solidjs/web';
 import {accent,accents,background,flyingFlag,navigationBar,navigationBars,setAccent,setBackground,setNavigationBar} from './phone-preferences.js';
 import {browserUi,desktop,toggleBrowserUi} from './favicon.js';
-import {choice,choose,models,paints,placeOf,places,show as syncFrame} from './phone-frame.js';
+import {choice,choose,glasses,glassOf,models,paints,placeOf,places,show as syncFrame} from './phone-frame.js';
 import Hardware from './hardware.jsx';
 import './desktop-menu.css';
 export {choose};
@@ -74,6 +74,7 @@ function DesktopMenu(){
   <Show when={model()}>
    <Dropdown label="body paint" value={choice().paint} onPick={value=>choose({paint:value})} options={Object.entries(paints).map(([name,color])=>({value:name,name:name.replace(' color',''),mark:<Swatch color={color}/>}))}/>
    <Dropdown label="navigation buttons" value={choice().keys} onPick={value=>choose({keys:value})} options={Object.entries(places).map(([value,name])=>({value,name}))}/>
+   <Show when={placeOf(choice())==='glass'}><Dropdown label="glass texture" value={glassOf(choice())} onPick={value=>choose({glass:value})} options={Object.entries(glasses).map(([value,name])=>({value,name}))}/></Show>
   </Show>
   {/* The Lumia 800 has the flag printed on it, so it starts there and keeps its own answer. */}
   <Dropdown label="navigation icons" value={old()} onPick={value=>own()?choose({angled:!value}):toggleBrowserUi('oldKeys')} options={[{value:false,name:'angled window',mark:<Angled/>},{value:true,name:'flying flag',mark:<Flag/>}]}/>
