@@ -8,8 +8,9 @@ import './phone-frame.css';
 // hidden keys also come out for a pointer anywhere from `reach`.
 export const models={
  520:{size:[1121,2075],body:1094,mm:64,side:{x:1106,reach:1018,volume:[440,700],power:[846,1000],camera:[1546,1680]},screen:[107,240,905],keys:[193,560,927,1863,117]},
+ 610:{size:[1084,2036],body:1036,mm:62,side:{x:1054,volume:[390,752],power:[962,1058],camera:[1554,1682]},screen:[125,248,822],keys:[237.5,536,834.5,1706,92],old:true},
  630:{size:[1272,2437],body:1239,mm:66.7,side:{x:1256,reach:1160,volume:[468,894],power:[1147,1375]},screen:[119,289,1036],keys:[237,636,1035,2140,127],own:'extend'},
- 800:{size:[1246,2344],body:1217,mm:61.2,side:{x:1228,volume:[416,794],power:[867,1066],camera:[1734,1932]},screen:[134,316,972],keys:[276.4,623.5,974.4,2001.8,108.5]},
+ 800:{size:[1246,2344],body:1217,mm:61.2,side:{x:1228,volume:[416,794],power:[867,1066],camera:[1734,1932]},screen:[134,316,972],keys:[276.4,623.5,974.4,2001.8,108.5],old:true},
  820:{size:[1340,2381],body:1304,mm:68.5,side:{x:1318,volume:[465,832],power:[1057,1233],camera:[1744,1920]},screen:[122,232,1080],keys:[257,664,1072,2173,119]},
  920:{size:[1350,2425],body:1282,mm:70.8,side:{x:1308,volume:[474,836],power:[1007,1186],camera:[1840,2022]},screen:[131,215,1067],keys:[243.5,666,1089,2106,123]},
  1020:{size:[1146,2080],body:1119.5,mm:71.4,side:{x:1125,volume:[322,611],power:[834,982],camera:[1543,1692]},screen:[101.5,208,928],keys:[229,566,903,1834,106]}
@@ -57,7 +58,7 @@ export async function show(on=allowed){
  allowed=!!on;
  const wanted=allowed?chosen.model:'',turn=++request;
  frame.style.setProperty('--paint',paints[chosen.paint]);
- root.toggleAttribute('data-angled',wanted==='800'&&chosen.angled);
+ root.toggleAttribute('data-angled',!!models[wanted]?.old&&chosen.angled);
  if(wanted===shown){layout();return}
  let art='';
  if(wanted){

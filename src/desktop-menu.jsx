@@ -68,7 +68,7 @@ function Dropdown(props){
 }
 
 function DesktopMenu(){
- const model=()=>models[choice().model],own=()=>choice().model==='800',old=()=>own()?!choice().angled:!!browserUi().oldKeys;
+ const model=()=>models[choice().model],own=()=>!!model()?.old,old=()=>own()?!choice().angled:!!browserUi().oldKeys;
  return <>
   <Dropdown label="phone model" value={choice().model} onPick={value=>choose({model:value})} options={[{value:'',name:'screen only'},...Object.keys(models).map(name=>({value:name,name:'Lumia '+name}))]}/>
   <Show when={model()}>
@@ -87,18 +87,14 @@ function DesktopMenu(){
 function Chrome(){
  const [menuOpen,setMenuOpen]=createSignal(false);
  createEffect(()=>[desktop(),!!browserUi().frame],([wide,on])=>{if(wide||!on)setMenuOpen(false);syncFrame(wide||on)});
- onSettled(()=>{
-  const escape=event=>{if(event.key==='Escape'&&menuOpen()&&!desktop())setMenuOpen(false)};
-  addEventListener('keydown',escape);
-  return ()=>removeEventListener('keydown',escape);
- });
+ onSettled(()=>{const esc=e=>{if(e.key==='Escape'&&menuOpen()&&!desktop())setMenuOpen(false)};addEventListener('keydown',esc);return()=>removeEventListener('keydown',esc)});
  return <>
   <Show when={!desktop()&&browserUi().frame}>
-   <button type="button" class="desk-toggle" aria-label="Phone settings" aria-expanded={menuOpen()?'true':'false'} aria-controls="desk-menu" onClick={()=>setMenuOpen(open=>!open)}>
+   <button type="button" class="desk-toggle" aria-label="Phone settings" aria-expanded={String(menuOpen())} aria-controls="desk-menu" onClick={()=>setMenuOpen(o=>!o)}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={menuOpen()?'M6 6l12 12M18 6L6 18':'M4 6h16M4 12h16M4 18h16'}/></svg>
    </button>
+   <Show when={menuOpen()}><div class="desk-scrim" onClick={()=>setMenuOpen(false)}/></Show>
   </Show>
-  <Show when={!desktop()&&menuOpen()}><div class="desk-scrim" onClick={()=>setMenuOpen(false)}/></Show>
   <Show when={desktop()||menuOpen()}>
    <section id="desk-menu" class="desk-menu" data-mobile={!desktop()?'':undefined} aria-label={desktop()?'Desktop settings':'Phone settings'} ref={el=>{host=el}}><DesktopMenu/></section>
   </Show>

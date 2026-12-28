@@ -14,7 +14,7 @@ async function swipe(page,by,{hold=0}={}){
 }
 
 test('every model has its own working keys, and hidden ones slide out for the pointer',async({page})=>{
- for(const [model,names,tucked] of [['520',['up','down','power','camera'],['volume','power']],['630',['up','down','power'],['volume','power']],['800',['up','down','power','camera'],[]],['820',['up','down','power','camera'],[]],['920',['up','down','power','camera'],[]],['1020',['up','down','power','camera'],[]]]){
+ for(const [model,names,tucked] of [['520',['up','down','power','camera'],['volume','power']],['610',['up','down','power','camera'],[]],['630',['up','down','power'],['volume','power']],['800',['up','down','power','camera'],[]],['820',['up','down','power','camera'],[]],['920',['up','down','power','camera'],[]],['1020',['up','down','power','camera'],[]]]){
   await framed(page,model);
   await expect(page.locator('.side-keys button')).toHaveCount(names.length);
   expect(await page.locator('.phone-frame .tuck').evaluateAll(all=>all.map(el=>el.dataset.key)),model).toEqual(tucked);

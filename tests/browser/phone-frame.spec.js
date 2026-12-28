@@ -7,7 +7,7 @@ const model=page=>field(page,'phone model'),choose=(page,name)=>pick(page,'phone
 const placeNames={'':'default',glass:'printed on glass',inside:'inside screen',extend:'extends screen',slim:'extends, slim bar'};
 const place=(page,value)=>pick(page,'navigation buttons',placeNames[value]);
 const old=page=>page.locator('.navigation-bar svg').first();
-const mm={520:[64,119.9],630:[66.7,129.5],800:[61.2,116.5],820:[68.5,123.8],920:[70.8,130.3],1020:[71.4,130.4]};
+const mm={520:[64,119.9],610:[62,119],630:[66.7,129.5],800:[61.2,116.5],820:[68.5,123.8],920:[70.8,130.3],1020:[71.4,130.4]};
 
 test.describe('on a desktop',()=>{
  test.use({viewport:{width:1500,height:950}});
@@ -36,7 +36,7 @@ test.describe('on a desktop',()=>{
     return path.width*svg.getBoundingClientRect().width/svg.viewBox.baseVal.width/width;
    },width));
    await expect(page.locator('.navigation-bar')).toHaveCSS('box-shadow','none');
-   expect(await old(page).isVisible(),'only the 800 has the old keys').toBe(name==='800');
+   expect(await old(page).isVisible(),'only the 610 and 800 have the old keys').toBe(name==='610'||name==='800');
   }
   expect(Math.max(...scale)/Math.min(...scale),'one scale for all').toBeLessThan(1.02);
   await page.reload();await expect(page.locator('html')).toHaveAttribute('data-frame','1020');
